@@ -23,7 +23,7 @@
 > - **星夜剧院总入口（一站式观影 + 游戏 + 画册）**：https://wdbdiablo.github.io/baobao-starlight-adventure/
 > - **直接进入实时 3D 冒险游戏**：https://wdbdiablo.github.io/baobao-starlight-adventure/02_3D%E4%BA%92%E5%8A%A8%E5%86%92%E9%99%A9%E6%B8%B8%E6%88%8F/
 > - **手办级互动角色画册**：https://wdbdiablo.github.io/baobao-starlight-adventure/04_%E6%95%B0%E5%AD%97%E7%94%BB%E5%86%8C%E4%B8%8E%E5%B1%95%E9%A6%86/%E8%A7%92%E8%89%B2%E4%B8%8E%E4%B8%96%E7%95%8C%E8%A7%82%E7%94%BB%E5%86%8C.html
-> - **306.47 MB 高码率电影母版下载（Release v2.0.0）**：https://github.com/wdbdiablo/baobao-starlight-adventure/releases/tag/v2.0.0
+> - **GitHub Release v2.0.0（发布说明与外挂 `.srt` 字幕下载）**：https://github.com/wdbdiablo/baobao-starlight-adventure/releases/tag/v2.0.0
 
 ---
 
@@ -54,7 +54,7 @@
 为了兼顾手机端秒开与发烧级大屏收藏，真动态动画短片提供双版本：
 
 1. **网页流畅播放版（内置仓库，直接在线看）**：`03_真动态动画短片/停电夜的星光来电_web_1080p.mp4`（**62.19 MB** / 04:45 / H.264 1080p 30fps `yuv420p` + AAC 立体声 `+faststart`，针对 Mac & iPhone Safari 流畅加载优化）。
-2. **收藏级高码率母版（GitHub Release 下载）**：`停电夜的星光来电_1080p_master.mp4`（**306.47 MB** 高码率无损感画质，适合本地大屏投影与珍藏；请前往 [Releases v2.0.0](https://github.com/wdbdiablo/baobao-starlight-adventure/releases/tag/v2.0.0) 直接下载）。
+2. **收藏级高码率母版（本地硬盘珍藏）**：`03_真动态动画短片/停电夜的星光来电_1080p_master.mp4`（**306.47 MB** 高码率无损感画质，因超出 GitHub 单文件 100 MB 上限，保留在本地工作区供大屏投影与珍藏；外挂 81 条同步字幕及版本归档见 [Releases v2.0.0](https://github.com/wdbdiablo/baobao-starlight-adventure/releases/tag/v2.0.0)）。
 
 ---
 
