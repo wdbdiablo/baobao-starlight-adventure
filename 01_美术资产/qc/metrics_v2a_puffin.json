@@ -1,0 +1,31 @@
+[
+  {
+    "id": "hero_puffin",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_puffin_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_puffin.png",
+    "mode": "magenta",
+    "sampled_bg_rgb": [
+      178.0,
+      66.0,
+      234.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      207,
+      84,
+      610,
+      881
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8604,
+    "residual_edge_spill": 0.00244
+  }
+]

@@ -1,0 +1,152 @@
+{
+  "batch_id": "V2-B",
+  "description": "《抱抱一家 V2》批次 V2-B：8 张核心戏剧动态表演精灵（单图锚定批次 V2-A 定稿角色，3~4 分钟极速锁定同一角色）+ 6 张 16:9 电影分层全景无人物无文字背景底图，共 14 张。",
+  "canon_source_only": "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\ & Batch V2-A approved heroes",
+  "items": [
+    {
+      "id": "wangbaobao_lantern",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\wangbaobao_lantern_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\wangbaobao_lantern.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_wangbaobao_raw.png"
+      ],
+      "prompt": "Same exact handcrafted shaggy tan terrycloth plush dog Wang Baobao from IMAGE 1, full-body 3/4 view in a bright, enthusiastic, sunny hero pose: one soft front paw happily holding up a cute miniature brass-and-glass camping lantern glowing with soft warm amber light inside, the other paw cheerfully resting at his hip/lap, head lifted eagerly ready to help everyone. STRICTLY KEEP IDENTICAL character design from IMAGE 1: irregular shaggy tan old-terrycloth fur, wide plump rounded-square muzzle, large HORIZONTAL oval matte black cloth nose, small dark fabric eyes with tiny lower light dot, long flat floppy ears, wide long brick-red cloth tongue hanging naturally out, black fabric paw-pads, NO collar, NO red string, NO pendant. Warm sculptural stop-motion miniature lighting with gentle golden lantern warmth on his front paw and chest, ZERO green spill on fur. Centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO vignette, ZERO text, generous 12% clean green margin around body and under feet."
+    },
+    {
+      "id": "wangbaobao_sheepish",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\wangbaobao_sheepish_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\wangbaobao_sheepish.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_wangbaobao_raw.png"
+      ],
+      "prompt": "Same exact handcrafted shaggy tan terrycloth plush dog Wang Baobao from IMAGE 1, full-body 3/4 view in an endearing, sheepish, funny caught-red-handed pose: shoulders slightly hunched inward, one soft front paw gently scratching the back of his floppy ear/head nervously, eyes glancing subtly sideways in affectionate mild sheepishness (warm cozy humor, NOT miserable or pitiful). STRICTLY KEEP IDENTICAL character features from IMAGE 1: irregular shaggy tan terrycloth fur, wide plump rounded-square muzzle (do NOT shrink!), large HORIZONTAL oval matte black cloth nose, small dark oval fabric eyes, long flat floppy ears, wide long brick-red cloth tongue still hanging naturally out, black fabric paw-pads, NO collar, NO pendant. Neutral warm-balanced stop-motion studio lighting with tactile fur fibers, ZERO green spill. Centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO vignette, ZERO text, generous 12% clean green margin around body and under feet."
+    },
+    {
+      "id": "puffin_command",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\puffin_command_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\puffin_command.png",
+      "chroma_mode": "magenta",
+      "chroma_hex": "#B042E8",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_puffin_raw.png"
+      ],
+      "prompt": "Same exact handcrafted black-and-white plush large puffin (puffin) from IMAGE 1, full-body 3/4 standing pose in a crisp, decisive, energetic 'hold on, let us divide tasks!' commanding pose: body leaning briskly slightly forward, ONE long flat soft black plush wing raised decisively out to the side pointing forward with poise, the other black wing braced neatly at her side, orange 3-toed feet planted firmly. STRICTLY KEEP IDENTICAL character features from IMAGE 1: upright vertical-oval black-and-white plush body, black crown/back/neck, broad white cheeks and large off-white belly, VERY DISTINCT BLUE-GREEN / TEAL EYE RINGS with GENTLE, RELAXED, WARM CONFIDENT gaze (CRITICAL: express decisiveness ONLY through posture and raised wing — STRICTLY ZERO angry eyebrows, ZERO fierce glare, ZERO frowning slant!), huge thick blunt three-color beak (large red front, bold yellow middle band, light-gray triangular side base, closed seam), flat soft plush black wings (NOT human hands/fingers!), orange soft 3-toed feet, NO clothes or apron. Neutral warm-balanced stop-motion studio lighting, ZERO purple or pink bounce on the white belly and cheeks. Centered on a completely flat, solid, uniform chroma-key purple-magenta background (#B042E8), ZERO floor plane, ZERO ground shadow, ZERO vignette, ZERO text, generous 12% clean purple-magenta margin around body and under feet."
+    },
+    {
+      "id": "qianhuhu_ribbon",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\qianhuhu_ribbon_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\qianhuhu_ribbon.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_qianhuhu_raw.png"
+      ],
+      "prompt": "Same exact handcrafted vibrant Chinese-red short-plush small tiger girl Qian Huhu (钱虎虎) from IMAGE 1, full-body 3/4 view in an overjoyed, proud, stylish 'ta-da!' celebration pose: wearing a cute yellow cloth tiger-face mini crossbody satchel strap neatly across her torso, one creamy-yellow paw happily holding up her recovered signature SOFT RED-EDGED GOLDEN SATIN ROUND MEDALLION (plush fabric satin cushion medallion with red auspicious embroidery, NOT a hard metallic coin), and a stylish golden silk ribbon bow tied neatly around her wrist/mini warm lantern handle (CRITICAL: keep the golden ribbon completely AWAY from her forehead so her black embroidered '王' character and BOTH bright golden-yellow forehead dots above her eyes remain 100% unobstructed and crystal clear!). STRICTLY KEEP IDENTICAL features from IMAGE 1: saturated Chinese red fine short velvet plush (never orange!), big wide round head, black forehead '王', two golden-yellow forehead dots, flat embroidered dark oval eyes with tiny outer lash, wide plump creamy-yellow lower cheeks, dark brown triangular nose, red smiling mouth with TWO tiny white tiger fangs and pink tongue inside mouth, black curved stripes, red curved tail with blunt black tip. Neutral warm-balanced stop-motion studio lighting, ZERO green spill. Centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO vignette, ZERO text, generous 12% clean green margin around body and under paws."
+    },
+    {
+      "id": "xiaomaodou_calling",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\xiaomaodou_calling_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\xiaomaodou_calling.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_xiaomaodou_raw.png"
+      ],
+      "prompt": "Same exact handcrafted shaggy tan terrycloth plush puppy Xiao Maodou (小毛斗) from IMAGE 1, full-body 3/4 sitting-ready pose performing his iconic playful pretend phone call: head adorably tilted while glancing slightly sideways toward the viewer with cheeky earnestness, ONE soft front paw lifted beside his cheek/ear holding up the thin red neck cord and its SINGLE completely CLEAR, TRANSPARENT, NON-GLOWING water-drop pendant close to his cheek like a tiny telephone. ABSOLUTE CRITICAL CANON RULES: (1) The thin red cord stretches UP from around his neck directly into his raised paw holding the ONE AND ONLY water-drop pendant — HIS CHEST FUR BELOW MUST BE 100% BARE AND COMPLETELY EMPTY, STRICTLY ZERO SECOND PENDANT ON HIS CHEST!! (2) The transparent water-drop pendant is plain clear glass/resin with subtle ordinary daylight reflection ONLY — STRICTLY ZERO GLOW, ZERO MAGIC LIGHT, ZERO SPARKLES, ZERO RAYS, ZERO INNER GOLDEN BEADS! (3) Keep EXACT compact full round head and plump cheeks from IMAGE 1 (NEVER elongated long face!), large VERTICAL oval black cloth nose, wide-set small dark cloth eyes, strictly CLOSED stitched black mouth line with ZERO protruding tongue, irregular tan terrycloth fur, black paw-pads. Neutral warm-balanced stop-motion studio lighting, ZERO green spill. Centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO vignette, ZERO text, generous 12% clean green margin around body and under feet."
+    },
+    {
+      "id": "xiaomaodou_crying",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\xiaomaodou_crying_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\xiaomaodou_crying.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_xiaomaodou_raw.png"
+      ],
+      "prompt": "Same exact handcrafted shaggy tan terrycloth plush puppy Xiao Maodou (小毛斗) from IMAGE 1, full-body 3/4 seated cute pouting-crying pose: curled slightly forward on his plush seat, both long floppy ears drooping softly down, both soft front paws tucked defensively close to his chest/cheeks in adorable dramatic self-pity, with two tiny glistening clear teardrop beads clinging gently at the lower corners of his small dark cloth eyes (cute lighthearted comedy pout, NOT tragic or injured). STRICTLY KEEP IDENTICAL character features from IMAGE 1: compact full round head and plump cheeks (NEVER elongated long face!), large VERTICAL oval black fabric nose, small dark cloth eyes, strictly CLOSED stitched black mouth line turned gently into a tiny sad pout with ZERO protruding tongue, irregular shaggy tan terrycloth fur, thin red neck cord resting naturally on his chest with ONE completely clear NON-GLOWING transparent water-drop pendant (zero glow, zero sparkles). Neutral warm-balanced stop-motion studio lighting, ZERO green spill. Centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO vignette, ZERO text, generous 12% clean green margin around body and under paws."
+    },
+    {
+      "id": "xiaoxiaopa_tea",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\xiaoxiaopa_tea_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\xiaoxiaopa_tea.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_xiaoxiaopa_raw.png"
+      ],
+      "prompt": "Same exact tiny chubby handcrafted baby puffin plush Xiao Xiaopa (小小趴) from IMAGE 1, full-body 3/4 gentle caring standing pose: using BOTH short flat soft black plush wings to carefully and steadily cradle a small warm handmade terracotta ceramic teacup filled with golden-amber dried tangerine-peel and sweet osmanthus herbal tea, with one delicate soft wisp of warm translucent white steam rising gently from the cup, head tilted sweetly with proud gentle care. STRICTLY KEEP IDENTICAL character features from IMAGE 1: small chubby pear/egg-shaped black-and-off-white soft plush body, AMBER-ORANGE / ORANGE-BROWN EYE RINGS around gentle sweet black eyes (strictly warm amber-orange, NEVER blue-green!), warm ORANGE blunt vertical-oval beak front with TWO THIN NESTED YELLOW INVERTED-U CURVED LINES + wide DARK CHARCOAL-GRAY beak base + tiny yellow corner accent (closed seam), CLEAR NARROW BLACK NECK BAND dividing white cheeks from plump white belly, tiny orange 3-toed fabric feet. Strictly NO doctor coat, NO white uniform, NO stethoscope, NO hat, NO green tea leaves sticking outside the cup. Neutral warm-balanced stop-motion studio lighting, ZERO green spill on the white belly or steam. Centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO vignette, ZERO text, generous 14% clean green margin around body and under feet."
+    },
+    {
+      "id": "boboge_beibeiji_warm",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\boboge_beibeiji_warm_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\boboge_beibeiji_warm.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_boboge_raw.png",
+        "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_beibeiji_raw.png"
+      ],
+      "prompt": "The exact same TWO handcrafted human-shaped sewn plush dolls standing affectionately side by side matching IMAGE 1 (Grandpa Boboge on the LEFT, slightly taller) and IMAGE 2 (Grandma Beibeiji on the RIGHT, half a head shorter), full-body front-3/4 warm reassuring family pose with BOTH dolls' cloth shoes planted level on the same horizontal ground line. LEFT Grandpa Boboge tilts his head gently toward Grandma and the viewer with his calm affectionate CLOSED-mouth stitched smile (zero teeth!), holding a small warm glowing brass camping lantern gently in his outer left cloth hand; strictly keeping his black side-parted short plush hair, thick eyebrows, narrow embroidered eyes, V0.3 seamless cashmere pullover (medium cornflower-blue torso, powder sky-blue sleeves & crew neckline, dark navy ribbed cuffs), charcoal trousers and dark charcoal cloth shoes. RIGHT Grandma Beibeiji links her inner arm warmly around Grandpa's sky-blue sleeve while extending her outer right soft cloth hand warmly forward to welcome the kids; strictly keeping her black chin-length plush bob, delicate champagne-gold wire-frame round glasses with clear lenses showing her smiling crescent eyes, warm broad tooth-band stitched smile, V0.3 seamless very light ICY POWDER BLUE vertically ribbed fitted half-high mock-neck cashmere pullover, charcoal trousers and cream-white cloth shoes. Neutral warm-balanced stop-motion studio lighting with soft lantern glow accent and tactile cashmere knit fibers, ZERO green spill on icy-blue sweater or cream shoes. Centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO vignette, ZERO text, generous 10% clean green margin around both dolls and under their shoes."
+    },
+    {
+      "id": "bg_living_rain_lit",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\backgrounds\\bg_living_rain_lit.png",
+      "chroma_mode": "none",
+      "aspect_ratio": "16:9",
+      "reference_images": [],
+      "prompt": "16:9 cinematic Pixar / LAIKA handcrafted stop-motion miniature diorama interior background plate — STRICTLY ZERO CHARACTERS, ZERO PLUSH TOYS, ZERO PEOPLE, ZERO TEXT, ZERO WATERMARK. Wide establishing view of a cozy miniature family living room on an early autumn rainy evening BEFORE a power outage: rich warm dark walnut plank floorboards (#4B3224) covered in the center by a generous, uncluttered flat hand-woven cream-oatmeal wool rug leaving a wide open mid-ground floor stage for animated characters to walk on. Left side: an inviting chunky cream cable-knit wool miniature sofa piled with plump felt cushions and a glowing amber warm-gold floor lamp (#F6C16A) casting cozy golden pools of light. Center-back: a low miniature walnut coffee table and warm subtle vertically-striped parchment wallpaper (#E9DCC9), framed by tall French windows drenched with sparkling autumn raindrops against a deep dark stormy indigo rainstorm sky (#162742) outside. Right side: a glimpse of a festive miniature walnut bank desk draped with Chinese-red velvet cloth (#D62828) and tiny festive ribbon trim. Tactile miniature woodgrain, wool knit stitches, subtle cinematic tilt-shift bokeh depth of field, warm amber interior vs stormy blue rain exterior contrast. Strictly empty stage with ZERO characters and ZERO text."
+    },
+    {
+      "id": "bg_living_blackout",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\backgrounds\\bg_living_blackout.png",
+      "chroma_mode": "none",
+      "aspect_ratio": "16:9",
+      "reference_images": [],
+      "prompt": "16:9 cinematic Pixar / LAIKA handcrafted stop-motion miniature diorama interior background plate — STRICTLY ZERO CHARACTERS, ZERO PLUSH TOYS, ZERO PEOPLE, ZERO TEXT, ZERO WATERMARK. Same cozy miniature family living room layout as a dark power-outage night scene: ALL indoor electric lamps and ceiling lights are COMPLETELY SWITCHED OFF! The entire room is bathed in rich cinematic midnight blackout deep navy-blue shadows (#0D182E and #1A2B4C): rich dark walnut plank floorboards, wide open flat hand-woven wool rug in the lower-center foreground stage, chunky cream knit sofa on the left with dark unlit floor lamp silhouette beside it, miniature walnut coffee table and striped wallpaper in back, glimpse of dark crimson-velvet mini bank table on the right. Through the tall rain-streaked French windows in the back, cool silvery-blue moonlight (#9BC2F2) slants dramatically across the rug, floorboards, and sofa corner, leaving moody atmospheric dark space ideal for compositing animated flashlights, warm lanterns, and lightning flashes. Rich tactile miniature fabric and wood grain visible in the cool moonlit highlights, cinematic shallow depth of field. Strictly empty stage with ZERO characters, ZERO lit indoor lamps, and ZERO text."
+    },
+    {
+      "id": "bg_bank_counter",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\backgrounds\\bg_bank_counter.png",
+      "chroma_mode": "none",
+      "aspect_ratio": "16:9",
+      "reference_images": [],
+      "prompt": "16:9 cinematic Pixar / LAIKA handcrafted stop-motion miniature diorama background plate — STRICTLY ZERO CHARACTERS, ZERO PLUSH TOYS, ZERO PEOPLE, ZERO TEXT, ZERO LETTERS, ZERO SIGNS. Close-mid wide view of a charming handcrafted miniature play-bank counter tucked in the corner of a darkened living room during a rainy blackout night: a lovingly carved miniature dark walnut wood counter draped in plush deep Chinese-red velvet cloth (#A81D24) with antique brushed brass trim; neatly arranged atop the counter are a tiny vintage wooden bead abacus (a few brass beads slightly askew), a miniature wooden treasure box tied with a loosened red silk ribbon, and two dainty pivoting vintage brass hand-mirrors catching silvery moonbeams (#9BC2F2) from a nearby rain-streaked window; tucked softly beneath the lower counter niche sits a plump hand-knitted wool cushion pad. Generous open walnut floor and woven rug edge in the foreground for animated characters to move around. Atmospheric moody midnight-blue shadows (#16233E) accented by subtle cool moonlit brass highlights and warm velvet nap texture, cinematic HD-2D tilt-shift depth of field. Strictly ZERO characters, ZERO text or signboard letters."
+    },
+    {
+      "id": "bg_herbal_window",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\backgrounds\\bg_herbal_window.png",
+      "chroma_mode": "none",
+      "aspect_ratio": "16:9",
+      "reference_images": [],
+      "prompt": "16:9 cinematic Pixar / LAIKA handcrafted stop-motion miniature diorama background plate — STRICTLY ZERO CHARACTERS, ZERO PLUSH TOYS, ZERO PEOPLE, ZERO TEXT, ZERO SIGNBOARDS, ZERO MEDICAL TOOLS. Warm intimate view of a cozy handcrafted miniature study bay-window sill and wooden bookshelf corner as an autumn rainstorm eases to a soft drizzle outside: along the honey-walnut window counter sit charming translucent frosted glass apothecary-style kitchen tea jars filled visibly with dried golden sweet osmanthus blossoms, curled amber dried tangerine peel, plump red jujube dates, and dried green mint leaves (pure everyday cozy home herbal tea ingredients — strictly NO syringes, NO stethoscopes, NO acupuncture needles, NO clinic signs); beside them rests a round rustic terracotta clay teapot warming over a tiny gentle glowing tea-warmer candle casting soft amber warmth (#F5A645 / #FF8E42) onto folded cashmere throws and open hand-bound blank sketchbook pages. Outside the mullioned window, rain clears into deep twilight indigo (#1B2A47). Wide clear foreground floor/table stage for animated character placement, exquisite macro fabric and ceramic textures, shallow miniature tilt-shift depth of field. Strictly ZERO characters and ZERO text."
+    },
+    {
+      "id": "bg_attic_skylight",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\backgrounds\\bg_attic_skylight.png",
+      "chroma_mode": "none",
+      "aspect_ratio": "16:9",
+      "reference_images": [],
+      "prompt": "16:9 cinematic Pixar / LAIKA handcrafted stop-motion miniature diorama background plate — STRICTLY ZERO CHARACTERS, ZERO PLUSH TOYS, ZERO PEOPLE, ZERO TEXT, ZERO WATERMARK. Awe-inspiring wide interior view of a cozy handcrafted miniature pitched-roof wooden attic right after the rain clears during a citywide blackout: thick hand-rubbed warm cedar-walnut sloped ceiling beams frame a massive tilted wooden skylight window flung wide open across the upper half of the composition, revealing an extraordinarily clear, breathtaking deep midnight-indigo sky (#091124) filled with a luminous swirling lavender-blue and golden Milky Way galaxy (#E8D8FF / #FFE79A) and crisp sparkling stars. Below the skylight across the warm wooden attic floor lies an inviting wide empty nesting area covered with chunky hand-knitted cream wool blankets (#F5E9D3) and soft woven felt cushions left completely open in the center foreground for the seven plush family members to gather later. Soft silvery-blue starlight cascades down through the open skylight onto the knit wool folds and timber grain, with subtle warm amber ambient bounce at the lower edge. Cinematic miniature diorama depth of field. Strictly ZERO characters, ZERO people, ZERO text."
+    },
+    {
+      "id": "bg_starry_cloud_sea",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\backgrounds\\bg_starry_cloud_sea.png",
+      "chroma_mode": "none",
+      "aspect_ratio": "16:9",
+      "reference_images": [],
+      "prompt": "16:9 breathtaking cinematic Pixar / LAIKA handcrafted stop-motion dreamscape sky background plate — STRICTLY ZERO CHARACTERS, ZERO SILHOUETTES, ZERO FIGURES, ZERO MAGIC CIRCLES, ZERO PORTALS, ZERO TEXT, ZERO WATERMARK. Elevated transcendent view soaring high above an endless, gently billowing ocean of soft wool-felt and cotton-fluff midnight clouds (#223059 glowing softly silver-ivory along their moonlit crests) stretching toward a serene horizon; sweeping overhead across a vast deep cosmos (#091124) is an immense, luminous, jewel-like Milky Way galaxy spiral woven with subtle lavender-violet nebula wisps (#E8D8FF), thousands of crisp twinkling stars, and delicate warm champagne-gold stardust (#FFE79A) floating peacefully in the clear night air after rain. Profoundly serene, tender, comforting, sacred, and warm — like a quiet loving embrace from the heavens. Pure natural starry cloud-sea atmosphere with ZERO human/animal shapes, ZERO glowing symbols, ZERO magic rings, and ZERO text."
+    }
+  ]
+}

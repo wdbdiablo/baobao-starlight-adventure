@@ -1,0 +1,60 @@
+[
+  {
+    "id": "hero_wangbaobao",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_wangbaobao_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_wangbaobao.png",
+    "mode": "green",
+    "sampled_bg_rgb": [
+      71.0,
+      208.0,
+      68.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      153,
+      84,
+      717,
+      881
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8604,
+    "residual_edge_spill": 0.0
+  },
+  {
+    "id": "hero_beibeiji",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_beibeiji_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_beibeiji.png",
+    "mode": "green",
+    "sampled_bg_rgb": [
+      72.0,
+      206.0,
+      71.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      284,
+      85,
+      456,
+      881
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8604,
+    "residual_edge_spill": 0.00012
+  }
+]

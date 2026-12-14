@@ -1,0 +1,118 @@
+[
+  {
+    "id": "hero_qianhuhu",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_qianhuhu_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_qianhuhu.png",
+    "mode": "green",
+    "sampled_bg_rgb": [
+      72.0,
+      207.0,
+      69.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      162,
+      84,
+      700,
+      881
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8604,
+    "residual_edge_spill": 0.0
+  },
+  {
+    "id": "hero_xiaomaodou",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_xiaomaodou_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_xiaomaodou.png",
+    "mode": "green",
+    "sampled_bg_rgb": [
+      71.0,
+      205.0,
+      70.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      71,
+      86,
+      881,
+      879
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8584,
+    "residual_edge_spill": 5e-05
+  },
+  {
+    "id": "hero_xiaoxiaopa",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_xiaoxiaopa_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_xiaoxiaopa.png",
+    "mode": "green",
+    "sampled_bg_rgb": [
+      70.0,
+      208.0,
+      68.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      232,
+      84,
+      560,
+      881
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8604,
+    "residual_edge_spill": 0.0
+  },
+  {
+    "id": "hero_boboge",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_boboge_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_boboge.png",
+    "mode": "green",
+    "sampled_bg_rgb": [
+      72.0,
+      207.0,
+      69.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      329,
+      83,
+      366,
+      881
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8604,
+    "residual_edge_spill": 0.0
+  }
+]

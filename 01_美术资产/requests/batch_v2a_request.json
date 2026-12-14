@@ -1,0 +1,106 @@
+{
+  "batch_id": "V2-A",
+  "description": "《抱抱一家 V2》批次 V2-A：7 位主角全新 HD-2D 电影级手作毛绒核心立绘（纯幕零阴影，供高精度零溢色精抠）+ 1 张 16:9 电影感旗舰主视觉海报，共 8 张。每项仅附 1~2 张清晰参考图，极速锁脸！",
+  "canon_source_only": "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\",
+  "items": [
+    {
+      "id": "hero_wangbaobao",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_wangbaobao_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_wangbaobao.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\王抱抱\\王抱抱·角色设定图V0.1.png",
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\王抱抱\\IMG_20250731_150927.jpg"
+      ],
+      "prompt": "Isolated single handcrafted plush dog character Wang Baobao (王抱抱) matching IMAGE 1 and IMAGE 2 faithfully, rendered in cinematic stop-motion miniature photography style (LAIKA / Pixar macro textile detail). Full-body 3/4 front view in a cheerful sunny welcoming sitting-ready pose, one soft front paw gently lifted in a warm greeting. EXACT CANON FEATURES: warm light-tan / oatmeal irregular shaggy old terrycloth plush fur (lived-in cozy uneven towel plush texture, NOT neat uniform teddy curls); wide, plump, rounded-square protruding muzzle (must stay broad and chunky, never narrow); large HORIZONTAL oval matte black fabric nose; small dark oval stitched fabric eyes set wide apart with a tiny subtle light speck near the LOWER edge of each eye (not shiny plastic eyes); long flat rounded floppy ears hanging softly beside the cheeks; open black mouth with a WIDE, LONG brick-red / muted-salmon soft cloth tongue hanging naturally out; chunky plush paws with black fabric paw-pads. Strictly NO collar, NO red string, NO pendant, NO clothes, NO glasses, NO teeth. Neutral warm-balanced three-point stop-motion studio lighting with sculptural tactile depth on the fur fibers and gentle warm rim light, ZERO green color bounce on the fur. Placed centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO reflection, ZERO vignette, ZERO text, ZERO borders, generous 12% clean green margin around the entire body and under the feet."
+    },
+    {
+      "id": "hero_puffin",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_puffin_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_puffin.png",
+      "chroma_mode": "magenta",
+      "chroma_hex": "#B042E8",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\puffin\\puffin·角色设定图V0.1.png",
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\puffin\\IMG_20261104_201907.jpg"
+      ],
+      "prompt": "Isolated single handcrafted plush large puffin character (puffin) matching IMAGE 1 and IMAGE 2 faithfully, rendered in cinematic stop-motion miniature photography style (LAIKA / Pixar macro plush textile detail). Full-body 3/4 front-side standing pose, upright poised and warm confident stance, long flat black plush wings slightly relaxed and gently lifted off the sides, feet planted squarely. EXACT CANON FEATURES: soft black-and-off-white plush body with taller vertical-oval silhouette, continuous black plush crown and back, broad warm white cheeks, black neck collar connecting cleanly to black back, large plump off-white chest and belly with subtle central seam; VERY DISTINCT BLUE-GREEN / TEAL EYE RINGS around dark glossy eyes with GENTLE, RELAXED, KIND, WARM CONFIDENT gaze (strictly NO angry eyebrows, NO frowning slant, NO fierce look, NO eyelashes); HUGE thick chunky rounded-blunt three-color plush beak matching IMAGE 2: large bright red rounded front section, bold bright yellow middle vertical band, and light-gray triangular wedge side piece at the beak base with closed horizontal seam (never shrink into a small penguin beak); long flat soft black plush wings hanging low; short black tail in back; bright orange soft fabric feet each with three rounded stitched toes (no sharp claws, no shoes). Strictly NO clothes, NO apron, NO bow, NO accessories. Neutral warm-balanced stop-motion studio lighting showing rich velvety black and ivory fleece fibers with ZERO purple or pink bounce light on the white belly and cheeks. Placed centered on a completely flat, solid, uniform chroma-key purple-magenta background (#B042E8), ZERO floor plane, ZERO ground shadow, ZERO reflection, ZERO vignette, ZERO text, generous 12% clean purple-magenta margin on all four sides including below the orange feet."
+    },
+    {
+      "id": "hero_qianhuhu",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_qianhuhu_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_qianhuhu.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\钱虎虎\\钱虎虎·角色设定图V0.1.png"
+      ],
+      "prompt": "Isolated single handcrafted plush small red tiger girl character Qian Huhu (钱虎虎) matching IMAGE 1 faithfully, rendered in cinematic stop-motion miniature photography style (LAIKA / Pixar macro velvet plush detail). Full-body 3/4 front lively proud cute standing/sitting pose, head slightly tilted with stylish confidence. EXACT CANON FEATURES: vibrant saturated CHINESE RED fine short velvety plush fur (strictly Chinese red, NEVER ordinary orange tiger); oversized wide plump round head notably larger than her short chubby body; centered black embroidered Chinese character '王' on the forehead flanked by TWO bright golden-yellow circular dots above the eyes (dots strictly on forehead above eyes, NEVER cheek blush); round red outer ears with golden satin inner ears; flat embroidered dark oval eyes with white lower-side arc, crisp white highlight dot and one tiny outer corner lash (flat embroidery style, not protruding plastic domes); wide plump CREAMY-YELLOW lower cheeks and muzzle; dark brown rounded-triangle nose; red embroidered smiling mouth with pink inner tongue kept INSIDE the mouth and TWO small white tiger fangs showing at the upper edge; short black curved tiger stripes on head sides and limbs; creamy-yellow soft paw tips; red curved plush tail with blunt black tip curving up cleanly at her side (unmistakably a tail, not a hand); wearing/holding her signature soft red-edged golden satin round medallion with red auspicious embroidered motif tucked neatly against her side. Strictly NO harsh angry brows, NO long human limbs, NO rigid metal coin. Neutral warm-balanced stop-motion studio lighting with tactile short-velvet nap and satin sheen, ZERO green spill on the creamy-yellow fur. Placed centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO reflection, ZERO vignette, ZERO text, generous 12% clean green margin around the entire body and below the paws."
+    },
+    {
+      "id": "hero_xiaomaodou",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_xiaomaodou_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_xiaomaodou.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\小毛斗\\小毛斗·角色设定图V0.3.png",
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\小毛斗\\小毛斗·侧脸实拍参考2026-11-04.jpg"
+      ],
+      "prompt": "Isolated single handcrafted plush puppy character Xiao Maodou (小毛斗) matching IMAGE 1 (V0.3) and IMAGE 2 (real side photo) faithfully, rendered in cinematic stop-motion miniature photography style (LAIKA / Pixar macro terrycloth detail). Full-body 3/4 front clever mischievous sitting-ready pose, head playfully slightly tilted, one front paw poised forward playfully. EXACT CANON FEATURES: warm light-tan / oatmeal irregular shaggy terrycloth plush fur; COMPACT, FULL, ROUND HEAD with PLUMP FULL CHEEKS AND JAW matching IMAGE 2 (CRITICAL: NEVER elongate or stretch the head into a long narrow goofy face, forehead transitions smoothly into broad soft muzzle and full cheeks); large VERTICAL oval matte black fabric nose (distinctly tall/vertical, unlike his father's wide horizontal nose); small dark fabric eyes set fairly wide apart with a tiny upper light dot (NO oversized white sclera, NO sleepy droopy eyelids); strictly CLOSED mouth shown only by a subtle fine stitched black line tucked underneath with ZERO protruding tongue; long flat floppy ears; slightly slender soft plush limbs with black fabric paw-pads and a thin light-tan tail without black tip; wearing a thin RED NECK CORD holding ONE SINGLE completely CLEAR, TRANSPARENT, NON-GLOWING water-drop pendant (pointed top, rounded bottom, realistic plain clear glass/resin showing tan fur softly through it — strictly ZERO glow, ZERO magic sparkles, ZERO inner golden beads, ZERO light rays). Neutral warm-balanced stop-motion studio lighting with rich tactile terrycloth tufts, ZERO green color bounce on the fur. Placed centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO reflection, ZERO vignette, ZERO text, generous 12% clean green margin around the entire body and below the paws."
+    },
+    {
+      "id": "hero_xiaoxiaopa",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_xiaoxiaopa_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_xiaoxiaopa.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\小小趴\\小小趴·角色设定图V0.1.png",
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\小小趴\\IMG_20261104_201944.jpg"
+      ],
+      "prompt": "Isolated single handcrafted tiny chubby baby puffin plush character Xiao Xiaopa (小小趴) matching IMAGE 1 and IMAGE 2 faithfully, rendered in cinematic stop-motion miniature photography style (LAIKA / Pixar macro soft fleece detail). Full-body 3/4 front gentle sweet well-behaved standing pose, head gently tilted with attentive warmth, soft short black plush wings resting neatly at her sides. EXACT CANON FEATURES: small, chubby, short pear/egg-shaped soft black-and-off-white plush body (visibly smaller, rounder and cuter than mom puffin); plush black crown and back, plump fluffy off-white cheeks; CLEAR NARROW BLACK NECK BAND separating the white cheeks from the plump white belly (CRITICAL: white face and white belly MUST be cleanly divided by this thin black neck line, matching IMAGE 2); AMBER-ORANGE / ORANGE-BROWN EYE RINGS around gentle glossy dark round eyes (CRITICAL: strictly warm orange-amber eye rings, NEVER blue-green/teal, soft relaxed sweet expression with zero angry brows); distinct baby puffin beak matching IMAGE 1 & IMAGE 2: warm ORANGE rounded vertical-oval front marked with TWO THIN NESTED YELLOW INVERTED-U CURVED LINES, backed by a WIDE DARK CHARCOAL-GRAY beak base with a tiny yellow corner accent and closed horizontal stitch seam (strictly NOT a red beak, NOT a wide yellow block); tiny soft orange plush feet with rounded stitched toes. Strictly NO doctor coat, NO stethoscope, NO medical props, NO clothes, NO yellow fabric tag. Neutral warm-balanced stop-motion studio lighting showing ultra-soft fluffy cream-white and charcoal-black plush pile, ZERO green color spill on the white belly and cheeks. Placed centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO reflection, ZERO vignette, ZERO text, generous 14% clean green margin on all four sides including below the tiny orange feet."
+    },
+    {
+      "id": "hero_boboge",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_boboge_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_boboge.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\波波哥和焙焙鸡\\波波哥·角色设定图V0.3.png"
+      ],
+      "prompt": "Isolated single handcrafted human-shaped sewn plush doll character Boboge (波波哥, Grandpa) matching IMAGE 1 (V0.3) faithfully, rendered in cinematic stop-motion miniature photography style (LAIKA / Pixar macro cashmere & plush doll craftsmanship). Full-body 3/4 front warm friendly standing pose, relaxed hands gently poised with kindly calm warmth. EXACT CANON FEATURES: soft warm-beige fine short plush doll head and round fabric hands with slightly large cute doll proportions matching IMAGE 1 (NOT realistic human anatomy); black short side-parted plush hair swept neatly across the forehead with slight soft volume and visible plush ears; thick black embroidered eyebrows; narrow dark-brown embroidered eyes; small rounded fabric nose; gentle subtle asymmetrical CLOSED-mouth stitched smile (strictly ZERO visible teeth); wearing the EXACT V0.3 seamless fine-gauge cashmere pullover sweater: clear medium cornflower-blue knit torso, powder sky-blue long sleeves and slim ribbed crew neckline, and dark navy-blue ribbed cuffs on both sleeves (strictly seamless pullover, NO zipper, NO jacket, NO collar opening, NO pockets, NO logos); charcoal-gray plush trousers and dark charcoal rounded cloth shoes. Neutral warm-balanced stop-motion studio lighting highlighting the fine knitted cashmere stitches and soft felt face with ZERO green spill. Placed centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO reflection, ZERO vignette, ZERO text, generous 12% clean green margin around the entire doll and below the cloth shoes."
+    },
+    {
+      "id": "hero_beibeiji",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\hero_beibeiji_raw.png",
+      "final_matte_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\hero_beibeiji.png",
+      "chroma_mode": "green",
+      "chroma_hex": "#45D145",
+      "aspect_ratio": "1:1",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\波波哥和焙焙鸡\\焙焙鸡·角色设定图V0.3.png"
+      ],
+      "prompt": "Isolated single handcrafted human-shaped sewn plush doll character Beibeiji (焙焙鸡, Grandma) matching IMAGE 1 (V0.3) faithfully, rendered in cinematic stop-motion miniature photography style (LAIKA / Pixar macro cashmere & plush doll craftsmanship). Full-body 3/4 front warm affectionate standing pose, one soft fabric hand gently raised in a loving welcoming wave. EXACT CANON FEATURES: soft warm-beige fine short plush doll face with plump lifted smiling cheeks and soft fabric hands (cute sewn doll proportions matching IMAGE 1, NOT realistic human); dark black side-parted chin-length plush bob hair curving softly around both cheeks; delicate CHAMPAGNE-GOLD wire-frame near-round glasses with completely clear open transparent lenses clearly revealing her joyful smiling crescent embroidered eyes beneath (no glare obscuring eyes); warm broad stitched smiling mouth with narrow ivory upper tooth-band; wearing the EXACT V0.3 seamless fine vertically ribbed cashmere pullover sweater in very light ICY POWDER BLUE (cool pale icy blue, strictly NOT gray, NOT mint green, NOT dark blue) with fitted half-high mock neck and matching icy-blue ribbed cuffs and bottom hem (strictly NO hood, NO zipper, NO jacket, NO undershirt); charcoal-gray plush trousers and cream-white rounded cloth shoes. Neutral warm-balanced stop-motion studio lighting showing fine vertical cashmere knit ribs and soft matte plush skin with ZERO green spill on the pale icy-blue sweater or cream shoes. Placed centered on a completely flat, solid, uniform chroma-key green background (#45D145), ZERO floor plane, ZERO ground shadow, ZERO reflection, ZERO vignette, ZERO text, generous 12% clean green margin around the entire doll and below the cream shoes."
+    },
+    {
+      "id": "kv_starlight_blackout",
+      "output_path": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\key_visual\\V2_星夜停电主视觉.png",
+      "chroma_mode": "none",
+      "aspect_ratio": "16:9",
+      "reference_images": [
+        "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\requests\\ref_kv_five_plush.png",
+        "d:\\我的坚果云\\抱枕一家\\原始素材和设定\\波波哥和焙焙鸡\\波波哥和焙焙鸡·融合设定图V0.3.png"
+      ],
+      "prompt": "Breathtaking 16:9 cinematic Pixar / LAIKA stop-motion miniature movie key visual poster (STRICTLY ZERO TEXT, ZERO TITLE, ZERO LETTERS, ZERO WATERMARK). Inside a handcrafted miniature timber-beamed wooden attic right after an autumn rainstorm during a citywide blackout: a large tilted wooden skylight window spans the upper half, flung wide open onto a magnificent, crystal-clear deep midnight-indigo starry sky (#091124) filled with a glowing luminous Milky Way galaxy, delicate golden stardust, and a single soft shooting star gliding above fluffy wool-like midnight clouds. Directly beneath the skylight, seated snugly together on chunky hand-knitted cream wool blankets and cozy plush pillows, ALL SEVEN handcrafted plush family members (matching IMAGE 1's 5 animal plush dolls and IMAGE 2's 2 grandparent dolls faithfully!) huddle affectionately around ONE warm glowing amber miniature camping lantern (#FFBE6B) on the wooden floor, gazing warmly at each other and up toward the starlit skylight. Dramatic volumetric warm-vs-cool HD-2D cinema lighting: rich warm amber-gold lantern light illuminating their fuzzy terrycloth, velvet, knit cashmere and stitches from the center, contrasted against cool silvery-blue starlight rim lighting from the skylight above, shallow miniature tilt-shift depth of field with floating golden dust motes. EXACT 7-CHARACTER CANON CHECK: (1) Back-left Grandpa Boboge doll in V0.3 cornflower-blue torso & sky-blue sleeve cashmere crewneck pullover with navy cuffs, closed warm smile; (2) Back-right Grandma Beibeiji doll in V0.3 icy-blue ribbed half-high mock-neck cashmere pullover, delicate gold round wire glasses, warm smile; (3) Mid-left Dad Wang Baobao (shaggy tan terrycloth big dog, wide rounded-square muzzle, horizontal black nose, wide brick-red hanging tongue); (4) Mid-right Mom puffin (black-and-white plush puffin, BLUE-GREEN teal eye rings with gentle loving relaxed gaze zero angry brows, thick red-yellow-light-gray 3-color beak, orange feet); (5) Front-right Aunt Qian Huhu (vibrant Chinese red short plush small tiger, black '王' and two golden forehead dots, creamy-yellow plump cheeks, small fangs, red-edged golden satin soft medallion); (6) Front-center Xiao Maodou (compact round-cheeked shaggy tan puppy, NOT long face, vertical black nose, closed stitched mouth no tongue, thin red string with ONE plain clear NON-GLOWING transparent water-drop pendant resting quietly on his chest — STRICTLY ZERO glow, ZERO magic sparkles, ZERO light rays on the pendant!); (7) Snuggled tiny front-center-right baby puffin Xiao Xiaopa (chubby tiny black-and-white plush, AMBER-ORANGE eye rings, orange beak with thin yellow curved lines and dark charcoal base, narrow black neck line). All seven characters look genuinely crafted from real soft plush, wool, and cashmere; warm heartwarming wonder, zero text anywhere."
+    }
+  ]
+}

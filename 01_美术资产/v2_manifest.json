@@ -1,0 +1,300 @@
+{
+  "version": "V2.0",
+  "status": "approved_gate_v2b_final",
+  "style": "Cinematic Stop-Motion Plush x HD-2D Volumetric Diorama",
+  "canon_source": "原始素材和设定",
+  "sprite_spec": {
+    "canvas_size": [
+      1024,
+      1024
+    ],
+    "anchor_x": 0.5,
+    "foot_baseline_y": 0.94
+  },
+  "textures": {
+    "walnut_wood": {
+      "map": "textures/tex_walnut_wood_map.png",
+      "bump": "textures/tex_walnut_wood_bump.png",
+      "normal": "textures/tex_walnut_wood_normal.png",
+      "roughness": "textures/tex_walnut_wood_roughness.png",
+      "size": [
+        512,
+        512
+      ],
+      "seamless": true
+    },
+    "woven_rug": {
+      "map": "textures/tex_woven_rug_map.png",
+      "bump": "textures/tex_woven_rug_bump.png",
+      "normal": "textures/tex_woven_rug_normal.png",
+      "roughness": "textures/tex_woven_rug_roughness.png",
+      "size": [
+        512,
+        512
+      ],
+      "seamless": true
+    },
+    "knit_sofa": {
+      "map": "textures/tex_knit_sofa_map.png",
+      "bump": "textures/tex_knit_sofa_bump.png",
+      "normal": "textures/tex_knit_sofa_normal.png",
+      "roughness": "textures/tex_knit_sofa_roughness.png",
+      "size": [
+        512,
+        512
+      ],
+      "seamless": true
+    },
+    "red_velvet": {
+      "map": "textures/tex_red_velvet_map.png",
+      "bump": "textures/tex_red_velvet_bump.png",
+      "normal": "textures/tex_red_velvet_normal.png",
+      "roughness": "textures/tex_red_velvet_roughness.png",
+      "size": [
+        512,
+        512
+      ],
+      "seamless": true
+    },
+    "warm_wallpaper": {
+      "map": "textures/tex_warm_wallpaper_map.png",
+      "bump": "textures/tex_warm_wallpaper_bump.png",
+      "normal": "textures/tex_warm_wallpaper_normal.png",
+      "roughness": "textures/tex_warm_wallpaper_roughness.png",
+      "size": [
+        512,
+        512
+      ],
+      "seamless": true
+    },
+    "attic_timber": {
+      "map": "textures/tex_attic_timber_map.png",
+      "bump": "textures/tex_attic_timber_bump.png",
+      "normal": "textures/tex_attic_timber_normal.png",
+      "roughness": "textures/tex_attic_timber_roughness.png",
+      "size": [
+        512,
+        512
+      ],
+      "seamless": true
+    },
+    "plush_felt": {
+      "map": "textures/tex_plush_felt_map.png",
+      "bump": "textures/tex_plush_felt_bump.png",
+      "normal": "textures/tex_plush_felt_normal.png",
+      "roughness": "textures/tex_plush_felt_roughness.png",
+      "size": [
+        512,
+        512
+      ],
+      "seamless": true
+    },
+    "brass_brushed": {
+      "map": "textures/tex_brass_brushed_map.png",
+      "bump": "textures/tex_brass_brushed_bump.png",
+      "normal": "textures/tex_brass_brushed_normal.png",
+      "roughness": "textures/tex_brass_brushed_roughness.png",
+      "size": [
+        512,
+        512
+      ],
+      "seamless": true
+    }
+  },
+  "key_visual": {
+    "main": "key_visual/V2_星夜停电主视觉.png",
+    "width": 1344,
+    "height": 756,
+    "ready": true
+  },
+  "sprites": {
+    "qianhuhu": {
+      "path": "sprites/hero_qianhuhu.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.18,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.0
+    },
+    "xiaomaodou": {
+      "path": "sprites/hero_xiaomaodou.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.2,
+      "chroma_mode": "green",
+      "residual_edge_spill": 5e-05
+    },
+    "xiaoxiaopa": {
+      "path": "sprites/hero_xiaoxiaopa.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 0.92,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.0
+    },
+    "boboge": {
+      "path": "sprites/hero_boboge.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.68,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.0
+    },
+    "wangbaobao": {
+      "path": "sprites/hero_wangbaobao.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.45,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.0
+    },
+    "beibeiji": {
+      "path": "sprites/hero_beibeiji.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.56,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.00012
+    },
+    "puffin": {
+      "path": "sprites/hero_puffin.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.22,
+      "chroma_mode": "magenta",
+      "residual_edge_spill": 0.00244
+    },
+    "wangbaobao_lantern": {
+      "path": "sprites/wangbaobao_lantern.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.45,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.0
+    },
+    "puffin_command": {
+      "path": "sprites/puffin_command.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.22,
+      "chroma_mode": "magenta",
+      "residual_edge_spill": 0.0024
+    },
+    "qianhuhu_ribbon": {
+      "path": "sprites/qianhuhu_ribbon.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.18,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.0
+    },
+    "xiaomaodou_calling": {
+      "path": "sprites/xiaomaodou_calling.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.2,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.0
+    },
+    "wangbaobao_sheepish": {
+      "path": "sprites/wangbaobao_sheepish.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.45,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.0
+    },
+    "xiaomaodou_crying": {
+      "path": "sprites/xiaomaodou_crying.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.2,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.0
+    },
+    "boboge_beibeiji_warm": {
+      "path": "sprites/boboge_beibeiji_warm.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 1.68,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.00018
+    },
+    "xiaoxiaopa_tea": {
+      "path": "sprites/xiaoxiaopa_tea.png",
+      "width": 1024,
+      "height": 1024,
+      "anchor_x": 0.5,
+      "foot_baseline_y": 0.9404,
+      "world_scale_h": 0.92,
+      "chroma_mode": "green",
+      "residual_edge_spill": 0.0
+    }
+  },
+  "backgrounds": {
+    "living_rain_lit": {
+      "path": "backgrounds/bg_living_rain_lit.png",
+      "width": 1344,
+      "height": 756,
+      "aspect": "16:9"
+    },
+    "living_blackout": {
+      "path": "backgrounds/bg_living_blackout.png",
+      "width": 1344,
+      "height": 756,
+      "aspect": "16:9"
+    },
+    "bank_counter": {
+      "path": "backgrounds/bg_bank_counter.png",
+      "width": 1344,
+      "height": 756,
+      "aspect": "16:9"
+    },
+    "herbal_window": {
+      "path": "backgrounds/bg_herbal_window.png",
+      "width": 1344,
+      "height": 756,
+      "aspect": "16:9"
+    },
+    "attic_skylight": {
+      "path": "backgrounds/bg_attic_skylight.png",
+      "width": 1344,
+      "height": 756,
+      "aspect": "16:9"
+    },
+    "starry_cloud_sea": {
+      "path": "backgrounds/bg_starry_cloud_sea.png",
+      "width": 1344,
+      "height": 756,
+      "aspect": "16:9"
+    }
+  }
+}

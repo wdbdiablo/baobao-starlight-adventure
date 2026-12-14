@@ -1,0 +1,31 @@
+[
+  {
+    "id": "xiaoxiaopa_tea",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\xiaoxiaopa_tea_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\xiaoxiaopa_tea.png",
+    "mode": "green",
+    "sampled_bg_rgb": [
+      70.0,
+      207.0,
+      64.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      238,
+      84,
+      547,
+      881
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8604,
+    "residual_edge_spill": 0.0
+  }
+]

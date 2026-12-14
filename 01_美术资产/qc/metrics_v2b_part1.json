@@ -1,0 +1,118 @@
+[
+  {
+    "id": "wangbaobao_lantern",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\wangbaobao_lantern_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\wangbaobao_lantern.png",
+    "mode": "green",
+    "sampled_bg_rgb": [
+      69.0,
+      208.0,
+      62.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      152,
+      84,
+      720,
+      881
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8604,
+    "residual_edge_spill": 0.0
+  },
+  {
+    "id": "puffin_command",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\puffin_command_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\puffin_command.png",
+    "mode": "magenta",
+    "sampled_bg_rgb": [
+      178.0,
+      65.0,
+      232.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      129,
+      84,
+      765,
+      881
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8604,
+    "residual_edge_spill": 0.0024
+  },
+  {
+    "id": "qianhuhu_ribbon",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\qianhuhu_ribbon_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\qianhuhu_ribbon.png",
+    "mode": "green",
+    "sampled_bg_rgb": [
+      71.0,
+      207.0,
+      65.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      101,
+      83,
+      822,
+      881
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8604,
+    "residual_edge_spill": 0.0
+  },
+  {
+    "id": "xiaomaodou_calling",
+    "input": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\raw\\xiaomaodou_calling_raw.png",
+    "output": "d:\\我的坚果云\\抱枕一家\\抱抱一家·星夜剧场与3D冒险\\01_美术资产\\sprites\\xiaomaodou_calling.png",
+    "mode": "green",
+    "sampled_bg_rgb": [
+      69.0,
+      206.0,
+      67.0
+    ],
+    "source_size": [
+      1024,
+      1024
+    ],
+    "output_size": [
+      1024,
+      1024
+    ],
+    "sprite_box": [
+      71,
+      90,
+      881,
+      875
+    ],
+    "foot_baseline_y": 963,
+    "foot_baseline_ratio": 0.9404,
+    "opaque_height_ratio": 0.8545,
+    "residual_edge_spill": 0.0
+  }
+]
