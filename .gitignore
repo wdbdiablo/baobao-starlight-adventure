@@ -1,0 +1,16 @@
+# OS & Python caches
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+*.pyo
+
+# High-bitrate cinema master (>100MB GitHub file limit — uploaded intact to GitHub Release v2.0.0!)
+# GitHub Pages streams 03_真动态动画短片/停电夜的星光来电_web_1080p.mp4 (62.19 MB, 1080p 30fps +faststart)
+03_真动态动画短片/停电夜的星光来电_1080p_master.mp4
+
+# Intermediate raw chroma renders, uncompressed WAV stems & temp render frames
+01_美术资产/raw/
+03_真动态动画短片/audio/
+03_真动态动画短片/_work/

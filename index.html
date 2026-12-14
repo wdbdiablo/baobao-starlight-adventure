@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D182E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="抱抱一家 V2：停电夜的星光大冒险——实时 3D 互动冒险游戏、真动态 1080p 电影短片与手办级角色世界观数字画册，Mac 与 iPhone 免登录直玩。" />
+  <title>抱抱一家 · 星夜剧场与 3D 冒险 V2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23FFF2C2'/%3E%3Cstop offset='50%25' stop-color='%23F5B95E'/%3E%3Cstop offset='100%25' stop-color='%23C97A24'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230D182E'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23F5B95E' fill-opacity='.18'/%3E%3Cpath d='M32 11l5.6 13.6L52 26.2 40.9 35.8 44.2 50 32 42.5 19.8 50l3.3-14.2L12 26.2l14.4-1.6z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='4.2' fill='%23FFF9E8'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --night-deep: #091122;
+      --night-base: #0D182E;
+      --night-mid: #142444;
+      --night-elev: rgba(20, 35, 64, 0.66);
+      --night-glass: rgba(13, 24, 46, 0.72);
+      --lamp-gold: #F5B95E;
+      --lamp-bright: #FFE2A8;
+      --lamp-warm: #E8963B;
+      --lamp-glow: rgba(245, 185, 94, 0.34);
+      --ivory: #F8F3E9;
+      --mist: #C8D4EA;
+      --muted: #8FA2C4;
+      --border-soft: rgba(255, 255, 255, 0.11);
+      --border-gold: rgba(245, 185, 94, 0.32);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-cinema: 0 28px 80px rgba(3, 8, 20, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --shadow-lamp: 0 14px 40px rgba(245, 185, 94, 0.28);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+      --nav-h: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--night-deep);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% -10%, rgba(45, 76, 138, 0.45), transparent 65%),
+        radial-gradient(ellipse 65% 50% at 85% 18%, rgba(245, 185, 94, 0.14), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 12% 52%, rgba(74, 114, 189, 0.16), transparent 60%),
+        linear-gradient(180deg, #0A1326 0%, #0D182E 42%, #0A1325 100%);
+      color: var(--ivory);
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    /* Ambient Starfield & Warm Firefly Canvas */
+    #starfield-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Breathing Warm Aura Layers */
+    .ambient-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient-aura::before,
+    .ambient-aura::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      will-change: transform, opacity;
+    }
+    .ambient-aura::before {
+      width: min(62vw, 760px);
+      height: min(62vw, 760px);
+      top: -160px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(245, 185, 94, 0.16), rgba(245, 185, 94, 0) 70%);
+      animation: breatheAura 11s ease-in-out infinite alternate;
+    }
+    .ambient-aura::after {
+      width: min(56vw, 680px);
+      height: min(56vw, 680px);
+      bottom: -140px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(96, 146, 232, 0.16), rgba(13, 24, 46, 0) 72%);
+      animation: breatheAura 14s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes breatheAura {
+      0% { transform: translate3d(0, 0, 0) scale(0.95); opacity: 0.65; }
+      100% { transform: translate3d(18px, 14px, 0) scale(1.08); opacity: 1; }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Top Glass Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right));
+      background: rgba(10, 19, 38, 0.72);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(22px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(245, 185, 94, 0.25), rgba(20, 36, 68, 0.9));
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 22px rgba(245, 185, 94, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ivory);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--lamp-gold);
+      letter-spacing: 0.08em;
+      opacity: 0.92;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--mist);
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ivory);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #161108;
+      background: linear-gradient(135deg, #FFE1A6 0%, #F5B95E 55%, #E79B3F 100%);
+      box-shadow: 0 6px 22px rgba(245, 185, 94, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(245, 185, 94, 0.45);
+    }
+
+    /* Main Content Container */
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 46px 0 68px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 185, 94, 0.12);
+      border: 1px solid rgba(245, 185, 94, 0.34);
+      color: var(--lamp-bright);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lamp-gold);
+      box-shadow: 0 0 10px var(--lamp-gold);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.65; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .hero-title {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.7vw, 58px);
+      line-height: 1.13;
+      letter-spacing: 0.02em;
+      font-weight: 700;
+      background: linear-gradient(180deg, #FFFDF8 15%, #FCE6BE 62%, #F5B95E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 26px;
+      font-size: clamp(15px, 1.45vw, 17.5px);
+      color: var(--mist);
+      max-width: 540px;
+      line-height: 1.78;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 650;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-primary {
+      color: #1A1206;
+      background: linear-gradient(135deg, #FFE5B2 0%, #F5B95E 52%, #E59233 100%);
+      box-shadow: 0 12px 34px rgba(245, 185, 94, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(245, 185, 94, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-glass {
+      color: var(--ivory);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.16);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(245, 185, 94, 0.42);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--mist);
+      background: rgba(16, 30, 56, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .pill-badge strong {
+      color: var(--lamp-bright);
+      font-weight: 600;
+    }
+
+    /* Hero Cinema Poster Frame */
+    .hero-poster-wrap {
+      position: relative;
+      perspective: 1100px;
+    }
+
+    .hero-poster-glow {
+      position: absolute;
+      inset: -16px;
+      border-radius: 36px;
+      background: radial-gradient(circle at 50% 62%, rgba(245, 185, 94, 0.34), rgba(68, 114, 206, 0.16) 54%, transparent 74%);
+      filter: blur(28px);
+      z-index: 0;
+      animation: posterGlow 6.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes posterGlow {
+      0% { opacity: 0.72; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1.03); }
+    }
+
+    .hero-poster-card {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(155deg, #16284B 0%, #0D182E 60%, #1F1B21 100%);
+      border: 1px solid rgba(245, 185, 94, 0.34);
+      box-shadow: var(--shadow-cinema);
+      aspect-ratio: 16 / 9;
+      cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+
+    .hero-poster-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 185, 94, 0.58);
+    }
+
+    .hero-poster-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-poster-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .poster-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 17, 34, 0.14) 0%, rgba(9, 17, 34, 0) 24%, rgba(9, 17, 34, 0) 74%, rgba(9, 17, 34, 0.78) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 16px;
+      pointer-events: none;
+    }
+
+    .poster-top-tags {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .poster-tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ivory);
+      background: rgba(9, 17, 34, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .poster-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .poster-caption h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: #FFF8EB;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .poster-caption p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: rgba(232, 239, 252, 0.88);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    .zoom-hint {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--lamp-bright);
+      background: rgba(245, 185, 94, 0.16);
+      border: 1px solid rgba(245, 185, 94, 0.36);
+    }
+
+    /* Quick Entrance Strip */
+    .hall-strip {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .hall-ticket {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--night-elev);
+      border: 1px solid var(--border-soft);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .hall-ticket:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-gold);
+      background: rgba(24, 42, 76, 0.78);
+    }
+
+    .ticket-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(245, 185, 94, 0.22), rgba(245, 185, 94, 0.05));
+      border: 1px solid rgba(245, 185, 94, 0.32);
+      display: grid;
+      place-items: center;
+      color: var(--lamp-bright);
+      flex-shrink: 0;
+    }
+
+    .ticket-meta {
+      min-width: 0;
+    }
+
+    .ticket-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--lamp-gold);
+      text-transform: uppercase;
+    }
+
+    .ticket-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ivory);
+      margin: 2px 0;
+    }
+
+    .ticket-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Section Header Pattern */
+    .hall-section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--lamp-gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.2;
+      color: var(--ivory);
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: 15px;
+      color: var(--mist);
+      max-width: 680px;
+    }
+
+    /* Hall 1: 3D Adventure Showcase */
+    .game-showcase {
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(245, 185, 94, 0.16), transparent 46%),
+        radial-gradient(circle at 86% 88%, rgba(84, 134, 224, 0.2), transparent 52%),
+        rgba(16, 29, 55, 0.74);
+      border: 1px solid rgba(245, 185, 94, 0.26);
+      box-shadow: var(--shadow-cinema);
+      overflow: hidden;
+      padding: 32px;
+    }
+
+    .game-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .game-stage-preview {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0B152A;
+      cursor: zoom-in;
+    }
+
+    .game-stage-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease, opacity 0.35s ease;
+    }
+
+    .game-stage-preview:hover img {
+      transform: scale(1.03);
+    }
+
+    .stage-badge-bar {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(9, 17, 34, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .stage-badge-bar strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--lamp-bright);
+    }
+
+    .stage-badge-bar span {
+      display: block;
+      font-size: 12px;
+      color: var(--mist);
+    }
+
+    .game-launch-panel h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.4vw, 29px);
+      color: #FFF9EE;
+    }
+
+    .game-launch-panel p {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--mist);
+      line-height: 1.75;
+    }
+
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .device-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 17, 34, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .device-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lamp-bright);
+      margin-bottom: 4px;
+    }
+
+    .device-card-desc {
+      font-size: 12px;
+      color: var(--mist);
+      line-height: 1.55;
+    }
+
+    .game-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-launch-3d {
+      min-height: 54px;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 750;
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .chapter-card {
+      text-align: left;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 17, 34, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--ivory);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .chapter-card:hover,
+    .chapter-card.is-active {
+      transform: translateY(-3px);
+      background: rgba(27, 46, 82, 0.72);
+      border-color: rgba(245, 185, 94, 0.55);
+      box-shadow: 0 12px 30px rgba(4, 10, 24, 0.4);
+    }
+
+    .chapter-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lamp-gold);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .chapter-card h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: #FFF9EE;
+    }
+
+    .chapter-card p {
+      margin: 0 0 10px;
+      font-size: 12.8px;
+      color: var(--mist);
+      line-height: 1.6;
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--lamp-bright);
+      background: rgba(245, 185, 94, 0.14);
+      border: 1px solid rgba(245, 185, 94, 0.25);
+    }
+
+    /* Hall 2: IMAX Warm Lamp Cinema */
+    .cinema-shell {
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(245, 185, 94, 0.14), transparent 62%),
+        rgba(11, 20, 39, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-cinema);
+      padding: 28px;
+    }
+
+    .cinema-screen-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #040812;
+      border: 1px solid rgba(245, 185, 94, 0.34);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 46px rgba(245, 185, 94, 0.12);
+      aspect-ratio: 16 / 9;
+    }
+
+    .cinema-screen-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #040812;
+    }
+
+    .cinema-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: var(--mist);
+    }
+
+    .cinema-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--lamp-bright);
+      font-weight: 600;
+    }
+
+    .chapter-jump-header {
+      margin: 22px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-jump-header h3 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ivory);
+    }
+
+    .chapter-jump-header span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .chapter-rail {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .jump-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--ivory);
+      text-align: left;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .jump-btn:hover {
+      background: rgba(245, 185, 94, 0.12);
+      border-color: rgba(245, 185, 94, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .jump-btn.is-current {
+      background: linear-gradient(135deg, rgba(245, 185, 94, 0.24), rgba(245, 185, 94, 0.1));
+      border-color: var(--lamp-gold);
+      box-shadow: 0 0 20px rgba(245, 185, 94, 0.2);
+    }
+
+    .jump-time {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--lamp-gold);
+      font-weight: 700;
+    }
+
+    .jump-name {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--ivory);
+      line-height: 1.3;
+    }
+
+    /* Curated Motion Stills */
+    .stills-block {
+      margin-top: 28px;
+    }
+
+    .stills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .still-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0D182E;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: zoom-in;
+      transition: transform 0.24s ease, border-color 0.24s ease;
+    }
+
+    .still-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 185, 94, 0.45);
+    }
+
+    .still-thumb {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #091122;
+    }
+
+    .still-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .still-card:hover .still-thumb img {
+      transform: scale(1.05);
+    }
+
+    .still-info {
+      padding: 11px 13px;
+    }
+
+    .still-info strong {
+      display: block;
+      font-size: 13px;
+      color: #FFF8EB;
+      margin-bottom: 3px;
+    }
+
+    .still-info span {
+      display: block;
+      font-size: 11.8px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Why True Motion Animation Reveal Cards */
+    .behind-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .behind-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(160deg, rgba(26, 44, 78, 0.52), rgba(11, 20, 39, 0.72));
+      border: 1px solid rgba(245, 185, 94, 0.18);
+    }
+
+    .behind-num {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lamp-gold);
+      margin-bottom: 8px;
+    }
+
+    .behind-card h4 {
+      margin: 0 0 7px;
+      font-size: 14.5px;
+      color: #FFF7E8;
+    }
+
+    .behind-card p {
+      margin: 0;
+      font-size: 12.6px;
+      color: var(--mist);
+      line-height: 1.62;
+    }
+
+    /* Hall 3: 7 Family Members 3D Tilt Star Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .char-tilt-card {
+      --rx: 0deg;
+      --ry: 0deg;
+      --gx: 50%;
+      --gy: 35%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      background:
+        radial-gradient(circle at var(--gx) var(--gy), rgba(245, 185, 94, 0.2), transparent 56%),
+        linear-gradient(165deg, rgba(24, 42, 76, 0.82) 0%, rgba(12, 22, 43, 0.9) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 46px rgba(3, 8, 20, 0.45);
+      transform-style: preserve-3d;
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.18s ease-out, border-color 0.24s ease, box-shadow 0.24s ease;
+      overflow: hidden;
+    }
+
+    .char-tilt-card:hover {
+      border-color: rgba(245, 185, 94, 0.55);
+      box-shadow: 0 24px 56px rgba(3, 8, 20, 0.6), 0 0 32px rgba(245, 185, 94, 0.14);
+    }
+
+    .char-tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle 220px at var(--gx) var(--gy), rgba(255, 232, 180, 0.16), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .char-tilt-card:hover::after {
+      opacity: 1;
+    }
+
+    .char-stage {
+      position: relative;
+      height: 205px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      background:
+        radial-gradient(circle at 50% 72%, rgba(245, 185, 94, 0.22), transparent 64%),
+        linear-gradient(180deg, rgba(9, 17, 34, 0.56), rgba(18, 33, 62, 0.72));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      transform: translateZ(18px);
+    }
+
+    .char-stage img {
+      max-height: 182px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 18px rgba(3, 8, 20, 0.55));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .char-tilt-card:hover .char-stage img {
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    .char-role-pill {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 650;
+      color: var(--lamp-bright);
+      background: rgba(245, 185, 94, 0.14);
+      border: 1px solid rgba(245, 185, 94, 0.28);
+      margin-bottom: 7px;
+    }
+
+    .char-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .char-name-row h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: #FFF9EE;
+    }
+
+    .char-name-row span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .char-hook {
+      margin: 0 0 12px;
+      font-size: 12.8px;
+      color: var(--mist);
+      line-height: 1.58;
+      flex: 1;
+    }
+
+    .char-link-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--lamp-gold);
+    }
+
+    /* 8th Card: Cloud Grandpa & Full Artbook Portal Card */
+    .artbook-feature-card {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(245, 185, 94, 0.26), transparent 62%),
+        linear-gradient(160deg, rgba(31, 47, 82, 0.92), rgba(12, 22, 43, 0.96));
+      border-color: rgba(245, 185, 94, 0.42);
+      justify-content: space-between;
+    }
+
+    .cloud-emblem {
+      height: 205px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(245, 185, 94, 0.22), rgba(13, 24, 46, 0.72) 70%);
+      border: 1px dashed rgba(245, 185, 94, 0.42);
+    }
+
+    .cloud-emblem strong {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--lamp-bright);
+    }
+
+    .cloud-emblem span {
+      font-size: 12.2px;
+      color: var(--mist);
+      line-height: 1.55;
+    }
+
+    /* Cloud Grandpa Poetic Whisper Banner */
+    .whisper-banner {
+      margin-top: 26px;
+      padding: 24px 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(125deg, rgba(245, 185, 94, 0.12), rgba(20, 36, 68, 0.72) 55%, rgba(13, 24, 46, 0.88));
+      border: 1px solid rgba(245, 185, 94, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .whisper-quote {
+      max-width: 720px;
+    }
+
+    .whisper-quote small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--lamp-gold);
+      margin-bottom: 6px;
+    }
+
+    .whisper-quote blockquote {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 1.8vw, 20px);
+      color: #FFF8EB;
+      line-height: 1.65;
+    }
+
+    .whisper-quote p {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 40px;
+      padding: 36px 24px calc(38px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 13, 27, 0.76);
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--mist);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--lamp-bright);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(5, 10, 22, 0.9);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      position: relative;
+      max-width: min(1120px, 94vw);
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-panel img {
+      max-width: 100%;
+      max-height: 76dvh;
+      border-radius: 18px;
+      border: 1px solid rgba(245, 185, 94, 0.35);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.75);
+      background: #0B152A;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      color: var(--ivory);
+      font-size: 14px;
+      max-width: 720px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      right: max(18px, env(safe-area-inset-right));
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(13, 24, 46, 0.85);
+      color: var(--ivory);
+      font-size: 22px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--lamp-gold);
+      color: var(--lamp-bright);
+    }
+
+    /* Responsive Matrix: 1280, 1024, 844x390 landscape, 390x844 iPhone portrait */
+    @media (max-width: 1120px) {
+      .hero-grid,
+      .game-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .chapters-grid,
+      .stills-grid,
+      .behind-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .chapter-rail {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+      .hall-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --nav-h: 60px;
+      }
+      .container {
+        padding: 0 16px;
+      }
+      section[id] {
+        scroll-margin-top: 70px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .nav-cta {
+        padding: 8px 13px;
+        font-size: 12px;
+      }
+      .hero {
+        padding: 18px 0 38px;
+      }
+      .hero-grid {
+        gap: 18px;
+      }
+      .hero-poster-wrap {
+        order: -1;
+      }
+      .hero-poster-card {
+        border-radius: 20px;
+      }
+      .poster-overlay {
+        display: none;
+      }
+      .eyebrow {
+        margin-bottom: 10px;
+        font-size: 11.5px;
+      }
+      .hero-title {
+        font-size: 30px;
+        margin-bottom: 10px;
+      }
+      .hero-subtitle {
+        font-size: 14px;
+        margin-bottom: 16px;
+        line-height: 1.65;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+        margin-bottom: 16px;
+      }
+      .hero-actions .btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+      }
+      .hall-section {
+        padding: 42px 0;
+      }
+      .game-showcase,
+      .cinema-shell {
+        padding: 18px;
+        border-radius: 22px;
+      }
+      .device-grid,
+      .chapters-grid,
+      .stills-grid,
+      .behind-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .poster-caption h2 {
+        font-size: 15px;
+      }
+      .poster-caption p {
+        font-size: 11.5px;
+      }
+      .zoom-hint {
+        display: none;
+      }
+      .whisper-banner {
+        padding: 18px;
+      }
+    }
+
+    /* Compact Landscape Phone (844x390) Optimization */
+    @media (max-height: 450px) and (orientation: landscape) {
+      :root {
+        --nav-h: 52px;
+      }
+      .hero {
+        padding: 20px 0 32px;
+      }
+      .cinema-screen-frame {
+        max-height: 74dvh;
+        margin: 0 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-aura" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="#top" aria-label="抱抱一家 星夜剧场首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5l2.4 5.9 6.3.7-4.8 4.2 1.4 6.2L12 16.2l-5.3 3.3 1.4-6.2-4.8-4.2 6.3-.7L12 2.5z" fill="#F5B95E"/>
+            <circle cx="12" cy="12" r="2.2" fill="#FFF9EA"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">抱抱一家 · 星夜剧场</span>
+          <span class="brand-sub">V2 实时 3D 冒险 × 真动态电影</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="展馆主导航">
+        <a href="#top">星夜序幕</a>
+        <a href="#hall-game">3D 大冒险</a>
+        <a href="#hall-cinema">IMAX 暖灯影院</a>
+        <a href="#hall-gallery">星光画廊</a>
+        <a href="04_数字画册与展馆/角色与世界观画册.html">手办级画册</a>
+      </nav>
+
+      <a class="nav-cta" href="02_3D互动冒险游戏/index.html">
+        <span>开启 3D 冒险</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>V2 全新重制 · 电影级手作毛绒 × HD-2D 暖光戏剧</span>
+            </div>
+            <h1 class="hero-title">抱抱一家 V2<br />停电夜的星光大冒险</h1>
+            <p class="hero-subtitle">
+              一场初秋暴雨停电，四盏逐一点亮的琥珀小暖灯，与推开阁楼天窗后漫天倾泻的银河——七位毛绒家人的实时 3D 冒险、真动态 1080p 电影短片与手办级角色画册，Mac 与 iPhone 免登录直达。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="02_3D互动冒险游戏/index.html">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+                <span>进入实时 3D 大冒险</span>
+              </a>
+              <a class="btn btn-glass" href="#hall-cinema">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+                </svg>
+                <span>观看真动态电影</span>
+              </a>
+              <a class="btn btn-glass" href="04_数字画册与展馆/角色与世界观画册.html">
+                <span>翻阅角色画册</span>
+              </a>
+            </div>
+            <div class="hero-badges">
+              <span class="pill-badge"><strong>Mac &amp; iPhone 免登录直玩</strong></span>
+              <span class="pill-badge"><strong>实时 3D 漫游</strong> · 360° 全家福相册导出</span>
+              <span class="pill-badge"><strong>1080p 30fps</strong> · 真动态电影短片</span>
+            </div>
+          </div>
+
+          <div class="hero-poster-wrap">
+            <div class="hero-poster-glow" aria-hidden="true"></div>
+            <figure class="hero-poster-card" id="hero-poster-btn" role="button" tabindex="0" aria-label="点击全屏欣赏 V2 星夜停电主视觉海报">
+              <img id="hero-poster-img" src="" alt="抱抱一家 V2 星夜停电主视觉海报：七位毛绒家人围着暖灯在阁楼天窗下仰望银河" />
+              <figcaption class="poster-overlay">
+                <div class="poster-top-tags">
+                  <span class="poster-tag">V2 旗舰主视觉</span>
+                  <span class="poster-tag">16:9 电影微缩美学</span>
+                </div>
+                <div class="poster-caption">
+                  <div>
+                    <h2>星夜停电 · 暖灯与银河交辉</h2>
+                    <p>王抱抱、puffin、钱虎虎、小毛斗、小小趴、波波哥与焙焙鸡全员集结</p>
+                  </div>
+                  <span class="zoom-hint">点击赏大图</span>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 3 Exhibition Hall Quick Tickets -->
+        <div class="hall-strip" aria-label="三大沉浸展厅直达入口">
+          <a class="hall-ticket" href="#hall-game">
+            <span class="ticket-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.8l8.2 4.7v9L12 21.2l-8.2-4.7v-9L12 2.8z" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="ticket-meta">
+              <span class="ticket-num">Hall 01 · 3D Adventure</span>
+              <div class="ticket-title">实时 3D 互动大冒险</div>
+              <p class="ticket-desc">手电寻踪、月光铜镜、闻香冲茶与 3D 自由摄影</p>
+            </span>
+          </a>
+
+          <a class="hall-ticket" href="#hall-cinema">
+            <span class="ticket-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="ticket-meta">
+              <span class="ticket-num">Hall 02 · IMAX Cinema</span>
+              <div class="ticket-title">真动态电影短片</div>
+              <p class="ticket-desc">多层视差运镜 + 语音驱动角色表演 + 云海银河长镜头</p>
+            </span>
+          </a>
+
+          <a class="hall-ticket" href="#hall-gallery">
+            <span class="ticket-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3.5l2.2 5.4 5.8.5-4.4 3.8 1.3 5.7-4.9-3-4.9 3 1.3-5.7L4 9.4l5.8-.5L12 3.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="ticket-meta">
+              <span class="ticket-num">Hall 03 · Starlight Artbook</span>
+              <div class="ticket-title">7 位家人星光画廊</div>
+              <p class="ticket-desc">3D 视差倾斜手办卡、微距放大镜与三代互动图谱</p>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hall 1: Real-Time 3D Interactive Adventure -->
+    <section class="hall-section" id="hall-game">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Hall 01 · Real-Time 3D HD-2D Adventure</div>
+            <h2 class="section-title">实时 3D 互动大冒险：《停电夜的星光大冒险》</h2>
+            <p class="section-lead">
+              提着实时 3D 聚光手电走进手作毛绒家园——在暗夜客厅寻算盘珠、在钱虎银行推 Q 弹抱枕转铜镜折月光、在本草窗台闻香寻页按火候冲桂花陈皮茶，最终推开阁楼天窗收集 8 颗星光记忆并解锁 360° 全家福 3D 摄影模式！
+            </p>
+          </div>
+          <a class="btn btn-glass" href="02_3D互动冒险游戏/index.html">全屏直达游戏 →</a>
+        </div>
+
+        <div class="game-showcase">
+          <div class="game-top">
+            <div class="game-stage-preview" id="game-preview-box" role="button" tabindex="0" aria-label="点击放大查看当前章节舞台概念预览">
+              <img id="game-preview-img" src="" alt="3D 冒险游戏场景预览" />
+              <div class="stage-badge-bar">
+                <div>
+                  <strong id="game-preview-title">第 1 章 · 雨夜客厅 · 3D 手电寻踪</strong>
+                  <span id="game-preview-sub">实时暖金聚光手电照亮深蓝客厅，寻回 4 颗滚落的铜算盘珠</span>
+                </div>
+                <span class="poster-tag">3D 可自由漫游</span>
+              </div>
+            </div>
+
+            <div class="game-launch-panel">
+              <h3>点亮全屋四盏暖灯，推开漫天银河</h3>
+              <p>
+                无需安装、无需登录账号，Mac 与 iPhone/iPad Safari 打开即刻进入连通式 3D 微缩毛绒家园。随着四章剧情逐一化解，全屋灯光从停电幽蓝渐次亮成琥珀暖灯奇景，更可解锁 <strong>3D 自由环绕相机摄影模式</strong>，一键导出 1920×1080 高清全家福。
+              </p>
+
+              <div class="device-grid">
+                <div class="device-card">
+                  <div class="device-card-title">Mac / 桌面浏览器</div>
+                  <div class="device-card-desc">WASD / 方向键漫游 · 点击地面自动寻路 · E / 空格互动 · 鼠标拖转 3D 摄影镜头一键下载 PNG</div>
+                </div>
+                <div class="device-card">
+                  <div class="device-card-title">iPhone / iPad Safari</div>
+                  <div class="device-card-desc">自动浮现左手虚拟摇杆 + 右手大号互动键 · 全屏适配 · 3D 合影内置长按预览直接保存相册</div>
+                </div>
+              </div>
+
+              <div class="game-cta-row">
+                <a class="btn btn-primary btn-launch-3d" href="02_3D互动冒险游戏/index.html">
+                  <span>立即开始 3D 大冒险</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <span class="pill-badge"><strong>免登录</strong> · 零外部依赖秒开</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Chapter Spoiler Highlight Cards -->
+          <div class="chapters-grid" id="game-chapters-grid" role="tablist" aria-label="四大章节剧情亮点"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hall 2: IMAX Warm Lamp Cinema -->
+    <section class="hall-section" id="hall-cinema">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Hall 02 · IMAX Warm Lamp Cinema</div>
+            <h2 class="section-title">真动态电影短片：《停电夜的星光来电》</h2>
+            <p class="section-lead">
+              4 分 45 秒全动态电影短片（1920×1080 30fps），以多平面 3D 视差运镜、8 角色真声 RMS 能量包络驱动动态表演、实时雨幕手电与终幕 3D 穿窗云海银河长镜头，带来笑中带泪的家庭暖意。
+            </p>
+          </div>
+          <span class="pill-badge"><strong>Mac &amp; iOS Safari 原生优化</strong> · 流畅秒播</span>
+        </div>
+
+        <div class="cinema-shell">
+          <div class="cinema-screen-frame">
+            <video
+              id="v2-movie-player"
+              controls
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+              controlsList="nodownload"
+              aria-label="抱抱一家 V2 真动态电影短片 停电夜的星光来电"
+            >
+              <source id="v2-movie-source" src="03_真动态动画短片/停电夜的星光来电_web_1080p.mp4" type="video/mp4" />
+              您的浏览器暂不支持内嵌 MP4 播放，请直接打开 03_真动态动画短片/停电夜的星光来电_web_1080p.mp4 观看。
+            </video>
+          </div>
+
+          <div class="cinema-meta-bar">
+            <span class="cinema-status-pill">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span id="cinema-current-label">准备就绪 · 1080p 30fps Web 流媒体版（04:45 · 62.4 MB · H.264 + AAC 立体声）</span>
+            </span>
+            <span id="cinema-time-readout">00:00 / --:--</span>
+          </div>
+
+          <!-- One-Click Chapter Jump -->
+          <div class="chapter-jump-header">
+            <h3>电影分幕 · 一键直达高光瞬间</h3>
+            <span>点击任意场次即可精准跳转并播放</span>
+          </div>
+          <div class="chapter-rail" id="cinema-chapters-rail"></div>
+
+          <!-- Curated Dynamic Frames Gallery -->
+          <div class="stills-block">
+            <div class="chapter-jump-header">
+              <h3>精选电影画幅与光影场景赏析</h3>
+              <span>点击任意剧照全屏细看微缩毛绒光影</span>
+            </div>
+            <div class="stills-grid" id="cinema-stills-grid"></div>
+          </div>
+
+          <!-- Behind the Scenes: Why This Is True Dynamic Animation -->
+          <div class="stills-block">
+            <div class="chapter-jump-header">
+              <h3>幕后揭秘 · 为什么这是「真动态电影动画」</h3>
+              <span>每一帧都在真实呼吸、位移、反光与对话</span>
+            </div>
+            <div class="behind-grid">
+              <article class="behind-card">
+                <div class="behind-num">TECH 01</div>
+                <h4>多平面 3D 视差摄影机</h4>
+                <p>前景暖灯与茶杯、中景毛绒舞台、背景雨夜房间与窗外云海分属不同 Z 轴景深，运镜时呈现电影级立体纵深。</p>
+              </article>
+              <article class="behind-card">
+                <div class="behind-num">TECH 02</div>
+                <h4>语音 RMS 能量包络驱动</h4>
+                <p>从 8 位角色真实中文配音逐帧提取响度包络，开口重音时身形自然起伏、微幅挤压拉伸，停顿立刻安静回稳。</p>
+              </article>
+              <article class="behind-card">
+                <div class="behind-num">TECH 03</div>
+                <h4>实时光影与体积粒子</h4>
+                <p>斜落暴雨与闪电冷蓝高光、跳闸一秒骤暗、扫射黑暗的手电光锥与飘升的桂花茶汤蒸汽全部实时演算合成。</p>
+              </article>
+              <article class="behind-card">
+                <div class="behind-num">TECH 04</div>
+                <h4>穿窗云海银河 3D 长镜头</h4>
+                <p>高潮终幕镜头真实飞出阁楼天窗、掠过雨后屋檐冲入翻涌云海与璀璨流星雨，聆听老外公云端温柔低语。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hall 3: Interactive 7-Member Starlight Gallery -->
+    <section class="hall-section" id="hall-gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Hall 03 · 3D Tilt Collectible Gallery</div>
+            <h2 class="section-title">全新 7 位家人 · 互动星光画廊</h2>
+            <p class="section-lead">
+              轻移鼠标或指尖划过卡片，感受手办级 3D 视差倾斜与暖金光泽——点击任意家人即可直达《角色与世界观画册》对应专属档案页！
+            </p>
+          </div>
+          <a class="btn btn-primary" href="04_数字画册与展馆/角色与世界观画册.html">打开完整互动角色画册 →</a>
+        </div>
+
+        <div class="gallery-grid" id="family-gallery-grid"></div>
+
+        <!-- Poetic Cloud Grandpa Whisper Strip -->
+        <aside class="whisper-banner" aria-label="老外公云端温情设定导览">
+          <div class="whisper-quote">
+            <small>云端守望 · 仅观众可见的温柔秘密</small>
+            <blockquote>「呵呵……傻小子，演得这么认真，连自己都差点信了呀。雨停了，这片星光，老外公就借你们多照一会儿路吧。一家人挤在一起暖暖和和的……就不怕黑喽。」</blockquote>
+            <p>小毛斗颈间那枚奶奶焙焙鸡送的唯一透明水滴「传家宝」从不发光、也没有通话法力——他自己知道在演，家人知道他在演却温柔陪演绝不戳穿，而云端上的老外公真的看得见、听得见，全家人却永远不知真相。</p>
+          </div>
+          <a class="btn btn-glass" href="04_数字画册与展馆/角色与世界观画册.html#grandpa-canon">阅读云端三层设定专页 →</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: var(--ivory);">抱抱一家 · 星夜剧场与 3D 冒险 V2</strong>
+        <span style="margin-left: 10px;">电影级手作毛绒微缩 × HD-2D 暖灯企划 · Mac &amp; iOS 免登录直达</span>
+      </div>
+      <div class="footer-links">
+        <a href="02_3D互动冒险游戏/index.html">实时 3D 冒险游戏</a>
+        <a href="#hall-cinema">真动态电影短片</a>
+        <a href="04_数字画册与展馆/角色与世界观画册.html">角色与世界观画册</a>
+        <a href="04_数字画册与展馆/角色与世界观画册.html#kinship-atlas">三代精准称谓图谱</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Cinema Lightbox -->
+  <div class="lightbox" id="cinema-lightbox" role="dialog" aria-modal="true" aria-label="高清大图赏析">
+    <button class="lightbox-close" id="lightbox-close-btn" type="button" aria-label="关闭大图">×</button>
+    <div class="lightbox-panel">
+      <img id="lightbox-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="高清画幅预览" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ============================================================
+         Graceful inline SVG placeholder generator (used ONLY while
+         V2 final PNGs are still rendering; replaced automatically
+         when real files exist and load cleanly).
+      ============================================================ */
+      function makePosterPlaceholder(title, sub, accent) {
+        const svg =
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">` +
+          `<defs>` +
+          `<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">` +
+          `<stop offset="0%" stop-color="#0B152C"/><stop offset="55%" stop-color="#14264A"/><stop offset="100%" stop-color="#1F1D26"/>` +
+          `</linearGradient>` +
+          `<radialGradient id="lamp" cx="50%" cy="64%" r="44%">` +
+          `<stop offset="0%" stop-color="${accent}" stop-opacity="0.52"/><stop offset="60%" stop-color="${accent}" stop-opacity="0.12"/><stop offset="100%" stop-color="#0D182E" stop-opacity="0"/>` +
+          `</radialGradient>` +
+          `</defs>` +
+          `<rect width="1280" height="720" fill="url(#bg)"/>` +
+          `<rect width="1280" height="720" fill="url(#lamp)"/>` +
+          `<g fill="#FFF7E2" opacity="0.72">` +
+          `<circle cx="190" cy="120" r="2.2"/><circle cx="340" cy="86" r="1.8"/><circle cx="540" cy="134" r="2.6"/>` +
+          `<circle cx="760" cy="94" r="2.1"/><circle cx="960" cy="148" r="2.8"/><circle cx="1110" cy="108" r="1.9"/>` +
+          `<circle cx="280" cy="210" r="1.5"/><circle cx="1020" cy="224" r="1.6"/>` +
+          `</g>` +
+          `<circle cx="640" cy="340" r="78" fill="${accent}" fill-opacity="0.15" stroke="${accent}" stroke-opacity="0.45" stroke-width="2"/>` +
+          `<path d="M640 284l14 34 36 4-28 24 8 36-30-19-30 19 8-36-28-24 36-4z" fill="${accent}" fill-opacity="0.88"/>` +
+          `<text x="640" y="476" text-anchor="middle" fill="#FFF8EB" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="36" font-weight="700">${title}</text>` +
+          `<text x="640" y="520" text-anchor="middle" fill="#C8D4EA" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20">${sub}</text>` +
+          `</svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      function makeCharPlaceholder(name, tag, colorA, colorB) {
+        const svg =
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">` +
+          `<defs>` +
+          `<radialGradient id="cbg" cx="50%" cy="45%" r="50%">` +
+          `<stop offset="0%" stop-color="${colorA}" stop-opacity="0.92"/>` +
+          `<stop offset="100%" stop-color="${colorB}" stop-opacity="0.96"/>` +
+          `</radialGradient>` +
+          `</defs>` +
+          `<circle cx="180" cy="168" r="106" fill="url(#cbg)" stroke="#F5B95E" stroke-opacity="0.45" stroke-width="3"/>` +
+          `<circle cx="144" cy="152" r="10" fill="#171C28"/><circle cx="216" cy="152" r="10" fill="#171C28"/>` +
+          `<ellipse cx="180" cy="178" rx="16" ry="12" fill="#1A1D26"/>` +
+          `<text x="180" y="314" text-anchor="middle" fill="#FFF8EB" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="26" font-weight="700">${name}</text>` +
+          `<text x="180" y="342" text-anchor="middle" fill="#F5B95E" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="14">${tag}</text>` +
+          `</svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      /* ============================================================
+         V2 Portal Data Registry (Synced with V2 Final Assets)
+      ============================================================ */
+      const V2_PORTAL_DATA = {
+        v2aReady: true,
+        v2bReady: true,
+        keyVisual: {
+          src: "01_美术资产/key_visual/V2_星夜停电主视觉.png",
+          fallback: makePosterPlaceholder("抱抱一家 · 星夜停电主视觉", "V2 旗舰电影主视觉正在精绘接入中", "#F5B95E"),
+          caption: "《抱抱一家 V2：停电夜的星光来电》旗舰电影主视觉——雨后阁楼天窗下，七位毛绒家人围着暖灯共赏漫天银河"
+        },
+        movie: {
+          webSrc: "03_真动态动画短片/停电夜的星光来电_web_1080p.mp4",
+          poster: "01_美术资产/key_visual/V2_星夜停电主视觉.png",
+          chapters: [
+            { id: "S01", time: 0.0,     label: "00:00", title: "S01 钱虎银行·雨夜剪彩" },
+            { id: "S02", time: 24.019,  label: "00:24", title: "S02 惊雷跳闸与圆牌失踪" },
+            { id: "S03", time: 49.797,  label: "00:50", title: "S03 沙发角秘密星光来电" },
+            { id: "S04", time: 76.15,   label: "01:16", title: "S04 爷爷奶奶的温柔接戏" },
+            { id: "S05", time: 98.94,   label: "01:39", title: "S05 小太阳爸爸一键揽活" },
+            { id: "S06", time: 116.234, label: "01:56", title: "S06 puffin 一翅干脆分工" },
+            { id: "S07", time: 140.545, label: "02:21", title: "S07 手电光锥里的真相" },
+            { id: "S08", time: 163.441, label: "02:43", title: "S08 金丝带暖灯·和好" },
+            { id: "S09", time: 186.765, label: "03:07", title: "S09 闻香寻页·桂花陈皮茶" },
+            { id: "S10", time: 216.079, label: "03:36", title: "S10 推开阁楼天窗迎银河" },
+            { id: "S11", time: 236.125, label: "03:56", title: "S11 我刚才其实是演的啦" },
+            { id: "S12", time: 259.566, label: "04:20", title: "S12 3D 穿窗云海·老外公" }
+          ],
+          stills: [
+            {
+              title: "S01 · 暴雨暖灯客厅",
+              desc: "核桃木地板与米白编织地毯，钱虎银行红绒剪彩开场与窗外倾盆秋雨",
+              src: "01_美术资产/backgrounds/bg_living_rain_lit.png",
+              fallback: makePosterPlaceholder("S01 · 暴雨暖灯客厅", "窗外暴雨与室内琥珀暖灯冷暖映照", "#F5B95E")
+            },
+            {
+              title: "S02–S06 · 停电深蓝月光客厅",
+              desc: "跳闸一秒骤暗，银蓝月光斜洒针织沙发角，等待手电光锥点亮黑暗",
+              src: "01_美术资产/backgrounds/bg_living_blackout.png",
+              fallback: makePosterPlaceholder("S02 · 停电深蓝客厅", "实时暴雨线条与手电暖金光锥", "#6FA4F7")
+            },
+            {
+              title: "S07–S08 · 钱虎银行雨夜迷你柜台",
+              desc: "中国红天鹅绒桌布、复古木算盘与两面小铜镜，找回卡在缓冲垫里的金圆牌",
+              src: "01_美术资产/backgrounds/bg_bank_counter.png",
+              fallback: makePosterPlaceholder("S07 · 钱虎银行迷你柜台", "金色软圆牌与金丝带红金暖光", "#E85C4A")
+            },
+            {
+              title: "S09 · 本草飘香窗台与羊绒书房",
+              desc: "磨砂玻璃罐盛着干陈皮、桂花、红枣与薄荷，红泥暖陶壶热气袅袅升腾",
+              src: "01_美术资产/backgrounds/bg_herbal_window.png",
+              fallback: makePosterPlaceholder("S09 · 本草窗台暖心茶", "陈皮桂花薄荷清香与陶壶热气", "#73C6A1")
+            },
+            {
+              title: "S10–S11 · 阁楼大天窗与漫天银河",
+              desc: "雨停推窗，全城停电反让璀璨星海第一次清晰洒进七口人挤作一团的阁楼",
+              src: "01_美术资产/backgrounds/bg_attic_skylight.png",
+              fallback: makePosterPlaceholder("S10 · 阁楼天窗银河倾泻", "四盏暖灯与 2000+ 颗星海交辉", "#F5B95E")
+            },
+            {
+              title: "S12 · 云海之上浩瀚星空",
+              desc: "镜头穿窗飞升冲破羊毛毡般翻涌的 3D 云海，聆听老外公云端温柔低语",
+              src: "01_美术资产/backgrounds/bg_starry_cloud_sea.png",
+              fallback: makePosterPlaceholder("S12 · 穿窗云海浩瀚星空", "仅观众可见的老外公云端温柔回响", "#9BC2F2")
+            }
+          ]
+        },
+        gameChapters: [
+          {
+            idx: "CHAPTER 01",
+            title: "雨夜客厅 · 3D 手电寻踪",
+            desc: "提着实时暖金聚光手电自由漫游停电客厅，扫亮沙发底与窗帘缝找回 4 颗滚落算盘珠，触发王抱抱×puffin 爆笑分工。",
+            tag: "实时点光 & 手电光锥",
+            img: "01_美术资产/backgrounds/bg_living_blackout.png",
+            fallback: makePosterPlaceholder("第 1 章 · 雨夜客厅", "提着 3D 聚光手电扫射黑暗寻回算盘珠", "#F5B95E")
+          },
+          {
+            idx: "CHAPTER 02",
+            title: "钱虎银行 · 月光铜镜机关",
+            desc: "与钱虎虎搭档推动 Q 弹 3D 针织抱枕开路，旋转两面小铜镜折射窗外月光直击金库锁扣，寻回金色软圆牌。",
+            tag: "3D 物理推箱 & 光学解谜",
+            img: "01_美术资产/backgrounds/bg_bank_counter.png",
+            fallback: makePosterPlaceholder("第 2 章 · 钱虎银行", "推动 3D 抱枕 + 旋转铜镜折射月光", "#EB7A53")
+          },
+          {
+            idx: "CHAPTER 03",
+            title: "本草窗台 · 闻香与冲茶",
+            desc: "陪小小趴循着草本清香找回 4 页手账，在暖陶壶前把握蒸汽火候节奏环，为全家人冲泡陈皮桂花红枣暖心汤。",
+            tag: "香气寻踪 & 蒸汽节奏环",
+            img: "01_美术资产/backgrounds/bg_herbal_window.png",
+            fallback: makePosterPlaceholder("第 3 章 · 本草窗台", "循香找回手账 + 蒸汽火候节奏冲茶", "#7AC9A4")
+          },
+          {
+            idx: "CHAPTER 04",
+            title: "阁楼星夜 · 团圆与 3D 摄影",
+            desc: "点亮四盏暖灯推开阁楼天窗，收集 8 颗星光记忆解锁云端温柔低语，在 2800 颗 3D 银河下畅玩 360° 环绕摄影导出 1920×1080 全家福！",
+            tag: "3D 轨道相机导出相册",
+            img: "01_美术资产/backgrounds/bg_attic_skylight.png",
+            fallback: makePosterPlaceholder("第 4 章 · 阁楼星夜天窗", "全家星河团圆 + 3D 自由摄影导出相册", "#F5B95E")
+          }
+        ],
+        family: [
+          {
+            id: "wangbaobao",
+            name: "王抱抱",
+            role: "爸爸 · 丈夫 · 哥哥",
+            sub: "浅棕毛巾绒大狗",
+            hook: "像小太阳一样永远先揽活、先靠过来陪家人，遇到 puffin 干脆发问会悄悄停半拍。",
+            src: "01_美术资产/sprites/hero_wangbaobao.png",
+            fallback: makeCharPlaceholder("王抱抱", "小太阳爸爸", "#C89B6E", "#8E633D")
+          },
+          {
+            id: "puffin",
+            name: "puffin",
+            role: "妈妈 · 妻子",
+            sub: "蓝绿眼圈三色大嘴",
+            hook: "有点泼辣的定海神针，讲话干脆动作有劲，眼神始终温柔放松，一翅把混乱理顺。",
+            src: "01_美术资产/sprites/hero_puffin.png",
+            fallback: makeCharPlaceholder("puffin", "定海神针妈妈", "#4FA69F", "#1E3046")
+          },
+          {
+            id: "qianhuhu",
+            name: "钱虎虎",
+            role: "姑姑 · 妹妹 · 钱虎银行",
+            sub: "中国红短绒小老虎",
+            hook: "爱漂亮喜欢洋气的小财迷，开着自己的钱虎银行；与小毛斗是好朋友，完全不介意他调皮喊自己「妹姑」。",
+            src: "01_美术资产/sprites/hero_qianhuhu.png",
+            fallback: makeCharPlaceholder("钱虎虎", "钱虎银行姑姑", "#D44B3E", "#8B241E")
+          },
+          {
+            id: "xiaomaodou",
+            name: "小毛斗",
+            role: "哥哥 · 儿子 · 孙子",
+            sub: "红绳透明水滴传家宝",
+            hook: "调皮机灵爱招惹妹姑，委屈时会举起奶奶送的无光透明水滴装作给老外公打电话撑腰。",
+            src: "01_美术资产/sprites/hero_xiaomaodou.png",
+            fallback: makeCharPlaceholder("小毛斗", "调皮哥哥", "#CFA77E", "#956E49")
+          },
+          {
+            id: "xiaoxiaopa",
+            name: "小小趴",
+            role: "妹妹 · 女儿 · 孙女",
+            sub: "橙褐眼圈软绒小萌鸟",
+            hook: "乖巧认真，喜欢中医、想做中医，爱捧着草本手账辨闻陈皮与桂花的温柔清香。",
+            src: "01_美术资产/sprites/hero_xiaoxiaopa.png",
+            fallback: makeCharPlaceholder("小小趴", "爱中医的乖妹妹", "#E5944D", "#263650")
+          },
+          {
+            id: "boboge",
+            name: "波波哥",
+            role: "爷爷 · 爸爸",
+            sub: "蓝拼色羊绒衫布偶",
+            hook: "稳重慈爱的浓眉爷爷，抿嘴微笑间最懂顺着孙子的小把戏温柔接话不戳穿。",
+            src: "01_美术资产/sprites/hero_boboge.png",
+            fallback: makeCharPlaceholder("波波哥", "蓝羊绒衫爷爷", "#4E82C6", "#233C63")
+          },
+          {
+            id: "beibeiji",
+            name: "焙焙鸡",
+            role: "奶奶 · 妈妈",
+            sub: "冰蓝高领羊绒衫布偶",
+            hook: "戴着细金框眼镜的暖心奶奶，透明水滴吊坠的赠予者，笑弯双眼守候一家人团圆。",
+            src: "01_美术资产/sprites/hero_beibeiji.png",
+            fallback: makeCharPlaceholder("焙焙鸡", "冰蓝羊绒衫奶奶", "#89BFE0", "#355476")
+          }
+        ]
+      };
+
+      function resolveV2A(primary, fallback) {
+        return V2_PORTAL_DATA.v2aReady ? primary : fallback;
+      }
+      function resolveV2B(primary, fallback) {
+        return V2_PORTAL_DATA.v2bReady ? primary : fallback;
+      }
+
+      /* ============================================================
+         1. Ambient Starfield & Warm Lamp Firefly Canvas
+      ============================================================ */
+      (function initStarfield() {
+        const canvas = document.getElementById("starfield-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let w = 0, h = 0, dpr = 1;
+        let stars = [], motes = [], shooting = null;
+        let mouseX = 0, mouseY = 0;
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const starCount = Math.min(130, Math.max(55, Math.floor((w * h) / 11500)));
+          stars = Array.from({ length: starCount }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.6 + Math.random() * 1.5,
+            baseA: 0.25 + Math.random() * 0.65,
+            speed: 0.6 + Math.random() * 1.8,
+            phase: Math.random() * Math.PI * 2,
+            depth: 0.25 + Math.random() * 0.75,
+            warm: Math.random() > 0.72
+          }));
+
+          const moteCount = Math.min(28, Math.max(12, Math.floor(w / 52)));
+          motes = Array.from({ length: moteCount }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1.4 + Math.random() * 2.4,
+            vy: -0.14 - Math.random() * 0.26,
+            vx: (Math.random() - 0.5) * 0.22,
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
+
+        window.addEventListener("resize", resize, { passive: true });
+        window.addEventListener("pointermove", (e) => {
+          mouseX = (e.clientX / Math.max(1, w) - 0.5) * 16;
+          mouseY = (e.clientY / Math.max(1, h) - 0.5) * 12;
+        }, { passive: true });
+
+        resize();
+
+        let lastShoot = performance.now();
+        function draw(now) {
+          ctx.clearRect(0, 0, w, h);
+          const t = now * 0.001;
+
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            const tw = reduced ? 1 : (0.55 + 0.45 * Math.sin(t * s.speed + s.phase));
+            const px = s.x + mouseX * s.depth;
+            const py = s.y + mouseY * s.depth;
+            ctx.fillStyle = s.warm
+              ? `rgba(255, 224, 162, ${(s.baseA * tw).toFixed(3)})`
+              : `rgba(218, 232, 255, ${(s.baseA * tw).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            if (!reduced) {
+              m.x += m.vx + Math.sin(t * 0.7 + m.phase) * 0.14;
+              m.y += m.vy;
+              if (m.y < -20) { m.y = h + 20; m.x = Math.random() * w; }
+              if (m.x < -20) m.x = w + 20;
+              if (m.x > w + 20) m.x = -20;
+            }
+            const a = 0.22 + 0.24 * Math.sin(t * 1.4 + m.phase);
+            const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4.2);
+            g.addColorStop(0, `rgba(255, 218, 146, ${a.toFixed(3)})`);
+            g.addColorStop(1, "rgba(245, 185, 94, 0)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r * 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (!reduced) {
+            if (!shooting && now - lastShoot > 7200) {
+              lastShoot = now;
+              shooting = {
+                x: w * (0.18 + Math.random() * 0.65),
+                y: h * (0.06 + Math.random() * 0.24),
+                vx: 8.5,
+                vy: 3.4,
+                life: 0,
+                maxLife: 38
+              };
+            }
+            if (shooting) {
+              shooting.x += shooting.vx;
+              shooting.y += shooting.vy;
+              shooting.life++;
+              const p = shooting.life / shooting.maxLife;
+              const alpha = Math.sin(p * Math.PI) * 0.75;
+              const grad = ctx.createLinearGradient(
+                shooting.x, shooting.y,
+                shooting.x - shooting.vx * 12, shooting.y - shooting.vy * 12
+              );
+              grad.addColorStop(0, `rgba(255, 238, 198, ${alpha.toFixed(3)})`);
+              grad.addColorStop(1, "rgba(245, 185, 94, 0)");
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.moveTo(shooting.x, shooting.y);
+              ctx.lineTo(shooting.x - shooting.vx * 12, shooting.y - shooting.vy * 12);
+              ctx.stroke();
+              if (shooting.life >= shooting.maxLife) shooting = null;
+            }
+            requestAnimationFrame(draw);
+          }
+        }
+        requestAnimationFrame(draw);
+      })();
+
+      /* ============================================================
+         2. Lightbox Controller
+      ============================================================ */
+      const lightbox = document.getElementById("cinema-lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbCaption = document.getElementById("lightbox-caption");
+      const lbClose = document.getElementById("lightbox-close-btn");
+
+      function openLightbox(src, caption) {
+        lbImg.src = src;
+        lbImg.alt = caption || "抱抱一家 V2 高清画幅";
+        lbCaption.textContent = caption || "";
+        lightbox.classList.add("is-open");
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+      }
+
+      lbClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+      });
+
+      /* ============================================================
+         3. Hero Poster Setup
+      ============================================================ */
+      const heroImg = document.getElementById("hero-poster-img");
+      const heroBtn = document.getElementById("hero-poster-btn");
+      const heroSrc = resolveV2A(V2_PORTAL_DATA.keyVisual.src, V2_PORTAL_DATA.keyVisual.fallback);
+      heroImg.src = heroSrc;
+      heroImg.onerror = function () {
+        if (this.src !== V2_PORTAL_DATA.keyVisual.fallback) this.src = V2_PORTAL_DATA.keyVisual.fallback;
+      };
+      heroBtn.addEventListener("click", () => openLightbox(heroImg.src, V2_PORTAL_DATA.keyVisual.caption));
+      heroBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(heroImg.src, V2_PORTAL_DATA.keyVisual.caption);
+        }
+      });
+
+      /* ============================================================
+         4. Hall 1 · 3D Game 4-Chapter Interactive Deck
+      ============================================================ */
+      const chaptersGrid = document.getElementById("game-chapters-grid");
+      const previewImg = document.getElementById("game-preview-img");
+      const previewTitle = document.getElementById("game-preview-title");
+      const previewSub = document.getElementById("game-preview-sub");
+      const previewBox = document.getElementById("game-preview-box");
+      let activeChapterIdx = 0;
+
+      function selectGameChapter(index) {
+        activeChapterIdx = index;
+        const ch = V2_PORTAL_DATA.gameChapters[index];
+        previewImg.src = resolveV2B(ch.img, ch.fallback);
+        previewImg.onerror = function () {
+          if (this.src !== ch.fallback) this.src = ch.fallback;
+        };
+        previewTitle.textContent = `${ch.idx.replace("CHAPTER ", "第 ")} 章 · ${ch.title}`;
+        previewSub.textContent = ch.desc;
+        Array.from(chaptersGrid.children).forEach((el, i) => {
+          el.classList.toggle("is-active", i === index);
+          el.setAttribute("aria-selected", i === index ? "true" : "false");
+        });
+      }
+
+      V2_PORTAL_DATA.gameChapters.forEach((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chapter-card";
+        btn.setAttribute("role", "tab");
+        btn.innerHTML =
+          `<div class="chapter-index">${ch.idx}</div>` +
+          `<h4>${ch.title}</h4>` +
+          `<p>${ch.desc}</p>` +
+          `<span class="chapter-tag">${ch.tag}</span>`;
+        btn.addEventListener("click", () => selectGameChapter(idx));
+        chaptersGrid.appendChild(btn);
+      });
+      selectGameChapter(0);
+
+      previewBox.addEventListener("click", () => {
+        const ch = V2_PORTAL_DATA.gameChapters[activeChapterIdx];
+        openLightbox(previewImg.src, `${ch.title} — ${ch.desc}`);
+      });
+      previewBox.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const ch = V2_PORTAL_DATA.gameChapters[activeChapterIdx];
+          openLightbox(previewImg.src, `${ch.title} — ${ch.desc}`);
+        }
+      });
+
+      /* ============================================================
+         5. Hall 2 · IMAX Cinema Video & Chapter Sync
+      ============================================================ */
+      const video = document.getElementById("v2-movie-player");
+      const chaptersRail = document.getElementById("cinema-chapters-rail");
+      const currentLabel = document.getElementById("cinema-current-label");
+      const timeReadout = document.getElementById("cinema-time-readout");
+
+      if (V2_PORTAL_DATA.v2aReady) {
+        video.poster = V2_PORTAL_DATA.movie.poster;
+      } else {
+        video.poster = V2_PORTAL_DATA.keyVisual.fallback;
+      }
+
+      function formatSec(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "--:--";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      const jumpButtons = [];
+      V2_PORTAL_DATA.movie.chapters.forEach((ch, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "jump-btn" + (idx === 0 ? " is-current" : "");
+        b.innerHTML = `<span class="jump-time">${ch.label}</span><span class="jump-name">${ch.title}</span>`;
+        b.addEventListener("click", () => {
+          try {
+            video.currentTime = ch.time;
+            const p = video.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } catch (_) {}
+          highlightMovieChapter(idx);
+        });
+        chaptersRail.appendChild(b);
+        jumpButtons.push(b);
+      });
+
+      function highlightMovieChapter(activeIdx) {
+        jumpButtons.forEach((el, i) => el.classList.toggle("is-current", i === activeIdx));
+        const ch = V2_PORTAL_DATA.movie.chapters[activeIdx];
+        if (ch) {
+          currentLabel.textContent = `当前分幕 · ${ch.title}（${ch.label}）`;
+        }
+      }
+
+      video.addEventListener("loadedmetadata", () => {
+        timeReadout.textContent = `${formatSec(video.currentTime)} / ${formatSec(video.duration)}`;
+      });
+
+      video.addEventListener("timeupdate", () => {
+        const cur = video.currentTime || 0;
+        timeReadout.textContent = `${formatSec(cur)} / ${formatSec(video.duration)}`;
+        let activeIdx = 0;
+        for (let i = 0; i < V2_PORTAL_DATA.movie.chapters.length; i++) {
+          if (cur >= V2_PORTAL_DATA.movie.chapters[i].time - 0.35) activeIdx = i;
+        }
+        highlightMovieChapter(activeIdx);
+      });
+
+      /* Stills Gallery */
+      const stillsGrid = document.getElementById("cinema-stills-grid");
+      V2_PORTAL_DATA.movie.stills.forEach((st) => {
+        const card = document.createElement("article");
+        card.className = "still-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        const imgSrc = resolveV2B(st.src, st.fallback);
+        card.innerHTML =
+          `<div class="still-thumb"><img src="${imgSrc}" alt="${st.title}" /></div>` +
+          `<div class="still-info"><strong>${st.title}</strong><span>${st.desc}</span></div>`;
+        const imgEl = card.querySelector("img");
+        imgEl.onerror = function () {
+          if (this.src !== st.fallback) this.src = st.fallback;
+        };
+        card.addEventListener("click", () => openLightbox(imgEl.src, `${st.title} — ${st.desc}`));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(imgEl.src, `${st.title} — ${st.desc}`);
+          }
+        });
+        stillsGrid.appendChild(card);
+      });
+
+      /* ============================================================
+         6. Hall 3 · 7 Family Members 3D Tilt Star Gallery
+      ============================================================ */
+      const galleryGrid = document.getElementById("family-gallery-grid");
+
+      function attachTilt(el) {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const maxDeg = 9;
+        function update(clientX, clientY) {
+          const rect = el.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = (clientX - rect.left) / rect.width;
+          const py = (clientY - rect.top) / rect.height;
+          const ry = (px - 0.5) * (maxDeg * 2);
+          const rx = (0.5 - py) * (maxDeg * 2);
+          el.style.setProperty("--rx", rx.toFixed(2) + "deg");
+          el.style.setProperty("--ry", ry.toFixed(2) + "deg");
+          el.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+          el.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+        }
+        function reset() {
+          el.style.setProperty("--rx", "0deg");
+          el.style.setProperty("--ry", "0deg");
+          el.style.setProperty("--gx", "50%");
+          el.style.setProperty("--gy", "35%");
+        }
+        el.addEventListener("pointermove", (e) => update(e.clientX, e.clientY));
+        el.addEventListener("pointerleave", reset);
+        el.addEventListener("pointercancel", reset);
+      }
+
+      V2_PORTAL_DATA.family.forEach((m) => {
+        const a = document.createElement("a");
+        a.className = "char-tilt-card";
+        a.href = `04_数字画册与展馆/角色与世界观画册.html#char-${m.id}`;
+        const imgSrc = resolveV2A(m.src, m.fallback);
+        a.innerHTML =
+          `<div class="char-stage"><img src="${imgSrc}" alt="${m.name} V2 立绘" /></div>` +
+          `<span class="char-role-pill">${m.role}</span>` +
+          `<div class="char-name-row"><h3>${m.name}</h3><span>${m.sub}</span></div>` +
+          `<p class="char-hook">${m.hook}</p>` +
+          `<div class="char-link-foot"><span>进入专属手办档案</span><span aria-hidden="true">→</span></div>`;
+        const imgEl = a.querySelector("img");
+        imgEl.onerror = function () {
+          if (this.src !== m.fallback) this.src = m.fallback;
+        };
+        attachTilt(a);
+        galleryGrid.appendChild(a);
+      });
+
+      // 8th Feature Card linking into full Artbook + 8-Node Kinship Map
+      const fullCard = document.createElement("a");
+      fullCard.className = "char-tilt-card artbook-feature-card";
+      fullCard.href = "04_数字画册与展馆/角色与世界观画册.html#kinship-atlas";
+      fullCard.innerHTML =
+        `<div class="cloud-emblem">` +
+        `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">` +
+        `<circle cx="24" cy="24" r="20" stroke="#F5B95E" stroke-opacity=".45" stroke-dasharray="4 4" stroke-width="1.6"/>` +
+        `<path d="M24 10l3.2 7.8 8.4.9-6.4 5.6 1.9 8.2L24 28l-7.1 4.5 1.9-8.2-6.4-5.6 8.4-.9L24 10z" fill="#F5B95E"/>` +
+        `</svg>` +
+        `<strong>三代称谓图谱 &amp; 云端守望</strong>` +
+        `<span>含老外公云端节点、多姿态手办展示台、2.4× 微距毛绒放大镜</span>` +
+        `</div>` +
+        `<span class="char-role-pill">互动数字画册 V2</span>` +
+        `<div class="char-name-row"><h3>完整世界观画册</h3><span>8 节点互动图谱</span></div>` +
+        `<p class="char-hook">一键切换 7 位家人多姿态表情与四重光影底色，点选任意家族成员即时查询三代精准称谓。</p>` +
+        `<div class="char-link-foot"><span>翻阅完整互动画册</span><span aria-hidden="true">→</span></div>`;
+      attachTilt(fullCard);
+      galleryGrid.appendChild(fullCard);
+    })();
+  </script>
+</body>
+</html>

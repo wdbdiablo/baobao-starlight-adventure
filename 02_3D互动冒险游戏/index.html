@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>抱抱一家：停电夜的星光大冒险 · 实时 3D 互动冒险</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d182e'/%3E%3Cpath d='M32 10l6.2 14.2L53 26.5l-11.2 10.2 3.1 15L32 44.2l-12.9 7.5 3.1-15L11 26.5l14.8-2.3z' fill='%23f5b95e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="game-stage">
+    <canvas id="game-canvas" aria-label="抱抱一家实时3D互动冒险画布"></canvas>
+    <div class="cinematic-vignette"></div>
+  </div>
+
+  <!-- 开屏电影感主界面（背后即实时渲染的 3D 微缩家园！） -->
+  <section id="title-overlay" aria-label="游戏开始画面">
+    <div class="title-card">
+      <div class="title-eyebrow">✦ 抱抱一家 V2 · 实时 3D HD-2D 互动冒险 ✦</div>
+      <h1>抱抱一家：<br />停电夜的星光大冒险</h1>
+      <p class="title-sub">
+        初秋暴雨夜，钱虎银行剪彩刚开场就“啪嗒”全屋停电！提着实时 3D 暖金手电筒，在连通可漫游的微缩家园里逐一找回算盘珠、折射月光开金库、闻香冲暖茶，最终走上楼梯推开阁楼天窗迎接满天银河！
+      </p>
+      <div class="title-features">
+        <span>🔦 实时 3D 光影手电</span>
+        <span>✨ 月光铜镜与推抱枕</span>
+        <span>🍵 蒸汽火候节奏冲茶</span>
+        <span>📷 3D 自由摄影 1080p 导出</span>
+      </div>
+      <button id="btn-start-game" class="btn-primary-gold" type="button">
+        ✦ 开始停电夜大冒险
+      </button>
+      <div class="title-links">
+        <a href="../index.html">← 返回星夜总展馆</a>
+        <a href="../04_数字画册与展馆/角色与世界观画册.html">查看 7 位家人画册 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 顶部任务与快捷工具 HUD -->
+  <header id="hud-top">
+    <div class="hud-mission-card">
+      <div class="hud-mission-head">
+        <span id="hud-chapter-badge">第一章 · 雨夜客厅手电寻踪</span>
+        <span id="hud-progress-pills" class="hud-chip">铜算盘珠 0/4</span>
+        <span id="hud-lamp-count" class="hud-chip">暖灯 0/4</span>
+      </div>
+      <div id="hud-objective-text">点击地面或使用 WASD / 摇杆自由探索，靠近发光目标按互动键！</div>
+    </div>
+
+    <div class="hud-toolbar">
+      <button id="btn-flashlight" class="hud-btn" type="button">🔦 手电开</button>
+      <button id="btn-mute" class="hud-btn" type="button">🔊 音效</button>
+      <button id="btn-chapter-menu" class="hud-btn" type="button">🧭 章节直达</button>
+      <button id="btn-photo-quick" class="hud-btn" type="button">📷 3D摄影棚</button>
+      <a href="../index.html" class="hud-btn">🏠 展馆</a>
+    </div>
+  </header>
+
+  <!-- 章节直达抽屉 -->
+  <nav id="chapter-drawer" aria-label="章节切换菜单">
+    <div class="drawer-title">✦ 快速前往各章 3D 空间</div>
+    <button class="drawer-btn" data-jump-ch="1" type="button">1. 雨夜客厅 · 3D 手电寻踪</button>
+    <button class="drawer-btn" data-jump-ch="2" type="button">2. 钱虎银行 · 推抱枕与月光铜镜</button>
+    <button class="drawer-btn" data-jump-ch="3" type="button">3. 本草书房 · 闻香寻页与冲茶</button>
+    <button class="drawer-btn" data-jump-ch="4" type="button">4. 星夜阁楼 · 推天窗看银河</button>
+  </nav>
+
+  <!-- 居中 Toast 提示 -->
+  <div id="game-toast" role="status" aria-live="polite"></div>
+
+  <!-- 3D 悬浮交互气泡 -->
+  <button id="world-prompt" type="button">
+    <span class="prompt-key">E / 点按</span>
+    <span id="world-prompt-label">互动</span>
+  </button>
+
+  <!-- 绘本磨砂对话面板 -->
+  <section id="dialogue-panel" aria-label="剧情对话">
+    <div class="dlg-portrait-wrap">
+      <img id="dlg-portrait" alt="说话角色立绘" />
+    </div>
+    <div class="dlg-body">
+      <div class="dlg-header">
+        <span id="dlg-speaker">小毛斗</span>
+        <span id="dlg-tag">哥哥 · 调皮小狗</span>
+      </div>
+      <div id="dlg-text"></div>
+      <div id="dlg-next-hint">点击面板或按 空格 / Enter 继续 ▸</div>
+    </div>
+  </section>
+
+  <!-- 第 3 章：蒸汽火候节奏环 -->
+  <section id="tea-overlay" aria-label="本草暖陶壶蒸汽火候节奏环">
+    <div class="tea-card">
+      <h2 id="tea-step-title">投入第 1/4 味温和食材：陈皮</h2>
+      <p id="tea-step-desc">温和理气 · 暖香打底</p>
+      <div class="tea-ring-arena">
+        <div class="tea-target-ring"></div>
+        <div id="tea-outer-ring"></div>
+        <div class="tea-pot-icon">🍵</div>
+      </div>
+      <div id="tea-status">等待外圈收缩进金色暖环时，点击下方按钮或按空格！</div>
+      <div class="tea-actions">
+        <button id="btn-tea-tap" class="btn-primary-gold" style="min-width:170px;padding:12px 22px;font-size:15px;" type="button">
+          ✦ 趁火候投料！
+        </button>
+        <button id="btn-tea-close" class="hud-btn" type="button">稍后再来</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 移动端触控虚拟摇杆 + 右下角大号互动键（开屏/对话/冲茶/摄影时自动隐藏防遮挡！） -->
+  <div id="touch-controls" class="touch-hidden">
+    <div id="joystick-zone" aria-label="移动虚拟摇杆">
+      <div id="joystick-knob"></div>
+    </div>
+    <button id="btn-touch-action" type="button" aria-label="互动按键">
+      <span>✦</span>
+      <span id="touch-action-text">互动</span>
+    </button>
+  </div>
+
+  <!-- 竖屏温柔横屏建议条（可随时关闭） -->
+  <div id="portrait-tip">
+    <span>📱 横屏视野更震撼，竖屏也可流畅游玩</span>
+    <button id="btn-close-tip" type="button" aria-label="关闭提示">✕</button>
+  </div>
+
+  <!-- 3D 自由轨道摄影棚控制条 -->
+  <section id="photo-bar" aria-label="3D自由摄影棚工具栏">
+    <div class="photo-bar-head">
+      <span>📷 3D 自由轨道摄影棚（拖动旋转 · 滚轮/双指缩放）</span>
+      <span id="photo-formation-label">天窗星夜围炉</span>
+    </div>
+    <div class="photo-bar-btns">
+      <button id="btn-photo-formation" class="hud-btn" type="button">👥 换队形</button>
+      <button id="btn-photo-expr" class="hud-btn" type="button">😊 换表情</button>
+      <button id="btn-photo-meteors" class="hud-btn" type="button">🌠 召唤流星雨</button>
+      <button id="btn-photo-zoom-in" class="hud-btn" type="button">🔍 拉近</button>
+      <button id="btn-photo-zoom-out" class="hud-btn" type="button">🔭 拉远</button>
+      <button id="btn-photo-snap" class="hud-btn highlight" type="button">📸 拍 1080p 全家福</button>
+      <button id="btn-photo-exit" class="hud-btn" type="button">↩ 返回漫游</button>
+    </div>
+  </section>
+
+  <!-- 1920×1080 拍照预览与 iOS 长按保存弹窗 -->
+  <section id="photo-modal" aria-label="高清全家福预览">
+    <div class="photo-modal-card">
+      <h3>✦ 1920×1080 星夜全家福已冲印完成！</h3>
+      <p class="photo-modal-tip">
+        📱 iPhone / iPad 用户请直接<strong>长按下方照片</strong>即可保存到系统相册；💻 Mac / 电脑端已自动下载，也可点击下方按钮再次保存。
+      </p>
+      <img id="photo-preview-img" alt="抱抱一家1920x1080高清3D星夜全家福" />
+      <div class="photo-modal-actions">
+        <button id="btn-photo-download" class="btn-primary-gold" style="min-width:190px;padding:11px 22px;font-size:14px;" type="button">
+          ⬇ 下载 1920×1080 PNG
+        </button>
+        <button id="btn-photo-modal-close" class="hud-btn" type="button">继续摆拍</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 本地打包 Three.js r170（零外部 CDN，支持 GitHub Pages 与本地直开） -->
+  <script src="./vendor/three.min.js"></script>
+  <script src="./js/asset-config.js"></script>
+  <script src="./js/plush-fallback.js"></script>
+  <script src="./js/textures.js"></script>
+  <script src="./js/story-data.js"></script>
+  <script src="./js/audio-engine.js"></script>
+  <script src="./js/world-builder.js"></script>
+  <script src="./js/characters.js"></script>
+  <script src="./js/photo-mode.js"></script>
+  <script src="./js/game-core.js"></script>
+</body>
+</html>

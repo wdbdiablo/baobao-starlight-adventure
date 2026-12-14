@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D182E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="抱抱一家 V2 手办级互动角色与世界观画册：7 位家人多姿态 3D 视差卡片、2.4× 微距毛绒放大镜、8 节点三代精准称谓互动图谱与老外公云端三层温情设定。" />
+  <title>角色与世界观画册 · 抱抱一家 V2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23FFF2C2'/%3E%3Cstop offset='50%25' stop-color='%23F5B95E'/%3E%3Cstop offset='100%25' stop-color='%23C97A24'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230D182E'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23F5B95E' fill-opacity='.18'/%3E%3Cpath d='M32 11l5.6 13.6L52 26.2 40.9 35.8 44.2 50 32 42.5 19.8 50l3.3-14.2L12 26.2l14.4-1.6z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='4.2' fill='%23FFF9E8'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --night-deep: #091122;
+      --night-base: #0D182E;
+      --night-mid: #142444;
+      --night-elev: rgba(19, 34, 64, 0.72);
+      --lamp-gold: #F5B95E;
+      --lamp-bright: #FFE2A8;
+      --lamp-warm: #E39235;
+      --ivory: #F8F3E9;
+      --mist: #C8D4EA;
+      --muted: #8FA2C4;
+      --border-soft: rgba(255, 255, 255, 0.11);
+      --border-gold: rgba(245, 185, 94, 0.34);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --shadow-cinema: 0 26px 72px rgba(3, 8, 20, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+      --nav-h: 66px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--night-deep);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 85% 52% at 50% -8%, rgba(45, 76, 138, 0.44), transparent 64%),
+        radial-gradient(ellipse 60% 44% at 88% 16%, rgba(245, 185, 94, 0.13), transparent 60%),
+        linear-gradient(180deg, #0A1326 0%, #0D182E 45%, #091122 100%);
+      color: var(--ivory);
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    #starfield-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right));
+      background: rgba(10, 19, 38, 0.76);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(22px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(245, 185, 94, 0.25), rgba(20, 36, 68, 0.92));
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--lamp-gold);
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mist);
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--ivory);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-link {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 650;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ivory);
+      transition: border-color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .pill-link:hover {
+      border-color: var(--border-gold);
+      background: rgba(245, 185, 94, 0.14);
+    }
+
+    .pill-link-gold {
+      color: #191105;
+      border-color: transparent;
+      background: linear-gradient(135deg, #FFE4AD, #F5B95E 60%, #E39235);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Artbook Intro Banner */
+    .artbook-hero {
+      padding: 36px 0 26px;
+    }
+
+    .hero-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(245, 185, 94, 0.13);
+      border: 1px solid rgba(245, 185, 94, 0.34);
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--lamp-bright);
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 44px);
+      line-height: 1.16;
+      background: linear-gradient(180deg, #FFFDF8 20%, #FCE6BE 70%, #F5B95E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .page-lead {
+      margin: 0;
+      font-size: 14.8px;
+      color: var(--mist);
+      max-width: 720px;
+    }
+
+    /* Section 1: Collectible 7-Character Interactive Showcase */
+    .showcase-section {
+      padding: 16px 0 60px;
+    }
+
+    .char-tabs-rail {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .char-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 8px;
+      border-radius: 18px;
+      background: rgba(16, 30, 56, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--mist);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .char-tab:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 185, 94, 0.42);
+      color: var(--ivory);
+    }
+
+    .char-tab.is-active {
+      background: linear-gradient(160deg, rgba(245, 185, 94, 0.24), rgba(20, 36, 68, 0.92));
+      border-color: var(--lamp-gold);
+      color: #FFF9EE;
+      box-shadow: 0 10px 28px rgba(245, 185, 94, 0.22);
+    }
+
+    .char-tab-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      padding: 5px;
+      background: radial-gradient(circle at 50% 60%, rgba(245, 185, 94, 0.24), rgba(10, 19, 38, 0.72));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .char-tab-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .char-tab-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .char-tab-role {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .char-tab.is-active .char-tab-role {
+      color: var(--lamp-bright);
+    }
+
+    /* Main Split Dossier Panel */
+    .dossier-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      gap: 26px;
+      padding: 26px;
+      border-radius: var(--radius-xl);
+      background: rgba(15, 27, 52, 0.76);
+      border: 1px solid rgba(245, 185, 94, 0.26);
+      box-shadow: var(--shadow-cinema);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    /* Left Pedestal: 3D Tilt Card + Loupe */
+    .pedestal-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tilt-pedestal {
+      --rx: 0deg;
+      --ry: 0deg;
+      --gx: 50%;
+      --gy: 35%;
+      position: relative;
+      height: 440px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 185, 94, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.16s ease-out, background 0.3s ease, border-color 0.25s ease;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .tilt-pedestal.bg-night {
+      background:
+        radial-gradient(circle at 50% 78%, rgba(245, 185, 94, 0.26), transparent 60%),
+        linear-gradient(175deg, #0A1429 0%, #15284E 65%, #111F3B 100%);
+    }
+
+    .tilt-pedestal.bg-amber {
+      background:
+        radial-gradient(circle at 50% 62%, rgba(255, 224, 152, 0.45), rgba(224, 146, 56, 0.16) 55%, rgba(36, 24, 16, 0.94) 100%),
+        linear-gradient(180deg, #2A1D14, #1C130E);
+    }
+
+    .tilt-pedestal.bg-cream {
+      background:
+        radial-gradient(circle at 50% 72%, #FFF9EE 0%, #F4E9D6 68%, #E7D6BA 100%);
+      border-color: rgba(185, 146, 92, 0.5);
+    }
+
+    .tilt-pedestal.bg-white {
+      background: #FFFFFF;
+      border-color: rgba(180, 195, 220, 0.6);
+    }
+
+    .tilt-pedestal::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle 280px at var(--gx) var(--gy), rgba(255, 238, 196, 0.24), transparent 72%);
+      opacity: 0.7;
+      transition: opacity 0.25s ease;
+    }
+
+    .tilt-pedestal.bg-white::after,
+    .tilt-pedestal.bg-cream::after {
+      opacity: 0.25;
+    }
+
+    .pedestal-floor-glow {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 62%;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(4, 10, 22, 0.52), transparent 72%);
+      pointer-events: none;
+    }
+
+    .pedestal-sprite {
+      position: relative;
+      z-index: 2;
+      max-height: 368px;
+      max-width: 90%;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 24px rgba(5, 10, 22, 0.42));
+      transform: translateZ(26px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .pedestal-top-hud {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--ivory);
+      background: rgba(9, 17, 34, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Macro Plush Magnifying Loupe */
+    .macro-loupe {
+      position: absolute;
+      z-index: 8;
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      border: 2.5px solid var(--lamp-gold);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(255, 232, 180, 0.28);
+      pointer-events: none;
+      display: none;
+      background-repeat: no-repeat;
+      background-color: rgba(13, 24, 46, 0.88);
+      transform: translate(-50%, -50%);
+    }
+
+    .tilt-pedestal.loupe-on {
+      cursor: crosshair;
+      transform: none !important;
+    }
+
+    .tilt-pedestal.loupe-on .macro-loupe.is-visible {
+      display: block;
+    }
+
+    /* Controls below Pedestal */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 17, 34, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--lamp-gold);
+      letter-spacing: 0.04em;
+    }
+
+    .pill-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .ctrl-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mist);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      color: var(--ivory);
+      border-color: rgba(245, 185, 94, 0.45);
+    }
+
+    .ctrl-btn.is-active {
+      color: #1A1205;
+      background: linear-gradient(135deg, #FFE4AE, #F5B95E);
+      border-color: transparent;
+    }
+
+    /* Right Dossier Info Panel */
+    .info-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dossier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .dossier-name {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 2.8vw, 34px);
+      color: #FFF9EE;
+      line-height: 1.15;
+    }
+
+    .dossier-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .meta-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--lamp-bright);
+      background: rgba(245, 185, 94, 0.14);
+      border: 1px solid rgba(245, 185, 94, 0.28);
+    }
+
+    .quote-box {
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(245, 185, 94, 0.13), rgba(20, 36, 68, 0.55));
+      border-left: 3px solid var(--lamp-gold);
+    }
+
+    .quote-box p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: #FFF8EB;
+    }
+
+    .quote-box small {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .info-block {
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 17, 34, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .info-block h3 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--lamp-gold);
+      letter-spacing: 0.03em;
+    }
+
+    .info-block p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--mist);
+      line-height: 1.7;
+    }
+
+    .canon-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.2px;
+      color: var(--mist);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .canon-list strong {
+      color: #FFF8EB;
+    }
+
+    /* Comparison / Pair Guardrail Box */
+    .compare-box {
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(155deg, rgba(35, 56, 98, 0.55), rgba(11, 20, 39, 0.72));
+      border: 1px solid rgba(245, 185, 94, 0.25);
+    }
+
+    .compare-box h3 {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--lamp-bright);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .compare-cell {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(9, 17, 34, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.4px;
+      color: var(--mist);
+      line-height: 1.55;
+    }
+
+    .compare-cell strong {
+      display: block;
+      color: #FFF8EB;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    /* Section 2: 8-Node Interactive 3-Generation Kinship SVG Atlas */
+    .atlas-section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3vw, 35px);
+      color: var(--ivory);
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--mist);
+      max-width: 720px;
+    }
+
+    .age-order-badge {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lamp-bright);
+      background: rgba(245, 185, 94, 0.14);
+      border: 1px solid rgba(245, 185, 94, 0.36);
+    }
+
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .svg-stage-card {
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      background:
+        radial-gradient(ellipse 65% 42% at 50% 8%, rgba(245, 185, 94, 0.16), transparent 60%),
+        rgba(12, 22, 43, 0.84);
+      border: 1px solid rgba(245, 185, 94, 0.25);
+      box-shadow: var(--shadow-cinema);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kinship-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .svg-node {
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .svg-node:focus-visible .node-box {
+      stroke: #FFE2A8;
+      stroke-width: 3;
+    }
+
+    .svg-node rect,
+    .svg-node circle {
+      transition: stroke 0.2s ease, fill 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .svg-node:hover .node-box {
+      stroke: #FFE2A8;
+      stroke-width: 2.2;
+    }
+
+    .svg-node.is-selected .node-box {
+      fill: rgba(245, 185, 94, 0.24);
+      stroke: #F5B95E;
+      stroke-width: 2.8;
+    }
+
+    .svg-edge {
+      transition: stroke 0.24s ease, stroke-opacity 0.24s ease, stroke-width 0.24s ease;
+    }
+
+    .svg-edge.is-highlight {
+      stroke: #F5B95E;
+      stroke-opacity: 0.96;
+      stroke-width: 2.8;
+    }
+
+    .svg-edge.is-dim {
+      stroke-opacity: 0.18;
+    }
+
+    /* Right Bidirectional Kinship Inspector */
+    .kinship-inspector {
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      background: rgba(15, 27, 52, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-cinema);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .inspector-head {
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .inspector-head small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lamp-gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .inspector-head h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: #FFF9EE;
+    }
+
+    .inspector-head p {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--mist);
+    }
+
+    .kin-list-group h4 {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--lamp-bright);
+    }
+
+    .kin-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .kin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(9, 17, 34, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.8px;
+    }
+
+    .kin-row span {
+      color: var(--mist);
+    }
+
+    .kin-row strong {
+      color: var(--lamp-bright);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* Quick Canon Kinship Matrix Table */
+    .table-wrap {
+      margin-top: 22px;
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      background: rgba(12, 22, 43, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .kin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 13.5px;
+    }
+
+    .kin-table th,
+    .kin-table td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .kin-table th {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--lamp-gold);
+      background: rgba(245, 185, 94, 0.08);
+    }
+
+    .kin-table td {
+      color: var(--mist);
+    }
+
+    .kin-table td strong {
+      color: #FFF8EB;
+    }
+
+    .kin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Section 3: Cloud Grandpa Three-Layer Canon Feature Page */
+    .grandpa-section {
+      padding: 52px 0 70px;
+    }
+
+    .grandpa-shell {
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(245, 185, 94, 0.18), transparent 62%),
+        linear-gradient(180deg, rgba(19, 34, 66, 0.82), rgba(10, 18, 36, 0.92));
+      border: 1px solid rgba(245, 185, 94, 0.34);
+      box-shadow: var(--shadow-cinema);
+    }
+
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0 26px;
+    }
+
+    .layer-card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(9, 17, 34, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .layer-card.is-cloud {
+      background: linear-gradient(160deg, rgba(245, 185, 94, 0.16), rgba(13, 24, 46, 0.84));
+      border-color: rgba(245, 185, 94, 0.45);
+    }
+
+    .layer-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lamp-bright);
+      background: rgba(245, 185, 94, 0.15);
+      border: 1px solid rgba(245, 185, 94, 0.32);
+    }
+
+    .layer-card h3 {
+      margin: 4px 0 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: #FFF9EE;
+    }
+
+    .layer-card p {
+      margin: 0;
+      font-size: 13.4px;
+      color: var(--mist);
+      line-height: 1.72;
+    }
+
+    .pendant-rule-box {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: rgba(9, 17, 34, 0.68);
+      border: 1px solid rgba(245, 185, 94, 0.3);
+      margin-bottom: 24px;
+    }
+
+    .pendant-icon-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(210, 230, 255, 0.14), rgba(13, 24, 46, 0.8));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+    }
+
+    .pendant-rule-box h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      color: #FFF8EB;
+    }
+
+    .pendant-rule-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--mist);
+      line-height: 1.7;
+    }
+
+    .guardrails-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .guard-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 17, 34, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .guard-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--lamp-bright);
+      margin-bottom: 6px;
+    }
+
+    .guard-card p {
+      margin: 0;
+      font-size: 12.6px;
+      color: var(--mist);
+      line-height: 1.62;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(5, 10, 22, 0.92);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox-panel {
+      max-width: min(960px, 94vw);
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-panel img {
+      max-width: 100%;
+      max-height: 76dvh;
+      border-radius: 18px;
+      border: 1px solid rgba(245, 185, 94, 0.35);
+      background: radial-gradient(circle at 50% 60%, rgba(245, 185, 94, 0.2), #0D182E 75%);
+      padding: 18px;
+    }
+
+    .lightbox-caption {
+      font-size: 14px;
+      color: var(--ivory);
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      right: max(18px, env(safe-area-inset-right));
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(13, 24, 46, 0.85);
+      color: var(--ivory);
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      padding: 30px 24px calc(32px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 13, 27, 0.78);
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .dossier-shell,
+      .atlas-grid {
+        grid-template-columns: 1fr;
+      }
+      .guardrails-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .char-tabs-rail {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .layers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root { --nav-h: 58px; }
+      .site-header { padding: 0 12px; }
+      .header-inner { gap: 8px; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
+      .brand-title { font-size: 13px; white-space: nowrap; }
+      .brand-sub { display: none; }
+      .nav-actions { gap: 6px; }
+      .pill-link { padding: 6px 9px; font-size: 11.5px; }
+      .container { padding: 0 16px; }
+      section[id] { scroll-margin-top: 70px; }
+      .char-tabs-rail {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .char-tabs-rail::-webkit-scrollbar { display: none; }
+      .char-tab {
+        min-width: 92px;
+        flex-shrink: 0;
+      }
+      .dossier-shell,
+      .grandpa-shell {
+        padding: 18px;
+        border-radius: 20px;
+      }
+      .tilt-pedestal {
+        height: 330px;
+      }
+      .pedestal-sprite {
+        max-height: 270px;
+      }
+      .compare-grid,
+      .guardrails-grid {
+        grid-template-columns: 1fr;
+      }
+      .pendant-rule-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield-bg" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5l2.4 5.9 6.3.7-4.8 4.2 1.4 6.2L12 16.2l-5.3 3.3 1.4-6.2-4.8-4.2 6.3-.7L12 2.5z" fill="#F5B95E"/>
+            <circle cx="12" cy="12" r="2.2" fill="#FFF9EA"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">抱抱一家 · 世界观画册</span>
+          <span class="brand-sub">V2 手办级互动角色档案</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="画册章节导航">
+        <a href="#character-showcase">7 位家人展台</a>
+        <a href="#kinship-atlas">三代称谓图谱</a>
+        <a href="#grandpa-canon">老外公云端设定</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="pill-link" href="../index.html">← 星夜剧场</a>
+        <a class="pill-link pill-link-gold" href="../02_3D互动冒险游戏/index.html">3D 冒险</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Intro -->
+    <section class="artbook-hero">
+      <div class="container">
+        <div class="hero-bar">
+          <div>
+            <div class="kicker">抱抱一家 V2 · 权威设定与视觉档案</div>
+            <h1 class="page-title">手办级角色与世界观画册</h1>
+            <p class="page-lead">
+              完整收录 7 位毛绒家人的 V2 多姿态立绘与防错辨识细节——支持鼠标/触屏 3D 视差卡片倾斜、2.4× 微距毛绒质检放大镜、8 节点三代精准称谓互动图谱与老外公云端三层温情设定。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 1: 7-Character Collectible Pedestal -->
+    <section class="showcase-section" id="character-showcase">
+      <div class="container">
+        <div class="char-tabs-rail" id="char-tabs-rail" role="tablist" aria-label="选择抱抱一家成员"></div>
+
+        <div class="dossier-shell">
+          <!-- Left: 3D Tilt Pedestal & Lab Controls -->
+          <div class="pedestal-column">
+            <div class="tilt-pedestal bg-night" id="tilt-pedestal" aria-label="角色 3D 视差手办展示台">
+              <div class="pedestal-top-hud">
+                <span class="hud-chip" id="pedestal-pose-badge">经典正侧立绘</span>
+                <span class="hud-chip" id="pedestal-mode-badge">3D 视差倾斜已开启</span>
+              </div>
+              <div class="pedestal-floor-glow" aria-hidden="true"></div>
+              <img class="pedestal-sprite" id="pedestal-sprite" src="" alt="当前选中角色立绘" />
+              <div class="macro-loupe" id="macro-loupe" aria-hidden="true"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-row">
+                <span class="control-label">多姿态切换</span>
+                <div class="pill-btn-group" id="pose-switcher"></div>
+              </div>
+              <div class="control-row">
+                <span class="control-label">光影底色质检</span>
+                <div class="pill-btn-group" id="backdrop-switcher">
+                  <button type="button" class="ctrl-btn is-active" data-bg="bg-night">星夜深蓝</button>
+                  <button type="button" class="ctrl-btn" data-bg="bg-amber">琥珀暖灯</button>
+                  <button type="button" class="ctrl-btn" data-bg="bg-cream">柔雾奶油</button>
+                  <button type="button" class="ctrl-btn" data-bg="bg-white">纯白质检</button>
+                </div>
+              </div>
+              <div class="control-row">
+                <span class="control-label">毛绒微距质检</span>
+                <div class="pill-btn-group">
+                  <button type="button" class="ctrl-btn" id="toggle-loupe-btn">开启 2.4× 微距放大镜</button>
+                  <button type="button" class="ctrl-btn" id="open-fullscreen-btn">全屏高清赏图</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Character Canon Dossier -->
+          <div class="info-column">
+            <div class="dossier-header">
+              <div>
+                <h2 class="dossier-name" id="dossier-name">王抱抱</h2>
+                <div class="dossier-tags" id="dossier-tags"></div>
+              </div>
+            </div>
+
+            <div class="quote-box">
+              <p id="dossier-quote">「你先说，咱们一起想办法。」</p>
+              <small id="dossier-quote-note">停电夜剧情印象台词</small>
+            </div>
+
+            <div class="info-block">
+              <h3>角色灵魂与停电夜高光</h3>
+              <p id="dossier-story"></p>
+            </div>
+
+            <div class="info-block">
+              <h3>外形正典与毛绒细节防错卡</h3>
+              <ul class="canon-list" id="dossier-visuals"></ul>
+            </div>
+
+            <div class="compare-box">
+              <h3 id="compare-title">父子防错辨识对照：王抱抱 × 小毛斗</h3>
+              <div class="compare-grid" id="compare-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 2: 8-Node Interactive 3-Generation Kinship SVG Atlas -->
+    <section class="atlas-section" id="kinship-atlas">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">8 节点互动三代精准称谓图谱</h2>
+            <p class="section-lead">
+              点击图谱中任意一位家人（含云端守望的老外公/外公），即刻点亮关系连线并查阅双向精准称谓——绝不混淆外公与老外公，更绝不写错「妹姑」与「哥哥」。
+            </p>
+          </div>
+          <span class="age-order-badge">小辈年龄顺序：小毛斗 &gt; 钱虎虎 &gt; 小小趴</span>
+        </div>
+
+        <div class="atlas-grid">
+          <div class="svg-stage-card">
+            <svg class="kinship-svg" id="kinship-svg" viewBox="0 0 960 600" role="img" aria-label="抱抱一家 8 节点三代互动家庭关系图谱">
+              <defs>
+                <radialGradient id="cloudGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F5B95E" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#F5B95E" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="nodeFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1A2F57"/>
+                  <stop offset="100%" stop-color="#101E3A"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Generation Tier Guide Labels -->
+              <g fill="#8FA2C4" font-size="12" font-weight="600">
+                <text x="26" y="70">云端长辈</text>
+                <text x="26" y="210">爷爷奶奶</text>
+                <text x="26" y="352">父母与姑姑</text>
+                <text x="26" y="492">兄妹小辈</text>
+              </g>
+
+              <!-- Subtle horizontal guide hairlines -->
+              <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-dasharray="4 6">
+                <line x1="100" y1="66" x2="930" y2="66"/>
+                <line x1="100" y1="206" x2="930" y2="206"/>
+                <line x1="100" y1="348" x2="930" y2="348"/>
+                <line x1="100" y1="488" x2="930" y2="488"/>
+              </g>
+
+              <!-- Soft Cloud Aura behind Grandpa -->
+              <ellipse cx="595" cy="66" rx="140" ry="52" fill="url(#cloudGlow)"/>
+
+              <!-- Relationship Edges -->
+              <g id="svg-edges" fill="none" stroke="#8FA8D8" stroke-opacity="0.45" stroke-width="2">
+                <!-- Grandpa -> Beibeiji (father-daughter) -->
+                <path class="svg-edge" data-a="grandpa" data-b="beibeiji" d="M 595 104 L 595 166" stroke-dasharray="6 5"/>
+                <!-- Boboge <-> Beibeiji (spouses) -->
+                <path class="svg-edge" data-a="boboge" data-b="beibeiji" d="M 412 206 L 512 206" stroke-width="2.4"/>
+                <!-- Grandparents -> Wangbaobao & Qianhuhu -->
+                <path class="svg-edge" data-a="boboge" data-b="wangbaobao" d="M 462 206 L 462 272 L 320 272 L 320 308"/>
+                <path class="svg-edge" data-a="beibeiji" data-b="wangbaobao" d="M 462 206 L 462 272 L 320 272 L 320 308"/>
+                <path class="svg-edge" data-a="boboge" data-b="qianhuhu" d="M 462 206 L 462 272 L 772 272 L 772 308"/>
+                <path class="svg-edge" data-a="beibeiji" data-b="qianhuhu" d="M 462 206 L 462 272 L 772 272 L 772 308"/>
+                <!-- Wangbaobao <-> Puffin (spouses) -->
+                <path class="svg-edge" data-a="wangbaobao" data-b="puffin" d="M 402 348 L 486 348" stroke-width="2.4"/>
+                <!-- Wangbaobao <-> Qianhuhu (brother & sister) -->
+                <path class="svg-edge" data-a="wangbaobao" data-b="qianhuhu" d="M 320 310 C 400 264, 700 264, 774 310" stroke-dasharray="4 4"/>
+                <!-- Wangbaobao & Puffin -> Xiaomaodou & Xiaoxiaopa -->
+                <path class="svg-edge" data-a="wangbaobao" data-b="xiaomaodou" d="M 444 348 L 444 416 L 315 416 L 315 448"/>
+                <path class="svg-edge" data-a="puffin" data-b="xiaomaodou" d="M 444 348 L 444 416 L 315 416 L 315 448"/>
+                <path class="svg-edge" data-a="wangbaobao" data-b="xiaoxiaopa" d="M 444 348 L 444 416 L 575 416 L 575 448"/>
+                <path class="svg-edge" data-a="puffin" data-b="xiaoxiaopa" d="M 444 348 L 444 416 L 575 416 L 575 448"/>
+                <!-- Xiaomaodou <-> Qianhuhu (best friends / Meigu) -->
+                <path class="svg-edge" data-a="xiaomaodou" data-b="qianhuhu" d="M 315 526 C 340 584, 790 584, 790 386" stroke-dasharray="5 4"/>
+                <!-- Xiaoxiaopa <-> Qianhuhu (niece & aunt) -->
+                <path class="svg-edge" data-a="xiaoxiaopa" data-b="qianhuhu" d="M 658 486 C 722 470, 746 430, 756 386" stroke-dasharray="3 4"/>
+                <!-- Cloud Grandpa watching Xiaomaodou & family -->
+                <path class="svg-edge" data-a="grandpa" data-b="xiaomaodou" d="M 495 66 C 145 66, 130 488, 232 488" stroke-dasharray="3 6" stroke-opacity="0.34"/>
+              </g>
+
+              <!-- Edge Micro Badges -->
+              <g font-size="11" fill="#F5B95E" text-anchor="middle">
+                <rect x="434" y="185" width="56" height="19" rx="9.5" fill="#0D182E" stroke="#F5B95E" stroke-opacity="0.4"/>
+                <text x="462" y="198">夫妻</text>
+
+                <rect x="416" y="327" width="56" height="19" rx="9.5" fill="#0D182E" stroke="#F5B95E" stroke-opacity="0.4"/>
+                <text x="444" y="340">夫妻</text>
+
+                <rect x="576" y="256" width="122" height="20" rx="10" fill="#0D182E" stroke="#F5B95E" stroke-opacity="0.45"/>
+                <text x="637" y="270">兄妹（虎虎叫哥哥）</text>
+
+                <rect x="502" y="558" width="176" height="22" rx="11" fill="#0D182E" stroke="#F5B95E" stroke-opacity="0.52"/>
+                <text x="590" y="573">好朋友（叫妹姑 · 不介意）</text>
+
+                <rect x="108" y="264" width="96" height="20" rx="10" fill="#0D182E" stroke="#F5B95E" stroke-opacity="0.45"/>
+                <text x="156" y="278">云端悄悄守望</text>
+              </g>
+
+              <!-- 8 Interactive Nodes -->
+              <!-- 1. Cloud Grandpa -->
+              <g class="svg-node" data-node="grandpa" tabindex="0" role="button" aria-label="查看老外公外公关系称谓">
+                <rect class="node-box" x="495" y="28" width="200" height="76" rx="18" fill="url(#nodeFill)" stroke="#F5B95E" stroke-dasharray="5 4" stroke-width="1.8"/>
+                <text x="595" y="58" text-anchor="middle" fill="#FFE2A8" font-size="17" font-weight="700">老外公 / 外公</text>
+                <text x="595" y="81" text-anchor="middle" fill="#C8D4EA" font-size="12">焙焙鸡之父 · 云端神仙</text>
+              </g>
+
+              <!-- 2. Boboge -->
+              <g class="svg-node" data-node="boboge" tabindex="0" role="button" aria-label="查看波波哥关系称谓">
+                <rect class="node-box" x="248" y="168" width="164" height="76" rx="18" fill="url(#nodeFill)" stroke="#75A6E8" stroke-width="1.6"/>
+                <text x="330" y="198" text-anchor="middle" fill="#FFF8EB" font-size="17" font-weight="700">波波哥</text>
+                <text x="330" y="221" text-anchor="middle" fill="#C8D4EA" font-size="12">爸爸 · 爷爷</text>
+              </g>
+
+              <!-- 3. Beibeiji -->
+              <g class="svg-node" data-node="beibeiji" tabindex="0" role="button" aria-label="查看焙焙鸡关系称谓">
+                <rect class="node-box" x="512" y="168" width="166" height="76" rx="18" fill="url(#nodeFill)" stroke="#9CD0EC" stroke-width="1.6"/>
+                <text x="595" y="198" text-anchor="middle" fill="#FFF8EB" font-size="17" font-weight="700">焙焙鸡</text>
+                <text x="595" y="221" text-anchor="middle" fill="#C8D4EA" font-size="12">妈妈 · 奶奶（送吊坠）</text>
+              </g>
+
+              <!-- 4. Wangbaobao -->
+              <g class="svg-node" data-node="wangbaobao" tabindex="0" role="button" aria-label="查看王抱抱关系称谓">
+                <rect class="node-box" x="238" y="310" width="164" height="76" rx="18" fill="url(#nodeFill)" stroke="#D9A773" stroke-width="1.6"/>
+                <text x="320" y="340" text-anchor="middle" fill="#FFF8EB" font-size="17" font-weight="700">王抱抱</text>
+                <text x="320" y="363" text-anchor="middle" fill="#C8D4EA" font-size="12">爸爸 · 丈夫 · 哥哥</text>
+              </g>
+
+              <!-- 5. puffin -->
+              <g class="svg-node" data-node="puffin" tabindex="0" role="button" aria-label="查看 puffin 关系称谓">
+                <rect class="node-box" x="486" y="310" width="164" height="76" rx="18" fill="url(#nodeFill)" stroke="#5CC3B8" stroke-width="1.6"/>
+                <text x="568" y="340" text-anchor="middle" fill="#FFF8EB" font-size="17" font-weight="700">puffin</text>
+                <text x="568" y="363" text-anchor="middle" fill="#C8D4EA" font-size="12">妈妈 · 妻子</text>
+              </g>
+
+              <!-- 6. Qianhuhu -->
+              <g class="svg-node" data-node="qianhuhu" tabindex="0" role="button" aria-label="查看钱虎虎关系称谓">
+                <rect class="node-box" x="690" y="310" width="168" height="76" rx="18" fill="url(#nodeFill)" stroke="#EB6456" stroke-width="1.6"/>
+                <text x="774" y="340" text-anchor="middle" fill="#FFF8EB" font-size="17" font-weight="700">钱虎虎</text>
+                <text x="774" y="363" text-anchor="middle" fill="#C8D4EA" font-size="12">妹妹 · 姑姑 / 妹姑</text>
+              </g>
+
+              <!-- 7. Xiaomaodou -->
+              <g class="svg-node" data-node="xiaomaodou" tabindex="0" role="button" aria-label="查看小毛斗关系称谓">
+                <rect class="node-box" x="232" y="450" width="166" height="76" rx="18" fill="url(#nodeFill)" stroke="#F5B95E" stroke-width="1.8"/>
+                <text x="315" y="480" text-anchor="middle" fill="#FFF8EB" font-size="17" font-weight="700">小毛斗</text>
+                <text x="315" y="503" text-anchor="middle" fill="#C8D4EA" font-size="12">哥哥 · 孙子（稍大于虎虎）</text>
+              </g>
+
+              <!-- 8. Xiaoxiaopa -->
+              <g class="svg-node" data-node="xiaoxiaopa" tabindex="0" role="button" aria-label="查看小小趴关系称谓">
+                <rect class="node-box" x="492" y="450" width="166" height="76" rx="18" fill="url(#nodeFill)" stroke="#F0A55A" stroke-width="1.6"/>
+                <text x="575" y="480" text-anchor="middle" fill="#FFF8EB" font-size="17" font-weight="700">小小趴</text>
+                <text x="575" y="503" text-anchor="middle" fill="#C8D4EA" font-size="12">妹妹 · 孙女（乖巧爱中医）</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="kinship-inspector" id="kinship-inspector" aria-live="polite">
+            <div class="inspector-head">
+              <small>双向称谓联动面板 · 点击左侧任意节点切换</small>
+              <h3 id="kin-focus-name">小毛斗</h3>
+              <p id="kin-focus-desc">王抱抱与 puffin 的儿子、小小趴的哥哥；年纪比钱虎虎稍大，两人年龄相仿是好朋友。</p>
+            </div>
+            <div class="kin-list-group">
+              <h4 id="kin-calls-title">TA 怎么称呼大家</h4>
+              <div class="kin-chips" id="kin-calls-list"></div>
+            </div>
+            <div class="kin-list-group">
+              <h4 id="kin-called-title">大家怎么称呼 TA</h4>
+              <div class="kin-chips" id="kin-called-list"></div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Authoritative Quick Lookup Table -->
+        <div class="table-wrap">
+          <table class="kin-table" aria-label="抱抱一家正典称谓速查表">
+            <thead>
+              <tr>
+                <th>说话者</th>
+                <th>称呼对象</th>
+                <th>正典精准称谓</th>
+                <th>创作与对白守则</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>钱虎虎</strong></td>
+                <td>王抱抱</td>
+                <td><strong>哥哥</strong></td>
+                <td>用户 2026-11-05 明确更正，全篇统一叫「哥哥」</td>
+              </tr>
+              <tr>
+                <td><strong>小毛斗</strong></td>
+                <td>钱虎虎</td>
+                <td><strong>妹姑</strong>（也可按情境叫姑姑）</td>
+                <td>钱虎虎完全不介意「妹姑」称呼，绝不把争执写成计较辈分</td>
+              </tr>
+              <tr>
+                <td><strong>小小趴</strong></td>
+                <td>钱虎虎</td>
+                <td><strong>姑姑</strong></td>
+                <td>乖巧妹妹，端正叫姑姑；小辈年龄序为 <strong>小毛斗 &gt; 钱虎虎 &gt; 小小趴</strong></td>
+              </tr>
+              <tr>
+                <td><strong>王抱抱、钱虎虎</strong></td>
+                <td>焙焙鸡的父亲</td>
+                <td><strong>外公</strong></td>
+                <td>与孩子辈严格区分，绝不混叫老外公</td>
+              </tr>
+              <tr>
+                <td><strong>小毛斗、小小趴</strong></td>
+                <td>焙焙鸡的父亲</td>
+                <td><strong>老外公</strong></td>
+                <td>小毛斗常假装拿传家宝给老外公打电话撑腰</td>
+              </tr>
+              <tr>
+                <td><strong>王抱抱、钱虎虎</strong></td>
+                <td>波波哥 / 焙焙鸡</td>
+                <td><strong>爸爸 / 妈妈</strong></td>
+                <td>亲密一家人，V0.3 统一身着蓝/冰蓝羊绒衫毛绒造型</td>
+              </tr>
+              <tr>
+                <td><strong>小毛斗、小小趴</strong></td>
+                <td>波波哥 / 焙焙鸡</td>
+                <td><strong>爷爷 / 奶奶</strong></td>
+                <td>奶奶焙焙鸡送给小毛斗红绳透明水滴形吊坠</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 3: Cloud Grandpa Three-Layer Warm Canon Page -->
+    <section class="grandpa-section" id="grandpa-canon">
+      <div class="container">
+        <div class="grandpa-shell">
+          <div class="kicker">核心温情设定专页 · 三层叙事铁律</div>
+          <h2 class="section-title">红绳透明水滴与「老外公云端三层温情设定」</h2>
+          <p class="section-lead">
+            抱抱一家最打动人心的一束暖光，不是任何奇幻魔法，而是孩子的小聪明、家人的温柔默契，与云端那位永远听得见的长辈共同织就的三层故事。
+          </p>
+
+          <div class="layers-grid">
+            <article class="layer-card">
+              <span class="layer-badge">第一层 · 小毛斗视角</span>
+              <h3>「我知道我在演，但我需要靠山」</h3>
+              <p>
+                小毛斗脖子上戴着奶奶焙焙鸡送的红绳透明水滴，自己封它叫「传家宝」。被妹姑轻揍委屈，或者停电夜怕黑担心大家时，他会一本正经举起水滴装作给老外公打电话——他心里清清楚楚自己是在演戏，只是想借老外公的名义给自己和家人撑撑腰。
+              </p>
+            </article>
+
+            <article class="layer-card">
+              <span class="layer-badge">第二层 · 全家人视角</span>
+              <h3>「知道他在演，默契陪演绝不戳穿」</h3>
+              <p>
+                波波哥爷爷、焙焙鸡奶奶、王抱抱、puffin、钱虎虎和小小趴全都知道那通电话是小毛斗的小把戏。大家彼此交换一个温柔的眼神，顺着他的话接戏安抚，谁也不会戳破这份可爱的小心愿。
+              </p>
+            </article>
+
+            <article class="layer-card is-cloud">
+              <span class="layer-badge">第三层 · 仅观众可见的真相</span>
+              <h3>「老外公成了神仙，真的看得见、听得见」</h3>
+              <p>
+                在作品的虚构世界里，已故的老外公（焙焙鸡的父亲）确实已经在云端做了神仙，每一句悄悄话他都真切地听见、看见。然而<strong>小毛斗与所有家人永远不知道这件事</strong>——既不把小毛斗写成已知接通，也不让家人突然得知真相，把最催泪的余韵只留给云海与观众。
+              </p>
+            </article>
+          </div>
+
+          <div class="pendant-rule-box">
+            <div class="pendant-icon-wrap" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                <path d="M12 6 C15 12, 18 14, 21 15 C24 14, 27 12, 30 6" stroke="#D94A4A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M21 15 C21 15, 13 24.5, 13 29.2 A8 8 0 0 0 29 29.2 C29 24.5, 21 15, 21 15 Z" fill="rgba(220,238,255,0.22)" stroke="#DCEEFF" stroke-width="1.8"/>
+                <path d="M17.5 27.5 C17.5 25.5, 19 23.2, 20.4 21.6" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>红绳透明水滴铁律：绝对零发光 · 零通话法力 · 唯一一枚</h3>
+              <p>
+                不要因为「老外公能听见」就推导出吊坠拥有真实通话或施法能力！这枚由奶奶赠送的透明水滴在全部动画、游戏与画册中始终保持<strong>安静、清澈、零发光、零电波特效</strong>；并且小毛斗全身只有这一枚水滴，当他用爪子举起贴在耳边时，胸前红绳自然拉起、<strong>胸口不再出现第二枚吊坠</strong>。
+              </p>
+            </div>
+          </div>
+
+          <div class="guardrails-grid">
+            <div class="guard-card">
+              <strong>王抱抱 · 不止怕老婆</strong>
+              <p>他是家里的小太阳，先靠过去倾听与温暖家人，面对妻子 puffin 稍微停半拍、带点小幽默的心虚，绝不脸谱化成只会怕老婆的工具人。</p>
+            </div>
+            <div class="guard-card">
+              <strong>puffin · 泼辣但眼神柔和</strong>
+              <p>讲话干脆、动作有劲，是把停电慌乱一翅理顺的定海神针；无论正面还是侧脸，蓝绿眼圈始终放松温柔，绝不画尖锐怒眉。</p>
+            </div>
+            <div class="guard-card">
+              <strong>钱虎虎 · 不介意「妹姑」</strong>
+              <p>爱漂亮又有点小财迷的小姑娘，开着自家的钱虎银行，和小毛斗年龄相仿是最好的玩伴，坦然接受他叫「妹姑」，两人拌嘴从不源于计较辈分。</p>
+            </div>
+            <div class="guard-card">
+              <strong>小小趴 · 爱学中医非神医</strong>
+              <p>乖巧好学、喜欢中医想做中医，故事里表现为辨闻陈皮桂花香、为家人热一壶温和食养甜汤，严格保持日常温暖，绝不写成神医开药。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong style="color: var(--ivory);">抱抱一家 V2 · 角色与世界观画册</strong> · 严守原照与正典设定</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="../index.html">返回星夜剧场首页</a>
+        <a href="../02_3D互动冒险游戏/index.html">进入 3D 互动大冒险</a>
+        <a href="../index.html#hall-cinema">观看真动态短片</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen High-Res Lightbox -->
+  <div class="lightbox" id="art-lightbox" role="dialog" aria-modal="true" aria-label="角色高清全屏赏图">
+    <button class="lightbox-close" id="art-lb-close" type="button" aria-label="关闭全屏赏图">×</button>
+    <div class="lightbox-panel">
+      <img id="art-lb-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="角色全屏高清预览" />
+      <div class="lightbox-caption" id="art-lb-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function makeCharSvg(name, poseLabel, c1, c2) {
+        const svg =
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">` +
+          `<defs><radialGradient id="g" cx="50%" cy="42%" r="54%">` +
+          `<stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>` +
+          `</radialGradient></defs>` +
+          `<circle cx="240" cy="210" r="134" fill="url(#g)" stroke="#F5B95E" stroke-opacity="0.55" stroke-width="4"/>` +
+          `<circle cx="192" cy="190" r="13" fill="#171D2B"/><circle cx="288" cy="190" r="13" fill="#171D2B"/>` +
+          `<ellipse cx="240" cy="224" rx="22" ry="15" fill="#151923"/>` +
+          `<text x="240" y="396" text-anchor="middle" fill="#FFF8EB" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="34" font-weight="700">${name}</text>` +
+          `<text x="240" y="434" text-anchor="middle" fill="#F5B95E" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="18">${poseLabel}</text>` +
+          `</svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      /* ============================================================
+         V2 Artbook Data Registry (Synced with V2 Final Sprites)
+      ============================================================ */
+      const V2_ARTBOOK_DATA = {
+        v2aReady: true,
+        v2bReady: true,
+        characters: [
+          {
+            id: "wangbaobao",
+            name: "王抱抱",
+            shortRole: "小太阳爸爸",
+            tags: ["爸爸", "puffin 的丈夫", "钱虎虎的哥哥", "浅棕毛巾绒大狗"],
+            quote: "「别怕别怕！备用小暖灯来啦！只要灯一亮，黑夜就拿咱们没办法！」",
+            quoteNote: "停电夜客厅剧情印象 · 热血暖心的小太阳",
+            story: "像小太阳一样温暖可靠的爸爸与哥哥，遇事总是第一个靠过去陪家人、热心先答应再想办法。暴雨停电夜一口把找珠子、找圆牌、找手账全揽下来，结果被妻子 puffin 温柔干脆地一翅按住肩膀停半拍，随后乖乖配合全家分工协作。",
+            visuals: [
+              "<strong>偏横大黑鼻 + 宽厚口鼻：</strong>头脸与口鼻宽厚饱满呈柔和圆角方形，绝不缩成小圆鼻或窄长嘴。",
+              "<strong>宽长砖红垂舌：</strong>标志性张口与自然外垂的宽长暗红布舌，深色椭圆布眼里带靠下的小浅色亮点。",
+              "<strong>浅棕不均匀毛巾绒：</strong>长扁垂耳与柔软四肢，爪端带黑色布面，体量宽厚暖和。",
+              "<strong>无固定首饰：</strong>不戴红绳水滴吊坠，与儿子小毛斗一眼清晰区分。"
+            ],
+            compareTitle: "父子防错辨识对照：王抱抱 × 小毛斗",
+            compare: [
+              { title: "王抱抱（爸爸）", text: "偏横大黑鼻、宽厚口鼻、张口垂宽长暗红布舌、眼内亮点偏下、不戴红绳水滴。" },
+              { title: "小毛斗（儿子）", text: "偏竖大椭圆黑鼻、紧凑饱满圆颊绝不拉长、细黑线闭嘴无舌、颈间唯一红绳透明水滴。" }
+            ],
+            poses: [
+              { label: "经典主立绘", src: "../01_美术资产/sprites/hero_wangbaobao.png", fallback: makeCharSvg("王抱抱", "经典主立绘", "#CFA173", "#8E6138") },
+              { label: "提小暖灯开心", src: "../01_美术资产/sprites/wangbaobao_lantern.png", fallback: makeCharSvg("王抱抱", "提小暖灯开心", "#E4B274", "#986434") },
+              { label: "被问住小小心虚", src: "../01_美术资产/sprites/wangbaobao_sheepish.png", fallback: makeCharSvg("王抱抱", "停半拍小小心虚", "#C39469", "#7C5432") }
+            ]
+          },
+          {
+            id: "puffin",
+            name: "puffin",
+            shortRole: "定海神针妈妈",
+            tags: ["妈妈", "王抱抱的妻子", "蓝绿眼圈", "三色大嘴"],
+            quote: "「王抱抱，先停半拍。你一共就两只爪子，打算怎么同时干四份活？」",
+            quoteNote: "停电夜分工高光 · 干脆利落又目光温柔",
+            story: "有点泼辣却格外可靠的妈妈与妻子。讲话干脆、动作有劲，擅长在全家慌成一团时借着月光一翅点停大包大揽的王抱抱，把寻物路线安排得明明白白；泼辣全靠姿态与利落节奏表达，眼睛始终放松温暖。",
+            visuals: [
+              "<strong>蓝绿眼圈 + 柔和无怒眉：</strong>标志性蓝绿色眼圈，无论正面还是侧脸眼神皆放松温柔，绝不画尖锐怒眉。",
+              "<strong>红黄浅灰三色大嘴：</strong>红色前端、黄色带、浅灰侧片组成的厚实圆钝大嘴，基础嘴型闭合。",
+              "<strong>竖长黑白毛绒身形：</strong>较竖长的体态配黑色长翅膀自然下垂，脚部为橙色三瓣软脚。"
+            ],
+            compareTitle: "母女防错辨识对照：puffin × 小小趴",
+            compare: [
+              { title: "puffin（妈妈）", text: "蓝绿眼圈、红/黄/浅灰三色大嘴、身形较竖长、黑色长翅膀下垂、橙色三瓣大软脚。" },
+              { title: "小小趴（女儿）", text: "橙褐眼圈、橙色嘴面配细黄倒 U 弧线与宽深灰嘴根、窄黑颈线接白肚、小巧圆润贴身小翅。" }
+            ],
+            poses: [
+              { label: "经典主立绘", src: "../01_美术资产/sprites/hero_puffin.png", fallback: makeCharSvg("puffin", "经典主立绘", "#57B2AA", "#1E334D") },
+              { label: "抬翅干脆分工", src: "../01_美术资产/sprites/puffin_command.png", fallback: makeCharSvg("puffin", "抬翅干脆分工", "#62C0B5", "#223A57") }
+            ]
+          },
+          {
+            id: "qianhuhu",
+            name: "钱虎虎",
+            shortRole: "钱虎银行姑姑",
+            tags: ["妹妹", "姑姑 / 妹姑", "中国红短绒", "爱漂亮小财迷"],
+            quote: "「漂亮是要漂亮，账也要算清楚！呐，我最洋气的剪彩金丝带借给小暖灯系上！」",
+            quoteNote: "金库剪彩与找到圆牌后的嘴硬心软",
+            story: "爱漂亮、喜欢洋气、有点小财迷又稍微有点虎的小姑娘，开着自家的「钱虎银行」。比小毛斗年纪稍小、比小小趴大，和小毛斗是最好的玩伴——完全不介意他调皮喊自己「妹姑」，称王抱抱为「哥哥」。发现小毛斗原来是帮妹妹护手账才弄丢金圆牌后，嘴硬心软地把最洋气的金丝带系在了应急暖灯上。",
+            visuals: [
+              "<strong>中国红细短绒 + 大圆头：</strong>醒目的中国红短绒毛感，宽大圆脑袋配奶黄色胖脸颊。",
+              "<strong>额头黑「王」字 + 两颗黄额点：</strong>经典刺绣眼睛与两颗俏皮小虎牙，尾巴为红色黑尖尾。",
+              "<strong>洋气穿搭参考：</strong>常见金色软圆牌与黄色虎脸小包，注：圆牌为常用穿搭装饰，不自动认作银行徽章。"
+            ],
+            compareTitle: "称谓与性格守护卡：钱虎虎专属边界",
+            compare: [
+              { title: "精准称谓铁律", text: "称王抱抱「哥哥」；小毛斗喊她「妹姑」她完全不介意；小小趴端正喊她「姑姑」。" },
+              { title: "好朋友相处节奏", text: "与小毛斗年龄相仿（小毛斗 > 钱虎虎 > 小小趴），拌嘴来自调皮玩闹，绝非计较辈分。" }
+            ],
+            poses: [
+              { label: "经典主立绘", src: "../01_美术资产/sprites/hero_qianhuhu.png", fallback: makeCharSvg("钱虎虎", "经典主立绘", "#DF5143", "#8E251D") },
+              { label: "金丝带与金圆牌得意", src: "../01_美术资产/sprites/qianhuhu_ribbon.png", fallback: makeCharSvg("钱虎虎", "金丝带金圆牌得意", "#EC644F", "#992A1E") }
+            ]
+          },
+          {
+            id: "xiaomaodou",
+            name: "小毛斗",
+            shortRole: "调皮哥哥",
+            tags: ["哥哥", "孙子", "红绳唯一透明水滴", "最爱招惹妹姑"],
+            quote: "「老外公，家里突然停电好黑呀，妹姑的圆牌也丢了……你能不能借我们一点点星星照照路呀？」",
+            quoteNote: "沙发角落里的秘密来电 · 明知自己在演却满心牵挂家人",
+            story: "家里的调皮哥哥，最喜欢伸爪招惹好朋友「妹姑」钱虎虎，被轻拍一下就会委屈哭唧唧，随后一本正经举起奶奶送的透明水滴「传家宝」装作给老外公打电话撑腰。停电夜里虽然闯了小祸，却鼓起勇气提着小手电第一个钻到银行柜台下帮妹姑找回了金色软圆牌。",
+            visuals: [
+              "<strong>紧凑饱满圆颊绝不拉长：</strong>头脸紧凑、脸颊与下颌连成宽厚软布整体，严禁拉成长窄呆脸。",
+              "<strong>偏竖大椭圆黑鼻 + 细黑线闭嘴：</strong>基础脸始终保留闭嘴缝线、绝不画吐舌，靠歪头与爪子演表情。",
+              "<strong>红绳唯一无光透明水滴：</strong>颈间红绳只挂一枚清澈无光的透明水滴；举起贴耳边时胸前完全空白，绝不发光！"
+            ],
+            compareTitle: "父子防错辨识对照：小毛斗 × 王抱抱",
+            compare: [
+              { title: "小毛斗（儿子）", text: "偏竖大黑鼻、紧凑饱满下颌、闭嘴细黑线无舌、红绳唯一透明水滴（绝不发光）。" },
+              { title: "王抱抱（爸爸）", text: "偏横大黑鼻、宽厚圆角方口鼻、张口宽长暗红垂舌、无红绳水滴吊坠。" }
+            ],
+            poses: [
+              { label: "经典主立绘", src: "../01_美术资产/sprites/hero_xiaomaodou.png", fallback: makeCharSvg("小毛斗", "经典主立绘", "#D4AC82", "#926B46") },
+              { label: "举透明水滴打电话", src: "../01_美术资产/sprites/xiaomaodou_calling.png", fallback: makeCharSvg("小毛斗", "举无光水滴打电话", "#DFB98E", "#9C734B") },
+              { label: "委屈泪汪汪", src: "../01_美术资产/sprites/xiaomaodou_crying.png", fallback: makeCharSvg("小毛斗", "委屈哭唧唧", "#C99F78", "#85603E") }
+            ]
+          },
+          {
+            id: "xiaoxiaopa",
+            name: "小小趴",
+            shortRole: "爱中医乖妹妹",
+            tags: ["妹妹", "孙女", "橙褐眼圈", "喜欢中医想做中医"],
+            quote: "「这边有干陈皮的橘子香，那边是桂花和薄荷……虽然好多我还不懂，但我以后一定会认真学中医，照顾好大家！」",
+            quoteNote: "本草窗台高光 · 认真好学又温和体贴",
+            story: "家里最乖巧认真的妹妹，称钱虎虎为「姑姑」，比姑姑钱虎虎和哥哥小毛斗年纪小。喜欢中医、梦想长大做中医，平时爱抱着草本手账认真辨认香气。雨夜停电后，她靠着陈皮、桂花与薄荷的清香找齐被风吹散的手账页，还贴心为全家人热起一壶顺气暖心的桂花陈皮红枣甜汤。",
+            visuals: [
+              "<strong>橙褐眼圈 + 娇小圆润体态：</strong>黑白软绒团子般小巧圆润，贴身黑色小翅膀与小巧橙色脚掌。",
+              "<strong>橙色嘴面 + 双细黄倒 U 弧线 + 宽深灰嘴根：</strong>辨识度极高的精致嘴部结构，绝不可与 puffin 三色大嘴混淆。",
+              "<strong>窄黑颈线接白肚：</strong>白脸下方有一条精致的窄黑颈线，再自然衔接干净雪白的小肚子。"
+            ],
+            compareTitle: "母女防错辨识与设定边界：小小趴 × puffin",
+            compare: [
+              { title: "外形精准区分", text: "小小趴为橙褐眼圈 + 橙灰双黄细弧线嘴 + 窄黑颈线 + 娇小圆润；puffin 为蓝绿眼圈 + 红黄浅灰三色大嘴 + 竖长身形。" },
+              { title: "中医兴趣边界", text: "「喜欢中医、想做中医」是纯真热爱与日常温和食养（桂花陈皮茶），严禁夸张成神医开方治病。" }
+            ],
+            poses: [
+              { label: "经典主立绘", src: "../01_美术资产/sprites/hero_xiaoxiaopa.png", fallback: makeCharSvg("小小趴", "经典主立绘", "#EA9B52", "#283956") },
+              { label: "捧桂花陈皮热茶", src: "../01_美术资产/sprites/xiaoxiaopa_tea.png", fallback: makeCharSvg("小小趴", "捧桂花陈皮暖茶", "#F2AC63", "#2C4161") }
+            ]
+          },
+          {
+            id: "boboge",
+            name: "波波哥",
+            shortRole: "羊绒衫爷爷",
+            tags: ["爷爷", "爸爸", "焙焙鸡的丈夫", "V0.3 拼色蓝羊绒衫"],
+            quote: "「嗯……照这么看，你老外公那边信号不错。那他有没有说，星星大概几分钟送到？」",
+            quoteNote: "停电夜温柔接戏 · 不戳穿孙子的小把戏",
+            story: "焙焙鸡的丈夫，王抱抱和钱虎虎的爸爸，小毛斗与小小趴最亲近的爷爷。作为人形毛绒布偶与家人共用温暖织物与刺绣工艺；停电漆黑时总是沉着宽厚，轻轻顺着小毛斗的「秘密来电」温柔搭腔，让全家人在黑暗里瞬间安心。",
+            visuals: [
+              "<strong>V0.1 经典面部细节：</strong>偏分黑色短毛绒发、浓眉、略窄的温和刺绣眼睛与轻轻抿起的闭口微笑（绝不露齿）。",
+              "<strong>V0.3 拼色蓝羊绒衫：</strong>细针羊绒圆领套头衫——中蓝衣身、浅天蓝圆领与长袖、藏蓝罗纹袖口，无拉链无口袋。",
+              "<strong>下装与鞋履：</strong>炭灰色毛绒长裤配炭灰圆头布鞋，与焙焙鸡同框温润和谐。"
+            ],
+            compareTitle: "V0.3 爷爷奶奶双人羊绒衫正典对照",
+            compare: [
+              { title: "波波哥（爷爷）", text: "偏分短发、浓眉、抿嘴笑；中蓝衣身 + 浅蓝圆领与袖子 + 藏蓝袖口羊绒衫，炭灰布鞋。" },
+              { title: "焙焙鸡（奶奶）", text: "贴脸短发、细金框眼镜、露齿弯眼笑；冰蓝细竖罗纹半高领羊绒衫，米白布鞋。" }
+            ],
+            poses: [
+              { label: "V0.3 羊绒衫主立绘", src: "../01_美术资产/sprites/hero_boboge.png", fallback: makeCharSvg("波波哥", "V0.3 羊绒衫立绘", "#578BCE", "#243D66") },
+              { label: "暖灯温情同框", src: "../01_美术资产/sprites/boboge_beibeiji_warm.png", fallback: makeCharSvg("波波哥 & 焙焙鸡", "暖灯温情同框", "#78ABD9", "#29426C") }
+            ]
+          },
+          {
+            id: "beibeiji",
+            name: "焙焙鸡",
+            shortRole: "羊绒衫奶奶",
+            tags: ["奶奶", "妈妈", "老外公的女儿", "V0.3 冰蓝羊绒衫"],
+            quote: "「来，小毛斗坐奶奶这边。星星在路上可能堵云彩了，咱们先自己点盏灯迎一迎，好不好？」",
+            quoteNote: "透明水滴吊坠的赠予者 · 满眼笑意守候三代人",
+            story: "波波哥的太太，王抱抱和钱虎虎的妈妈，小毛斗和小小趴的奶奶，也是云端老外公（外公）的女儿。正是她把那枚清澈的透明水滴红绳吊坠送给了小毛斗；每当孙子一本正经搬出老外公撑腰，她总是隔着细金框眼镜笑弯双眼，温柔地陪着孩子把戏演完。",
+            visuals: [
+              "<strong>V0.1 经典面部细节：</strong>贴脸黑短发、精致香槟金细圆框眼镜、弯弯笑眼、圆润脸颊与灿烂露齿笑。",
+              "<strong>V0.3 冰蓝羊绒衫：</strong>通体冰蓝色细竖罗纹半高领套头羊绒衫，领口袖口同色，无连帽无拉链。",
+              "<strong>下装与鞋履：</strong>炭灰色长裤配温润米白色圆头布鞋。"
+            ],
+            compareTitle: "V0.3 爷爷奶奶双人羊绒衫正典对照",
+            compare: [
+              { title: "焙焙鸡（奶奶）", text: "贴脸黑短发、细金框眼镜、冰蓝细竖罗纹半高领羊绒衫、米白圆头布鞋，赠予小毛斗水滴吊坠。" },
+              { title: "波波哥（爷爷）", text: "偏分黑短发、浓眉抿嘴笑、中蓝+浅蓝拼色圆领羊绒衫配藏蓝袖口、炭灰圆头布鞋。" }
+            ],
+            poses: [
+              { label: "V0.3 羊绒衫主立绘", src: "../01_美术资产/sprites/hero_beibeiji.png", fallback: makeCharSvg("焙焙鸡", "V0.3 冰蓝羊绒衫", "#94C8E6", "#375A7E") },
+              { label: "暖灯温情同框", src: "../01_美术资产/sprites/boboge_beibeiji_warm.png", fallback: makeCharSvg("焙焙鸡 & 波波哥", "暖灯温情同框", "#8CC2E2", "#2D4C74") }
+            ]
+          }
+        ],
+        kinship: {
+          grandpa: {
+            name: "老外公 / 外公（云端守望）",
+            desc: "焙焙鸡的已故父亲。在虚构世界里已成神仙，在云端真切地看得见、听得见全家，但全家永远不知道真相。",
+            calls: [
+              { target: "焙焙鸡", term: "女儿" },
+              { target: "波波哥", term: "女婿" },
+              { target: "王抱抱 / 钱虎虎", term: "外孙 / 外孙女" },
+              { target: "小毛斗 / 小小趴", term: "曾外孙（傻小子）/ 曾外孙女" }
+            ],
+            calledBy: [
+              { target: "焙焙鸡", term: "爸爸" },
+              { target: "波波哥", term: "岳父" },
+              { target: "王抱抱、钱虎虎（及 puffin）", term: "外公" },
+              { target: "小毛斗、小小趴", term: "老外公" }
+            ]
+          },
+          boboge: {
+            name: "波波哥",
+            desc: "焙焙鸡的丈夫，王抱抱和钱虎虎的爸爸，小毛斗与小小趴的爷爷。",
+            calls: [
+              { target: "焙焙鸡", term: "太太 / 焙焙鸡" },
+              { target: "焙焙鸡之父", term: "岳父" },
+              { target: "王抱抱 / 钱虎虎", term: "抱抱 / 虎虎（儿女）" },
+              { target: "小毛斗 / 小小趴", term: "毛斗 / 小小趴（孙子孙女）" }
+            ],
+            calledBy: [
+              { target: "王抱抱、钱虎虎、puffin", term: "爸爸" },
+              { target: "小毛斗、小小趴", term: "爷爷" },
+              { target: "焙焙鸡", term: "丈夫 / 波波哥" }
+            ]
+          },
+          beibeiji: {
+            name: "焙焙鸡",
+            desc: "波波哥的太太，王抱抱和钱虎虎的妈妈，小毛斗与小小趴的奶奶；送给小毛斗透明水滴吊坠。",
+            calls: [
+              { target: "焙焙鸡之父", term: "爸爸" },
+              { target: "波波哥", term: "丈夫 / 波波哥" },
+              { target: "王抱抱 / 钱虎虎", term: "抱抱 / 虎虎（儿女）" },
+              { target: "小毛斗 / 小小趴", term: "毛斗 / 小小趴（孙子孙女）" }
+            ],
+            calledBy: [
+              { target: "王抱抱、钱虎虎、puffin", term: "妈妈" },
+              { target: "小毛斗、小小趴", term: "奶奶" },
+              { target: "波波哥", term: "太太 / 焙焙鸡" }
+            ]
+          },
+          wangbaobao: {
+            name: "王抱抱",
+            desc: "像小太阳一样的爸爸、丈夫、儿子，也是钱虎虎的哥哥。",
+            calls: [
+              { target: "波波哥 / 焙焙鸡", term: "爸爸 / 妈妈" },
+              { target: "焙焙鸡之父", term: "外公" },
+              { target: "puffin", term: "妻子 / puffin" },
+              { target: "钱虎虎", term: "妹妹 / 虎虎" },
+              { target: "小毛斗 / 小小趴", term: "毛斗 / 小小趴（儿子女儿）" }
+            ],
+            calledBy: [
+              { target: "钱虎虎", term: "哥哥（正典更正）" },
+              { target: "小毛斗、小小趴", term: "爸爸" },
+              { target: "puffin", term: "抱抱 / 丈夫" },
+              { target: "波波哥、焙焙鸡", term: "抱抱（儿子）" }
+            ]
+          },
+          puffin: {
+            name: "puffin",
+            desc: "有点泼辣的定海神针妈妈，王抱抱的妻子，小毛斗和小小趴的妈妈。",
+            calls: [
+              { target: "王抱抱", term: "抱抱（丈夫）" },
+              { target: "波波哥 / 焙焙鸡", term: "爸爸 / 妈妈（公公婆婆）" },
+              { target: "焙焙鸡之父", term: "外公（随夫家）" },
+              { target: "钱虎虎", term: "虎虎（小姑子）" },
+              { target: "小毛斗 / 小小趴", term: "毛斗 / 小小趴（孩子）" }
+            ],
+            calledBy: [
+              { target: "小毛斗、小小趴", term: "妈妈" },
+              { target: "王抱抱", term: "puffin / 妻子" },
+              { target: "钱虎虎", term: "嫂子 / puffin" }
+            ]
+          },
+          qianhuhu: {
+            name: "钱虎虎",
+            desc: "王抱抱的妹妹、两个孩子的姑姑；比小毛斗稍小、比小小趴大，与小毛斗年龄相仿是好朋友。",
+            calls: [
+              { target: "王抱抱", term: "哥哥（统一正典）" },
+              { target: "波波哥 / 焙焙鸡", term: "爸爸 / 妈妈" },
+              { target: "焙焙鸡之父", term: "外公" },
+              { target: "puffin", term: "嫂子 / puffin" },
+              { target: "小毛斗 / 小小趴", term: "小毛斗 / 小小趴（侄子侄女兼玩伴）" }
+            ],
+            calledBy: [
+              { target: "小毛斗", term: "妹姑（也可叫姑姑 · 虎虎不介意）" },
+              { target: "小小趴", term: "姑姑" },
+              { target: "王抱抱", term: "妹妹 / 虎虎" }
+            ]
+          },
+          xiaomaodou: {
+            name: "小毛斗",
+            desc: "王抱抱与 puffin 的儿子、小小趴的哥哥；年纪比钱虎虎稍大，两人年龄相仿是好朋友。",
+            calls: [
+              { target: "王抱抱 / puffin", term: "爸爸 / 妈妈" },
+              { target: "钱虎虎", term: "妹姑（也可按情境叫姑姑）" },
+              { target: "小小趴", term: "妹妹 / 小小趴" },
+              { target: "波波哥 / 焙焙鸡", term: "爷爷 / 奶奶" },
+              { target: "焙焙鸡之父", term: "老外公" }
+            ],
+            calledBy: [
+              { target: "小小趴", term: "哥哥" },
+              { target: "钱虎虎", term: "小毛斗（好朋友）" },
+              { target: "王抱抱、puffin、爷爷奶奶", term: "毛斗 / 小毛斗" }
+            ]
+          },
+          xiaoxiaopa: {
+            name: "小小趴",
+            desc: "王抱抱与 puffin 的女儿、小毛斗的乖妹妹；年龄最小（小毛斗 > 钱虎虎 > 小小趴），喜欢中医。",
+            calls: [
+              { target: "王抱抱 / puffin", term: "爸爸 / 妈妈" },
+              { target: "小毛斗", term: "哥哥" },
+              { target: "钱虎虎", term: "姑姑" },
+              { target: "波波哥 / 焙焙鸡", term: "爷爷 / 奶奶" },
+              { target: "焙焙鸡之父", term: "老外公" }
+            ],
+            calledBy: [
+              { target: "小毛斗", term: "妹妹 / 小小趴" },
+              { target: "钱虎虎、父母与爷爷奶奶", term: "小小趴" }
+            ]
+          }
+        }
+      };
+
+      function resolvePoseUrl(pose, poseIdx) {
+        const ready = poseIdx === 0 ? V2_ARTBOOK_DATA.v2aReady : V2_ARTBOOK_DATA.v2bReady;
+        return ready ? pose.src : pose.fallback;
+      }
+
+      /* ============================================================
+         Subtle Starfield Canvas
+      ============================================================ */
+      (function initStars() {
+        const canvas = document.getElementById("starfield-bg");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let w = 0, h = 0, stars = [];
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          stars = Array.from({ length: Math.min(90, Math.max(40, Math.floor((w * h) / 16000))) }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.6 + Math.random() * 1.3,
+            a: 0.22 + Math.random() * 0.52,
+            sp: 0.6 + Math.random() * 1.4,
+            ph: Math.random() * Math.PI * 2,
+            warm: Math.random() > 0.72
+          }));
+        }
+        window.addEventListener("resize", resize, { passive: true });
+        resize();
+
+        function loop(now) {
+          ctx.clearRect(0, 0, w, h);
+          const t = now * 0.001;
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            const tw = reduced ? 1 : 0.55 + 0.45 * Math.sin(t * s.sp + s.ph);
+            ctx.fillStyle = s.warm
+              ? `rgba(255, 224, 162, ${(s.a * tw).toFixed(3)})`
+              : `rgba(215, 230, 255, ${(s.a * tw).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (!reduced) requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      })();
+
+      /* ============================================================
+         Module 1 · Character Tabs, Multi-Pose, 3D Tilt & Macro Loupe
+      ============================================================ */
+      const tabsRail = document.getElementById("char-tabs-rail");
+      const pedestal = document.getElementById("tilt-pedestal");
+      const spriteImg = document.getElementById("pedestal-sprite");
+      const poseBadge = document.getElementById("pedestal-pose-badge");
+      const modeBadge = document.getElementById("pedestal-mode-badge");
+      const poseSwitcher = document.getElementById("pose-switcher");
+      const backdropSwitcher = document.getElementById("backdrop-switcher");
+      const loupeEl = document.getElementById("macro-loupe");
+      const toggleLoupeBtn = document.getElementById("toggle-loupe-btn");
+      const openFullBtn = document.getElementById("open-fullscreen-btn");
+
+      const dossierName = document.getElementById("dossier-name");
+      const dossierTags = document.getElementById("dossier-tags");
+      const dossierQuote = document.getElementById("dossier-quote");
+      const dossierQuoteNote = document.getElementById("dossier-quote-note");
+      const dossierStory = document.getElementById("dossier-story");
+      const dossierVisuals = document.getElementById("dossier-visuals");
+      const compareTitle = document.getElementById("compare-title");
+      const compareGrid = document.getElementById("compare-grid");
+
+      let currentCharIdx = 0;
+      let currentPoseIdx = 0;
+      let loupeActive = false;
+      const tabButtons = [];
+
+      function setPose(charObj, poseIdx) {
+        currentPoseIdx = poseIdx;
+        const p = charObj.poses[poseIdx] || charObj.poses[0];
+        const src = resolvePoseUrl(p, poseIdx);
+        spriteImg.src = src;
+        spriteImg.alt = `${charObj.name} · ${p.label}`;
+        spriteImg.onerror = function () {
+          if (this.src !== p.fallback) this.src = p.fallback;
+        };
+        poseBadge.textContent = `${charObj.name} · ${p.label}`;
+
+        Array.from(poseSwitcher.children).forEach((b, i) => {
+          b.classList.toggle("is-active", i === poseIdx);
+        });
+      }
+
+      function selectCharacter(idx, syncHash) {
+        currentCharIdx = idx;
+        const c = V2_ARTBOOK_DATA.characters[idx];
+        tabButtons.forEach((b, i) => {
+          b.classList.toggle("is-active", i === idx);
+          b.setAttribute("aria-selected", i === idx ? "true" : "false");
+        });
+
+        // Build pose switcher
+        poseSwitcher.innerHTML = "";
+        c.poses.forEach((p, pi) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ctrl-btn" + (pi === 0 ? " is-active" : "");
+          btn.textContent = p.label;
+          btn.addEventListener("click", () => setPose(c, pi));
+          poseSwitcher.appendChild(btn);
+        });
+        setPose(c, 0);
+
+        // Fill dossier
+        dossierName.textContent = c.name;
+        dossierTags.innerHTML = c.tags.map((t) => `<span class="meta-tag">${t}</span>`).join("");
+        dossierQuote.textContent = c.quote;
+        dossierQuoteNote.textContent = c.quoteNote;
+        dossierStory.textContent = c.story;
+        dossierVisuals.innerHTML = c.visuals.map((v) => `<li>${v}</li>`).join("");
+        compareTitle.textContent = c.compareTitle;
+        compareGrid.innerHTML = c.compare
+          .map((item) => `<div class="compare-cell"><strong>${item.title}</strong>${item.text}</div>`)
+          .join("");
+
+        if (syncHash) {
+          try {
+            history.replaceState(null, "", `#char-${c.id}`);
+          } catch (_) {}
+        }
+      }
+
+      // Render 7 tabs
+      V2_ARTBOOK_DATA.characters.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "char-tab";
+        btn.setAttribute("role", "tab");
+        const thumbSrc = resolvePoseUrl(c.poses[0], 0);
+        btn.innerHTML =
+          `<span class="char-tab-avatar"><img src="${thumbSrc}" alt="${c.name}" /></span>` +
+          `<span class="char-tab-name">${c.name}</span>` +
+          `<span class="char-tab-role">${c.shortRole}</span>`;
+        const img = btn.querySelector("img");
+        img.onerror = function () {
+          if (this.src !== c.poses[0].fallback) this.src = c.poses[0].fallback;
+        };
+        btn.addEventListener("click", () => selectCharacter(idx, true));
+        tabsRail.appendChild(btn);
+        tabButtons.push(btn);
+      });
+
+      // Backdrop Lab Switching
+      backdropSwitcher.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-bg]");
+        if (!btn) return;
+        const bgClass = btn.getAttribute("data-bg");
+        pedestal.classList.remove("bg-night", "bg-amber", "bg-cream", "bg-white");
+        pedestal.classList.add(bgClass);
+        Array.from(backdropSwitcher.children).forEach((b) => b.classList.toggle("is-active", b === btn));
+      });
+
+      // Toggle Macro Loupe vs 3D Tilt Mode
+      toggleLoupeBtn.addEventListener("click", () => {
+        loupeActive = !loupeActive;
+        pedestal.classList.toggle("loupe-on", loupeActive);
+        toggleLoupeBtn.classList.toggle("is-active", loupeActive);
+        toggleLoupeBtn.textContent = loupeActive ? "关闭微距放大镜（切回 3D 倾斜）" : "开启 2.4× 微距放大镜";
+        modeBadge.textContent = loupeActive ? "2.4× 微距放大镜（悬停/拖动细看）" : "3D 视差倾斜已开启";
+        if (!loupeActive) {
+          loupeEl.classList.remove("is-visible");
+        }
+      });
+
+      // 3D Tilt + Macro Loupe Unified Pointer Handler (Mouse + Touch)
+      function handlePedestalPointer(clientX, clientY) {
+        const rect = pedestal.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const px = Math.max(0, Math.min(1, x / rect.width));
+        const py = Math.max(0, Math.min(1, y / rect.height));
+
+        if (loupeActive) {
+          const imgRect = spriteImg.getBoundingClientRect();
+          if (!imgRect.width || !imgRect.height) return;
+          const zoom = 2.4;
+          const relX = clientX - imgRect.left;
+          const relY = clientY - imgRect.top;
+          loupeEl.style.left = x + "px";
+          loupeEl.style.top = y + "px";
+          loupeEl.style.backgroundImage = `url("${spriteImg.src}")`;
+          loupeEl.style.backgroundSize = `${(imgRect.width * zoom).toFixed(1)}px ${(imgRect.height * zoom).toFixed(1)}px`;
+          loupeEl.style.backgroundPosition = `${(79 - relX * zoom).toFixed(1)}px ${(79 - relY * zoom).toFixed(1)}px`;
+          loupeEl.classList.add("is-visible");
+        } else {
+          const maxDeg = 11;
+          const ry = (px - 0.5) * (maxDeg * 2);
+          const rx = (0.5 - py) * (maxDeg * 2);
+          pedestal.style.setProperty("--rx", rx.toFixed(2) + "deg");
+          pedestal.style.setProperty("--ry", ry.toFixed(2) + "deg");
+          pedestal.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+          pedestal.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+        }
+      }
+
+      function resetPedestalPointer() {
+        pedestal.style.setProperty("--rx", "0deg");
+        pedestal.style.setProperty("--ry", "0deg");
+        pedestal.style.setProperty("--gx", "50%");
+        pedestal.style.setProperty("--gy", "35%");
+        loupeEl.classList.remove("is-visible");
+      }
+
+      pedestal.addEventListener("pointermove", (e) => handlePedestalPointer(e.clientX, e.clientY));
+      pedestal.addEventListener("pointerdown", (e) => handlePedestalPointer(e.clientX, e.clientY));
+      pedestal.addEventListener("pointerleave", resetPedestalPointer);
+      pedestal.addEventListener("pointercancel", resetPedestalPointer);
+
+      // Fullscreen Lightbox
+      const lb = document.getElementById("art-lightbox");
+      const lbImg = document.getElementById("art-lb-img");
+      const lbCap = document.getElementById("art-lb-caption");
+      const lbClose = document.getElementById("art-lb-close");
+
+      openFullBtn.addEventListener("click", () => {
+        const c = V2_ARTBOOK_DATA.characters[currentCharIdx];
+        const p = c.poses[currentPoseIdx] || c.poses[0];
+        lbImg.src = spriteImg.src;
+        lbImg.alt = `${c.name} ${p.label}`;
+        lbCap.textContent = `${c.name} · ${p.label}（${c.tags.join(" · ")}）`;
+        lb.classList.add("is-open");
+      });
+      lbClose.addEventListener("click", () => lb.classList.remove("is-open"));
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("is-open"); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("is-open"); });
+
+      /* ============================================================
+         Module 2 · 8-Node Interactive SVG Kinship Map
+      ============================================================ */
+      const svgNodes = Array.from(document.querySelectorAll(".svg-node"));
+      const svgEdges = Array.from(document.querySelectorAll(".svg-edge"));
+      const kinFocusName = document.getElementById("kin-focus-name");
+      const kinFocusDesc = document.getElementById("kin-focus-desc");
+      const kinCallsTitle = document.getElementById("kin-calls-title");
+      const kinCalledTitle = document.getElementById("kin-called-title");
+      const kinCallsList = document.getElementById("kin-calls-list");
+      const kinCalledList = document.getElementById("kin-called-list");
+
+      function selectKinNode(nodeId) {
+        const info = V2_ARTBOOK_DATA.kinship[nodeId];
+        if (!info) return;
+
+        svgNodes.forEach((n) => n.classList.toggle("is-selected", n.getAttribute("data-node") === nodeId));
+        svgEdges.forEach((e) => {
+          const hit = e.getAttribute("data-a") === nodeId || e.getAttribute("data-b") === nodeId;
+          e.classList.toggle("is-highlight", hit);
+          e.classList.toggle("is-dim", !hit);
+        });
+
+        kinFocusName.textContent = info.name;
+        kinFocusDesc.textContent = info.desc;
+        kinCallsTitle.textContent = `${info.name} 怎么称呼大家`;
+        kinCalledTitle.textContent = `大家怎么称呼 ${info.name}`;
+
+        kinCallsList.innerHTML = info.calls
+          .map((r) => `<div class="kin-row"><span>→ ${r.target}</span><strong>${r.term}</strong></div>`)
+          .join("");
+        kinCalledList.innerHTML = info.calledBy
+          .map((r) => `<div class="kin-row"><span>${r.target} →</span><strong>${r.term}</strong></div>`)
+          .join("");
+      }
+
+      svgNodes.forEach((n) => {
+        const id = n.getAttribute("data-node");
+        n.addEventListener("click", () => selectKinNode(id));
+        n.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectKinNode(id);
+          }
+        });
+      });
+
+      selectKinNode("xiaomaodou");
+
+      /* ============================================================
+         Hash Deep-Link Support (#char-wangbaobao / #wangbaobao / #kinship-atlas)
+      ============================================================ */
+      function applyHash() {
+        const raw = (window.location.hash || "").replace(/^#/, "").trim();
+        if (!raw) {
+          selectCharacter(0, false);
+          return;
+        }
+        const cleaned = raw.replace(/^char-/, "");
+        const idx = V2_ARTBOOK_DATA.characters.findIndex((c) => c.id === cleaned);
+        if (idx >= 0) {
+          selectCharacter(idx, false);
+          if (V2_ARTBOOK_DATA.kinship[cleaned]) selectKinNode(cleaned);
+          const sec = document.getElementById("character-showcase");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          selectCharacter(0, false);
+        }
+      }
+
+      window.addEventListener("hashchange", applyHash);
+      applyHash();
+    })();
+  </script>
+</body>
+</html>
