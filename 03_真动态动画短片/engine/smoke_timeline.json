@@ -1,0 +1,140 @@
+{
+  "title": "烟雾测试 · 真动态渲染管线验证",
+  "fps": 30,
+  "duration": 5.0,
+  "assets": {
+    "bg_living": "procedural://bg_living",
+    "xiaomaodou": "procedural://xiaomaodou",
+    "qianhuhu": "procedural://qianhuhu"
+  },
+  "subtitles": [
+    { "start": 0.2, "end": 1.6, "speaker": "小毛斗", "text": "妹姑！快看这算盘珠滚得好远呀！" },
+    { "start": 1.7, "end": 3.1, "speaker": "钱虎虎", "text": "哎呀停电了！快拿手电筒照照我的金圆牌！" },
+    { "start": 3.3, "end": 4.8, "speaker": "老外公", "text": "雨停了，星光借你们照一会儿路。" }
+  ],
+  "scenes": [
+    {
+      "id": "smoke_living_blackout",
+      "start": 0.0,
+      "end": 3.2,
+      "sky3d": { "mode": 0, "starBright": 0.0 },
+      "bg": "bg_living",
+      "bgZ": 0.62,
+      "fgStyle": "cozyRoom",
+      "rain": 1.0,
+      "rainBehindActors": true,
+      "rainClip": { "x": 1100, "y": 50, "w": 720, "h": 500 },
+      "camera": [
+        { "t": 0.0, "x": -65, "y": 10, "scale": 1.02 },
+        { "t": 1.5, "x": 40, "y": -5, "scale": 1.07, "ease": "inOutCubic" },
+        { "t": 3.2, "x": 95, "y": 15, "scale": 1.11, "ease": "inOutQuad" }
+      ],
+      "shakes": [
+        { "t": 0.9, "amp": 12, "dur": 0.35 },
+        { "t": 1.48, "amp": 24, "dur": 0.65 }
+      ],
+      "lightning": [
+        { "t": 1.45, "peak": 1.0, "dur": 0.45 }
+      ],
+      "blackout": [
+        { "t": 0.0, "v": 0.08 },
+        { "t": 1.52, "v": 0.08 },
+        { "t": 1.62, "v": 0.86, "ease": "outCubic" },
+        { "t": 3.2, "v": 0.84 }
+      ],
+      "flashlight": {
+        "active": [
+          { "t": 0.0, "v": 0 },
+          { "t": 1.82, "v": 0 },
+          { "t": 1.9, "v": 1 }
+        ],
+        "ox": [{ "t": 1.85, "v": 620 }, { "t": 3.2, "v": 660 }],
+        "oy": [{ "t": 1.85, "v": 720 }, { "t": 3.2, "v": 710 }],
+        "tx": [
+          { "t": 1.85, "v": 820 },
+          { "t": 2.45, "v": 1360, "ease": "inOutQuad" },
+          { "t": 3.2, "v": 1040, "ease": "inOutCubic" }
+        ],
+        "ty": [
+          { "t": 1.85, "v": 900 },
+          { "t": 2.45, "v": 845 },
+          { "t": 3.2, "v": 910 }
+        ],
+        "spread": 0.30,
+        "poolRadius": 225
+      },
+      "abacusBeads": {
+        "startT": 0.88,
+        "count": 16,
+        "originX": 520,
+        "originY": 610,
+        "floorY": 910,
+        "biasX": 260
+      },
+      "goldMedallion": {
+        "x": 1150,
+        "y": 900,
+        "z": 1.03,
+        "radius": 24
+      },
+      "actors": [
+        {
+          "id": "xiaomaodou",
+          "defaultPose": "xiaomaodou",
+          "keyframes": [
+            { "t": 0.0, "x": 1040, "y": 920, "scale": 0.72, "z": 1.0, "flip": true, "action": "hopWalk" },
+            { "t": 0.9, "x": 620, "y": 900, "scale": 0.74, "z": 1.0, "flip": true, "action": "tumbleSit", "emote": "exclaim", "ease": "outCubic" },
+            { "t": 1.8, "x": 580, "y": 915, "scale": 0.74, "z": 1.0, "flip": false, "action": "crying", "emote": "tears" },
+            { "t": 3.2, "x": 610, "y": 915, "scale": 0.74, "z": 1.0, "flip": false, "action": "idle" }
+          ]
+        },
+        {
+          "id": "qianhuhu",
+          "defaultPose": "qianhuhu",
+          "keyframes": [
+            { "t": 0.0, "x": 380, "y": 875, "scale": 0.70, "z": 0.96, "flip": false, "action": "proud", "emote": "sparkle" },
+            { "t": 1.1, "x": 380, "y": 875, "scale": 0.70, "z": 0.96, "flip": false, "action": "dash" },
+            { "t": 1.65, "x": 760, "y": 900, "scale": 0.73, "z": 1.02, "flip": true, "action": "patAction", "emote": "exclaim", "ease": "outBack" },
+            { "t": 3.2, "x": 790, "y": 900, "scale": 0.73, "z": 1.02, "flip": false, "action": "idle" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke_milkyway_3d",
+      "start": 3.2,
+      "end": 5.0,
+      "transitionIn": 0.45,
+      "sky3d": {
+        "mode": 2,
+        "flyProgress": [
+          { "t": 0.0, "v": 0.05 },
+          { "t": 1.8, "v": 0.95, "ease": "inOutCubic" }
+        ],
+        "camPitch": [
+          { "t": 0.0, "v": 0.12 },
+          { "t": 1.8, "v": 0.34, "ease": "inOutCubic" }
+        ],
+        "camYaw": [
+          { "t": 0.0, "v": -0.1 },
+          { "t": 1.8, "v": 0.24 }
+        ],
+        "starBright": 1.3,
+        "warmGlow": 0.85
+      },
+      "skylightFlyout": {
+        "progress": [
+          { "t": 0.0, "v": 0.0 },
+          { "t": 0.95, "v": 0.92, "ease": "inCubic" }
+        ]
+      },
+      "titleCard": {
+        "type": "opening",
+        "startT": 0.45,
+        "endT": 1.75,
+        "title": "停电夜的星光来电",
+        "kicker": "抱抱一家 V2 · 真动态电影引擎 1080p 30fps 烟雾验证"
+      }
+    }
+  ]
+}

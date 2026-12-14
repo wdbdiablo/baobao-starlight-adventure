@@ -1,0 +1,3573 @@
+{
+  "title": "停电夜的星光来电",
+  "fps": 30,
+  "duration": 285.082,
+  "assets": {
+    "qianhuhu": "/project/01_美术资产/sprites/hero_qianhuhu.png",
+    "xiaomaodou": "/project/01_美术资产/sprites/hero_xiaomaodou.png",
+    "xiaoxiaopa": "/project/01_美术资产/sprites/hero_xiaoxiaopa.png",
+    "boboge": "/project/01_美术资产/sprites/hero_boboge.png",
+    "wangbaobao": "/project/01_美术资产/sprites/hero_wangbaobao.png",
+    "beibeiji": "/project/01_美术资产/sprites/hero_beibeiji.png",
+    "puffin": "/project/01_美术资产/sprites/hero_puffin.png",
+    "wangbaobao_lantern": "/project/01_美术资产/sprites/wangbaobao_lantern.png",
+    "puffin_command": "/project/01_美术资产/sprites/puffin_command.png",
+    "qianhuhu_ribbon": "/project/01_美术资产/sprites/qianhuhu_ribbon.png",
+    "xiaomaodou_calling": "/project/01_美术资产/sprites/xiaomaodou_calling.png",
+    "wangbaobao_sheepish": "/project/01_美术资产/sprites/wangbaobao_sheepish.png",
+    "xiaomaodou_crying": "/project/01_美术资产/sprites/xiaomaodou_crying.png",
+    "boboge_beibeiji_warm": "/project/01_美术资产/sprites/boboge_beibeiji_warm.png",
+    "xiaoxiaopa_tea": "/project/01_美术资产/sprites/xiaoxiaopa_tea.png",
+    "bg_living_rain_lit": "/project/01_美术资产/backgrounds/bg_living_rain_lit.png",
+    "bg_living_blackout": "/project/01_美术资产/backgrounds/bg_living_blackout.png",
+    "bg_bank_counter": "/project/01_美术资产/backgrounds/bg_bank_counter.png",
+    "bg_herbal_window": "/project/01_美术资产/backgrounds/bg_herbal_window.png",
+    "bg_attic_skylight": "/project/01_美术资产/backgrounds/bg_attic_skylight.png",
+    "bg_starry_cloud_sea": "/project/01_美术资产/backgrounds/bg_starry_cloud_sea.png",
+    "hero_wangbaobao": "/project/01_美术资产/sprites/hero_wangbaobao.png",
+    "hero_puffin": "/project/01_美术资产/sprites/hero_puffin.png",
+    "hero_qianhuhu": "/project/01_美术资产/sprites/hero_qianhuhu.png",
+    "hero_xiaomaodou": "/project/01_美术资产/sprites/hero_xiaomaodou.png",
+    "hero_xiaoxiaopa": "/project/01_美术资产/sprites/hero_xiaoxiaopa.png",
+    "hero_boboge": "/project/01_美术资产/sprites/hero_boboge.png",
+    "hero_beibeiji": "/project/01_美术资产/sprites/hero_beibeiji.png"
+  },
+  "subtitles": [
+    {
+      "start": 3.4,
+      "end": 7.614,
+      "speaker": "钱虎虎",
+      "text": "各位储户请就位！钱虎银行初秋最洋气剪彩仪式，"
+    },
+    {
+      "start": 7.614,
+      "end": 8.571,
+      "speaker": "钱虎虎",
+      "text": "马上开始！"
+    },
+    {
+      "start": 9.021,
+      "end": 13.294,
+      "speaker": "小毛斗",
+      "text": "妹姑！剪完彩，能不能先赊我两颗小坚果呀？"
+    },
+    {
+      "start": 13.644,
+      "end": 16.973,
+      "speaker": "钱虎虎",
+      "text": "漂亮是要漂亮，账也要算清楚！不赊账，"
+    },
+    {
+      "start": 16.973,
+      "end": 18.268,
+      "speaker": "钱虎虎",
+      "text": "先按规矩排队！"
+    },
+    {
+      "start": 18.668,
+      "end": 21.079,
+      "speaker": "小小趴",
+      "text": "姑姑，外面的风好像变大啦，"
+    },
+    {
+      "start": 21.079,
+      "end": 23.119,
+      "speaker": "小小趴",
+      "text": "我的手账页快吹飞了……"
+    },
+    {
+      "start": 24.869,
+      "end": 27.574,
+      "speaker": "小毛斗",
+      "text": "哎呀妹妹的书要掉啦——我拿垫子接着！"
+    },
+    {
+      "start": 28.924,
+      "end": 33.022,
+      "speaker": "王抱抱",
+      "text": "哇！跳闸啦！大家别乱跑，先站稳！"
+    },
+    {
+      "start": 33.402,
+      "end": 35.899,
+      "speaker": "钱虎虎",
+      "text": "小毛斗！你怎么又碰翻我的算盘啦！"
+    },
+    {
+      "start": 36.449,
+      "end": 40.204,
+      "speaker": "小毛斗",
+      "text": "呜……我不是故意捣乱的嘛，妹姑你又拍我……"
+    },
+    {
+      "start": 40.654,
+      "end": 43.851,
+      "speaker": "钱虎虎",
+      "text": "等等——糟了！我的金色软圆牌滚不见了！"
+    },
+    {
+      "start": 43.851,
+      "end": 45.366,
+      "speaker": "钱虎虎",
+      "text": "这么黑去哪儿找呀！"
+    },
+    {
+      "start": 45.716,
+      "end": 48.697,
+      "speaker": "小小趴",
+      "text": "我的草本手账，也被风吹散了好几页……"
+    },
+    {
+      "start": 51.047,
+      "end": 55.41,
+      "speaker": "小毛斗",
+      "text": "哼，这么黑……妹姑找不到圆牌肯定要急哭了，"
+    },
+    {
+      "start": 55.41,
+      "end": 57.488,
+      "speaker": "小毛斗",
+      "text": "妹妹的纸也飞走了……"
+    },
+    {
+      "start": 58.038,
+      "end": 63.734,
+      "speaker": "小毛斗",
+      "text": "咳咳……喂？老外公吗？是我呀，小毛斗！"
+    },
+    {
+      "start": 64.184,
+      "end": 68.209,
+      "speaker": "小毛斗",
+      "text": "家里突然停电好黑呀，妹姑还拍了我一下……"
+    },
+    {
+      "start": 68.209,
+      "end": 72.234,
+      "speaker": "小毛斗",
+      "text": "不过她的圆牌也丢了。老外公，你能不能……"
+    },
+    {
+      "start": 72.234,
+      "end": 74.85,
+      "speaker": "小毛斗",
+      "text": "借我们一点点星星照照路呀？"
+    },
+    {
+      "start": 77.2,
+      "end": 80.622,
+      "speaker": "波波哥",
+      "text": "嗯……照这么看，你老外公那边信号不错。"
+    },
+    {
+      "start": 80.622,
+      "end": 83.684,
+      "speaker": "波波哥",
+      "text": "那他有没有说，星星大概几分钟送到？"
+    },
+    {
+      "start": 84.134,
+      "end": 86.558,
+      "speaker": "焙焙鸡",
+      "text": "来，小毛斗坐奶奶这边。"
+    },
+    {
+      "start": 86.558,
+      "end": 89.202,
+      "speaker": "焙焙鸡",
+      "text": "星星在路上可能堵云彩了，"
+    },
+    {
+      "start": 89.202,
+      "end": 92.728,
+      "speaker": "焙焙鸡",
+      "text": "咱们先自己点盏灯迎一迎，好不好？"
+    },
+    {
+      "start": 93.128,
+      "end": 95.406,
+      "speaker": "小毛斗",
+      "text": "好！我刚听得清清楚楚，"
+    },
+    {
+      "start": 95.406,
+      "end": 97.89,
+      "speaker": "小毛斗",
+      "text": "老外公说咱们一起找最快！"
+    },
+    {
+      "start": 99.69,
+      "end": 103.118,
+      "speaker": "王抱抱",
+      "text": "别怕别怕！备用小暖灯来啦！只要灯一亮，"
+    },
+    {
+      "start": 103.118,
+      "end": 104.922,
+      "speaker": "王抱抱",
+      "text": "黑夜就拿咱们没办法！"
+    },
+    {
+      "start": 105.242,
+      "end": 108.091,
+      "speaker": "王抱抱",
+      "text": "虎虎的圆牌我去找，小小趴的手账我来捡，"
+    },
+    {
+      "start": 108.091,
+      "end": 110.79,
+      "speaker": "王抱抱",
+      "text": "再去给爸妈煮壶热茶、顺便查查电闸——"
+    },
+    {
+      "start": 110.79,
+      "end": 111.839,
+      "speaker": "王抱抱",
+      "text": "全包在我身上！"
+    },
+    {
+      "start": 112.189,
+      "end": 115.464,
+      "speaker": "钱虎虎",
+      "text": "哥哥，你光说这一串，我都替你忙不过来啦……"
+    },
+    {
+      "start": 116.884,
+      "end": 120.476,
+      "speaker": "puffin",
+      "text": "王抱抱，先停半拍。你一共就两只爪子，"
+    },
+    {
+      "start": 120.476,
+      "end": 122.671,
+      "speaker": "puffin",
+      "text": "打算怎么同时干四份活？"
+    },
+    {
+      "start": 123.171,
+      "end": 124.397,
+      "speaker": "王抱抱",
+      "text": "咳……我刚才一着急，"
+    },
+    {
+      "start": 124.397,
+      "end": 125.991,
+      "speaker": "王抱抱",
+      "text": "好像确实答应得有点太快了。"
+    },
+    {
+      "start": 126.391,
+      "end": 130.35,
+      "speaker": "puffin",
+      "text": "分工来！我和抱抱检查电源、准备阁楼毯子；"
+    },
+    {
+      "start": 130.35,
+      "end": 133.319,
+      "speaker": "puffin",
+      "text": "小毛斗陪虎虎去银行柜台找圆牌；"
+    },
+    {
+      "start": 133.319,
+      "end": 137.08,
+      "speaker": "puffin",
+      "text": "小小趴陪爷爷奶奶去窗台找手账、热茶汤！"
+    },
+    {
+      "start": 137.4,
+      "end": 139.595,
+      "speaker": "小毛斗 & 小小趴",
+      "text": "收到！保证完成任务！"
+    },
+    {
+      "start": 141.445,
+      "end": 145.9,
+      "speaker": "小毛斗",
+      "text": "妹姑别怕，我照着地上呢！看，算盘珠都在这儿，"
+    },
+    {
+      "start": 145.9,
+      "end": 147.115,
+      "speaker": "小毛斗",
+      "text": "一颗都没少！"
+    },
+    {
+      "start": 147.565,
+      "end": 150.872,
+      "speaker": "钱虎虎",
+      "text": "算你眼神好……可我的金圆牌到底滚哪儿去了呀？"
+    },
+    {
+      "start": 151.372,
+      "end": 155.318,
+      "speaker": "小毛斗",
+      "text": "找到了！在缓冲垫缝里！刚才妹妹的书滑下来，"
+    },
+    {
+      "start": 155.318,
+      "end": 158.324,
+      "speaker": "小毛斗",
+      "text": "我急着垫软垫，才把桌布带歪了……"
+    },
+    {
+      "start": 158.774,
+      "end": 161.035,
+      "speaker": "钱虎虎",
+      "text": "原来你刚才……不是故意来捣乱，"
+    },
+    {
+      "start": 161.035,
+      "end": 162.391,
+      "speaker": "钱虎虎",
+      "text": "是想接着垫子呀……"
+    },
+    {
+      "start": 164.191,
+      "end": 167.971,
+      "speaker": "小毛斗",
+      "text": "妹姑，给你，一点都没磕坏！对不起，"
+    },
+    {
+      "start": 167.971,
+      "end": 169.973,
+      "speaker": "小毛斗",
+      "text": "我不该毛手毛脚的。"
+    },
+    {
+      "start": 170.373,
+      "end": 174.054,
+      "speaker": "钱虎虎",
+      "text": "哼！看在你帮我把账珠和圆牌都找回来的份上，"
+    },
+    {
+      "start": 174.054,
+      "end": 175.632,
+      "speaker": "钱虎虎",
+      "text": "今天就功过相抵啦！"
+    },
+    {
+      "start": 176.082,
+      "end": 179.69,
+      "speaker": "钱虎虎",
+      "text": "呐，我最洋气的剪彩金丝带借给小暖灯系上——"
+    },
+    {
+      "start": 179.69,
+      "end": 182.438,
+      "speaker": "钱虎虎",
+      "text": "下回不许再自己躲角落里哭鼻子喽！"
+    },
+    {
+      "start": 182.788,
+      "end": 185.765,
+      "speaker": "小毛斗",
+      "text": "才没哭多久呢！妹姑系得真洋气！"
+    },
+    {
+      "start": 187.615,
+      "end": 191.592,
+      "speaker": "小小趴",
+      "text": "这边有干陈皮的橘子香，那边是桂花和薄荷……"
+    },
+    {
+      "start": 191.592,
+      "end": 193.864,
+      "speaker": "小小趴",
+      "text": "嗯，四页手账全都找齐啦！"
+    },
+    {
+      "start": 194.264,
+      "end": 198.646,
+      "speaker": "焙焙鸡",
+      "text": "咱们小小趴真细心，全靠你鼻子灵、记性好。"
+    },
+    {
+      "start": 199.046,
+      "end": 202.819,
+      "speaker": "小小趴",
+      "text": "书上写秋雨夜喝一点陈皮桂花红枣温茶，"
+    },
+    {
+      "start": 202.819,
+      "end": 206.383,
+      "speaker": "小小趴",
+      "text": "身子会暖乎乎的。虽然好多我还不懂，"
+    },
+    {
+      "start": 206.383,
+      "end": 210.367,
+      "speaker": "小小趴",
+      "text": "但我以后一定会认真学中医，照顾好大家！"
+    },
+    {
+      "start": 210.817,
+      "end": 212.948,
+      "speaker": "波波哥",
+      "text": "哎呀，这口甜汤一喝下去，"
+    },
+    {
+      "start": 212.948,
+      "end": 215.079,
+      "speaker": "波波哥",
+      "text": "爷爷感觉比通了电还亮堂。"
+    },
+    {
+      "start": 216.979,
+      "end": 219.559,
+      "speaker": "puffin",
+      "text": "你们听——外面的雨停了！快，"
+    },
+    {
+      "start": 219.559,
+      "end": 221.402,
+      "speaker": "puffin",
+      "text": "把阁楼天窗推开看看！"
+    },
+    {
+      "start": 222.502,
+      "end": 225.673,
+      "speaker": "王抱抱",
+      "text": "哇……快看天上！全城都停电了，"
+    },
+    {
+      "start": 225.673,
+      "end": 229.266,
+      "speaker": "王抱抱",
+      "text": "反倒把平时藏起来的银河全照出来了！"
+    },
+    {
+      "start": 229.666,
+      "end": 230.631,
+      "speaker": "钱虎虎",
+      "text": "好洋气呀！"
+    },
+    {
+      "start": 230.631,
+      "end": 234.875,
+      "speaker": "钱虎虎",
+      "text": "比我银行金库里所有亮晶晶的东西加起来还漂亮！"
+    },
+    {
+      "start": 236.925,
+      "end": 241.268,
+      "speaker": "小毛斗",
+      "text": "嘿嘿……老外公，其实我刚才拿着传家宝打电话，"
+    },
+    {
+      "start": 241.268,
+      "end": 244.228,
+      "speaker": "小毛斗",
+      "text": "是自己演的啦……怎么雨真停了，"
+    },
+    {
+      "start": 244.228,
+      "end": 246.794,
+      "speaker": "小毛斗",
+      "text": "星星还真借了这么一大片呀？"
+    },
+    {
+      "start": 247.294,
+      "end": 250.444,
+      "speaker": "焙焙鸡",
+      "text": "那说明呀，心里想着家人的小愿望，"
+    },
+    {
+      "start": 250.444,
+      "end": 252.807,
+      "speaker": "焙焙鸡",
+      "text": "满天星星都会跟着亮起来。"
+    },
+    {
+      "start": 253.227,
+      "end": 257.252,
+      "speaker": "王抱抱",
+      "text": "来来来，大家再挤近一点！停电夜的星光茶话会，"
+    },
+    {
+      "start": 257.252,
+      "end": 258.166,
+      "speaker": "王抱抱",
+      "text": "正式开席！"
+    },
+    {
+      "start": 263.966,
+      "end": 267.121,
+      "speaker": "老外公",
+      "text": "呵呵……傻小子，演得这么认真，"
+    },
+    {
+      "start": 267.121,
+      "end": 269.224,
+      "speaker": "老外公",
+      "text": "连自己都差点信了呀。"
+    },
+    {
+      "start": 270.174,
+      "end": 272.344,
+      "speaker": "老外公",
+      "text": "雨停了，这片星光，"
+    },
+    {
+      "start": 272.344,
+      "end": 275.96,
+      "speaker": "老外公",
+      "text": "老外公就借你们多照一会儿路吧。"
+    },
+    {
+      "start": 275.96,
+      "end": 280.782,
+      "speaker": "老外公",
+      "text": "一家人挤在一起暖暖和和的……就不怕黑喽。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 24.019,
+      "sky3d": {
+        "mode": 0,
+        "starBright": 0.0
+      },
+      "bg": "bg_living_rain_lit",
+      "bgZ": 0.62,
+      "bgOverscan": 1.18,
+      "fgStyle": "cozyRoom",
+      "rain": 0.55,
+      "rainBehindActors": false,
+      "rainClip": {
+        "x": 420,
+        "y": 0,
+        "w": 1120,
+        "h": 620
+      },
+      "warmTint": 0.25,
+      "vignette": 0.34,
+      "titleCard": {
+        "type": "opening",
+        "startT": 0.35,
+        "endT": 3.25,
+        "kicker": "抱抱一家 · 星夜剧场 V2 原创真动态动画短片",
+        "title": "停电夜的星光来电",
+        "subtitle": "A Starlight Call in the Blackout Night"
+      },
+      "camera": [
+        {
+          "t": 0.0,
+          "x": -65,
+          "y": 10,
+          "scale": 1.0
+        },
+        {
+          "t": 3.5,
+          "x": -10,
+          "y": 4,
+          "scale": 1.05,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 8.871,
+          "x": 55,
+          "y": -4,
+          "scale": 1.1,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 24.019,
+          "x": 25,
+          "y": 0,
+          "scale": 1.11,
+          "ease": "inOutQuad"
+        }
+      ],
+      "lightning": [
+        {
+          "t": 13.0,
+          "peak": 0.38,
+          "dur": 0.35
+        }
+      ],
+      "lightningX": 1310,
+      "lanterns": [
+        {
+          "x": 360,
+          "y": 365,
+          "radius": 420,
+          "intensity": 0.42
+        },
+        {
+          "x": 1720,
+          "y": 440,
+          "radius": 420,
+          "intensity": 0.48
+        }
+      ],
+      "actors": [
+        {
+          "id": "wangbaobao",
+          "defaultPose": "wangbaobao",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 310,
+              "y": 872,
+              "scale": 0.3947,
+              "z": 0.92,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 6.0,
+              "x": 345,
+              "y": 872,
+              "scale": 0.3947,
+              "z": 0.92,
+              "flip": false,
+              "action": "hopWalk",
+              "emote": "music"
+            },
+            {
+              "t": 9.5,
+              "x": 370,
+              "y": 875,
+              "scale": 0.3947,
+              "z": 0.92,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 24.019,
+              "x": 370,
+              "y": 875,
+              "scale": 0.3947,
+              "z": 0.92,
+              "flip": false,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "xiaoxiaopa",
+          "defaultPose": "xiaoxiaopa",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 600,
+              "y": 916,
+              "scale": 0.2909,
+              "z": 0.98,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 18.368,
+              "x": 585,
+              "y": 916,
+              "scale": 0.2909,
+              "z": 0.98,
+              "flip": false,
+              "action": "miniWalk",
+              "emote": "question"
+            },
+            {
+              "t": 24.019,
+              "x": 565,
+              "y": 916,
+              "scale": 0.2909,
+              "z": 0.98,
+              "flip": false,
+              "action": "idle",
+              "emote": "question"
+            }
+          ]
+        },
+        {
+          "id": "qianhuhu",
+          "defaultPose": "qianhuhu",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1290,
+              "y": 906,
+              "scale": 0.365,
+              "z": 1.0,
+              "flip": false,
+              "action": "proud",
+              "emote": "sparkle"
+            },
+            {
+              "t": 3.4,
+              "x": 1280,
+              "y": 906,
+              "scale": 0.365,
+              "z": 1.0,
+              "flip": false,
+              "action": "cheer",
+              "emote": "sparkle"
+            },
+            {
+              "t": 8.571,
+              "x": 1295,
+              "y": 906,
+              "scale": 0.365,
+              "z": 1.0,
+              "flip": false,
+              "action": "proud"
+            },
+            {
+              "t": 13.644,
+              "x": 1265,
+              "y": 906,
+              "scale": 0.365,
+              "z": 1.0,
+              "flip": false,
+              "action": "proud",
+              "emote": "exclaim"
+            },
+            {
+              "t": 24.019,
+              "x": 1275,
+              "y": 906,
+              "scale": 0.365,
+              "z": 1.0,
+              "flip": false,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "xiaomaodou",
+          "defaultPose": "xiaomaodou",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 120,
+              "y": 912,
+              "scale": 0.3677,
+              "z": 1.03,
+              "flip": true,
+              "opacity": 0.0,
+              "action": "hopWalk"
+            },
+            {
+              "t": 6.821,
+              "x": 140,
+              "y": 912,
+              "scale": 0.3677,
+              "z": 1.03,
+              "flip": true,
+              "opacity": 1.0,
+              "action": "hopWalk"
+            },
+            {
+              "t": 8.871,
+              "x": 965,
+              "y": 914,
+              "scale": 0.3677,
+              "z": 1.03,
+              "flip": true,
+              "opacity": 1.0,
+              "action": "idle",
+              "emote": "music",
+              "ease": "outCubic"
+            },
+            {
+              "t": 24.019,
+              "x": 985,
+              "y": 914,
+              "scale": 0.3677,
+              "z": 1.03,
+              "flip": true,
+              "opacity": 1.0,
+              "action": "idle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "start": 24.019,
+      "end": 49.797,
+      "transitionIn": 0.25,
+      "sky3d": {
+        "mode": 0,
+        "starBright": 0.0
+      },
+      "bg": "bg_living_rain_lit",
+      "bgAlt": "bg_living_blackout",
+      "bgOpacity": [
+        {
+          "t": 0.0,
+          "v": 1.0
+        },
+        {
+          "t": 4.005,
+          "v": 1.0
+        },
+        {
+          "t": 4.125,
+          "v": 0.0
+        }
+      ],
+      "bgAltOpacity": [
+        {
+          "t": 0.0,
+          "v": 0.0
+        },
+        {
+          "t": 4.005,
+          "v": 0.0
+        },
+        {
+          "t": 4.125,
+          "v": 1.0
+        }
+      ],
+      "bgZ": 0.62,
+      "bgOverscan": 1.18,
+      "fgStyle": "cozyRoom",
+      "rain": 0.85,
+      "rainBehindActors": false,
+      "rainClip": {
+        "x": 420,
+        "y": 0,
+        "w": 1120,
+        "h": 620
+      },
+      "vignette": 0.44,
+      "warmTint": [
+        {
+          "t": 0.0,
+          "v": 0.2
+        },
+        {
+          "t": 4.005,
+          "v": 0.2
+        },
+        {
+          "t": 4.205,
+          "v": -0.45
+        }
+      ],
+      "blackout": [
+        {
+          "t": 0.0,
+          "v": 0.06
+        },
+        {
+          "t": 3.8649999999999998,
+          "v": 0.06
+        },
+        {
+          "t": 3.945,
+          "v": 0.45
+        },
+        {
+          "t": 4.005,
+          "v": 0.12
+        },
+        {
+          "t": 4.145,
+          "v": 0.72,
+          "ease": "outCubic"
+        },
+        {
+          "t": 25.778,
+          "v": 0.7
+        }
+      ],
+      "moonWindow": {
+        "x": 1280,
+        "y": 410,
+        "radius": 720,
+        "strength": 0.72
+      },
+      "lightning": [
+        {
+          "t": 3.675,
+          "peak": 1.0,
+          "dur": 0.48
+        }
+      ],
+      "lightningX": 1280,
+      "shakes": [
+        {
+          "t": 1.4,
+          "amp": 12,
+          "dur": 0.42
+        },
+        {
+          "t": 3.675,
+          "amp": 26,
+          "dur": 0.72
+        },
+        {
+          "t": 9.633,
+          "amp": 9,
+          "dur": 0.3
+        }
+      ],
+      "abacusBeads": {
+        "startT": 1.4,
+        "count": 16,
+        "originX": 1160,
+        "originY": 670,
+        "floorY": 928,
+        "biasX": -220
+      },
+      "herbalPages": {
+        "startT": 21.697,
+        "count": 5,
+        "originX": 780,
+        "originY": 540
+      },
+      "goldMedallion": {
+        "x": 1420,
+        "y": 935,
+        "z": 1.04,
+        "radius": 22,
+        "opacity": [
+          {
+            "t": 0.0,
+            "v": 0
+          },
+          {
+            "t": 1.9,
+            "v": 0
+          },
+          {
+            "t": 2.2,
+            "v": 1
+          }
+        ]
+      },
+      "camera": [
+        {
+          "t": 0.0,
+          "x": 20,
+          "y": 0,
+          "scale": 1.08
+        },
+        {
+          "t": 3.675,
+          "x": 0,
+          "y": -8,
+          "scale": 1.12,
+          "ease": "inOutQuad"
+        },
+        {
+          "t": 12.18,
+          "x": -50,
+          "y": 14,
+          "scale": 1.16,
+          "ease": "outCubic"
+        },
+        {
+          "t": 16.485,
+          "x": 75,
+          "y": 6,
+          "scale": 1.13,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 25.778,
+          "x": -10,
+          "y": 12,
+          "scale": 1.1,
+          "ease": "inOutQuad"
+        }
+      ],
+      "actors": [
+        {
+          "id": "wangbaobao",
+          "defaultPose": "wangbaobao",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 340,
+              "y": 880,
+              "scale": 0.4031,
+              "z": 0.92,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 4.005,
+              "x": 360,
+              "y": 880,
+              "scale": 0.4031,
+              "z": 0.92,
+              "flip": false,
+              "action": "hopWalk",
+              "emote": "exclaim"
+            },
+            {
+              "t": 9.003,
+              "x": 450,
+              "y": 890,
+              "scale": 0.4031,
+              "z": 0.92,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 25.778,
+              "x": 450,
+              "y": 890,
+              "scale": 0.4031,
+              "z": 0.92,
+              "flip": false,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "xiaoxiaopa",
+          "defaultPose": "xiaoxiaopa",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 585,
+              "y": 918,
+              "scale": 0.2909,
+              "z": 0.96,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 21.697,
+              "x": 540,
+              "y": 920,
+              "scale": 0.2909,
+              "z": 0.96,
+              "flip": true,
+              "action": "miniWalk",
+              "emote": "exclaim"
+            },
+            {
+              "t": 25.778,
+              "x": 465,
+              "y": 920,
+              "scale": 0.2909,
+              "z": 0.96,
+              "flip": true,
+              "action": "idle",
+              "emote": "question"
+            }
+          ]
+        },
+        {
+          "id": "xiaomaodou",
+          "defaultPose": "xiaomaodou",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 985,
+              "y": 914,
+              "scale": 0.3677,
+              "z": 1.02,
+              "flip": true,
+              "action": "dash",
+              "emote": "exclaim"
+            },
+            {
+              "t": 1.4,
+              "x": 820,
+              "y": 910,
+              "scale": 0.3677,
+              "z": 1.02,
+              "flip": true,
+              "action": "idle",
+              "ease": "outCubic"
+            },
+            {
+              "t": 9.533,
+              "x": 830,
+              "y": 910,
+              "scale": 0.3514,
+              "z": 1.02,
+              "flip": false,
+              "pose": "xiaomaodou_crying",
+              "action": "tumbleSit",
+              "emote": "exclaim"
+            },
+            {
+              "t": 12.18,
+              "x": 695,
+              "y": 926,
+              "scale": 0.3514,
+              "z": 1.02,
+              "flip": false,
+              "pose": "xiaomaodou_crying",
+              "action": "crying",
+              "emote": "tears",
+              "ease": "outCubic"
+            },
+            {
+              "t": 25.778,
+              "x": 675,
+              "y": 926,
+              "scale": 0.3514,
+              "z": 1.02,
+              "flip": false,
+              "pose": "xiaomaodou_crying",
+              "action": "crying",
+              "emote": "tears"
+            }
+          ]
+        },
+        {
+          "id": "qianhuhu",
+          "defaultPose": "qianhuhu",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1275,
+              "y": 906,
+              "scale": 0.365,
+              "z": 1.0,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 9.033,
+              "x": 1220,
+              "y": 906,
+              "scale": 0.365,
+              "z": 1.0,
+              "flip": false,
+              "action": "dash"
+            },
+            {
+              "t": 9.383,
+              "x": 990,
+              "y": 910,
+              "scale": 0.365,
+              "z": 1.0,
+              "flip": false,
+              "action": "patAction",
+              "emote": "exclaim",
+              "ease": "outBack"
+            },
+            {
+              "t": 16.485,
+              "x": 1150,
+              "y": 910,
+              "scale": 0.365,
+              "z": 1.0,
+              "flip": false,
+              "action": "hopWalk",
+              "emote": "exclaim"
+            },
+            {
+              "t": 25.778,
+              "x": 1260,
+              "y": 912,
+              "scale": 0.365,
+              "z": 1.0,
+              "flip": false,
+              "action": "idle",
+              "emote": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "start": 49.797,
+      "end": 76.15,
+      "transitionIn": 0.55,
+      "sky3d": {
+        "mode": 0,
+        "starBright": 0.1
+      },
+      "bg": "bg_living_blackout",
+      "bgZ": 0.6,
+      "bgOverscan": 1.24,
+      "fgStyle": "cozyRoom",
+      "rain": 0.45,
+      "rainBehindActors": false,
+      "rainClip": {
+        "x": 1000,
+        "y": 100,
+        "w": 560,
+        "h": 560
+      },
+      "blackout": 0.56,
+      "moonWindow": {
+        "x": 640,
+        "y": 540,
+        "radius": 680,
+        "strength": 0.88
+      },
+      "warmTint": -0.32,
+      "vignette": 0.46,
+      "camera": [
+        {
+          "t": 0.0,
+          "x": -130,
+          "y": 24,
+          "scale": 1.14
+        },
+        {
+          "t": 8.241,
+          "x": -190,
+          "y": 18,
+          "scale": 1.24,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 26.353,
+          "x": -210,
+          "y": 12,
+          "scale": 1.32,
+          "ease": "inOutQuad"
+        }
+      ],
+      "actors": [
+        {
+          "id": "xiaomaodou",
+          "defaultPose": "xiaomaodou_crying",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 750,
+              "y": 918,
+              "scale": 0.3582,
+              "z": 1.0,
+              "flip": true,
+              "pose": "xiaomaodou_crying",
+              "action": "miniWalk"
+            },
+            {
+              "t": 1.5,
+              "x": 610,
+              "y": 922,
+              "scale": 0.3582,
+              "z": 1.0,
+              "flip": true,
+              "pose": "xiaomaodou_crying",
+              "action": "crying",
+              "ease": "outCubic"
+            },
+            {
+              "t": 8.091,
+              "x": 610,
+              "y": 922,
+              "scale": 0.386,
+              "z": 1.0,
+              "flip": true,
+              "pose": "xiaomaodou_calling",
+              "action": "phoneAct"
+            },
+            {
+              "t": 15.587,
+              "x": 620,
+              "y": 922,
+              "scale": 0.386,
+              "z": 1.0,
+              "flip": true,
+              "pose": "xiaomaodou_calling",
+              "action": "phoneAct"
+            },
+            {
+              "t": 26.353,
+              "x": 616,
+              "y": 922,
+              "scale": 0.386,
+              "z": 1.0,
+              "flip": true,
+              "pose": "xiaomaodou_calling",
+              "action": "phoneAct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "start": 76.15,
+      "end": 98.94,
+      "transitionIn": 0.55,
+      "sky3d": {
+        "mode": 0,
+        "starBright": 0.12
+      },
+      "bg": "bg_living_blackout",
+      "bgZ": 0.62,
+      "bgOverscan": 1.18,
+      "fgStyle": "cozyRoom",
+      "rain": 0.38,
+      "rainClip": {
+        "x": 1100,
+        "y": 0,
+        "w": 820,
+        "h": 440
+      },
+      "blackout": [
+        {
+          "t": 0.0,
+          "v": 0.65
+        },
+        {
+          "t": 7.984,
+          "v": 0.65
+        },
+        {
+          "t": 8.334,
+          "v": 0.42,
+          "ease": "outCubic"
+        },
+        {
+          "t": 22.791,
+          "v": 0.38
+        }
+      ],
+      "moonWindow": {
+        "x": 1220,
+        "y": 480,
+        "radius": 680,
+        "strength": 0.72
+      },
+      "lanterns": [
+        {
+          "x": 1180,
+          "y": 730,
+          "radius": 480,
+          "intensity": [
+            {
+              "t": 0.0,
+              "v": 0.0
+            },
+            {
+              "t": 7.984,
+              "v": 0.0
+            },
+            {
+              "t": 8.284,
+              "v": 0.92,
+              "ease": "outCubic"
+            }
+          ]
+        }
+      ],
+      "warmTint": [
+        {
+          "t": 0.0,
+          "v": -0.25
+        },
+        {
+          "t": 8.484,
+          "v": 0.15
+        }
+      ],
+      "vignette": 0.4,
+      "camera": [
+        {
+          "t": 0.0,
+          "x": -110,
+          "y": 12,
+          "scale": 1.12
+        },
+        {
+          "t": 2.2,
+          "x": 85,
+          "y": 4,
+          "scale": 1.07,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 16.628,
+          "x": 35,
+          "y": 8,
+          "scale": 1.05,
+          "ease": "inOutQuad"
+        },
+        {
+          "t": 22.791,
+          "x": 65,
+          "y": 4,
+          "scale": 1.08,
+          "ease": "inOutCubic"
+        }
+      ],
+      "actors": [
+        {
+          "id": "boboge",
+          "defaultPose": "boboge",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1150,
+              "y": 910,
+              "scale": 0.4731,
+              "z": 0.96,
+              "flip": true,
+              "action": "idle"
+            },
+            {
+              "t": 1.05,
+              "x": 1140,
+              "y": 910,
+              "scale": 0.4731,
+              "z": 0.96,
+              "flip": true,
+              "action": "idle",
+              "emote": "heart"
+            },
+            {
+              "t": 22.791,
+              "x": 1140,
+              "y": 910,
+              "scale": 0.4731,
+              "z": 0.96,
+              "flip": true,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "beibeiji",
+          "defaultPose": "beibeiji",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1390,
+              "y": 912,
+              "scale": 0.4433,
+              "z": 0.98,
+              "flip": true,
+              "action": "idle"
+            },
+            {
+              "t": 7.984,
+              "x": 1355,
+              "y": 912,
+              "scale": 0.4433,
+              "z": 0.98,
+              "flip": true,
+              "action": "miniWalk",
+              "emote": "heart"
+            },
+            {
+              "t": 22.791,
+              "x": 1350,
+              "y": 912,
+              "scale": 0.4433,
+              "z": 0.98,
+              "flip": true,
+              "action": "idle",
+              "emote": "heart"
+            }
+          ]
+        },
+        {
+          "id": "xiaomaodou",
+          "defaultPose": "xiaomaodou_calling",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 470,
+              "y": 920,
+              "scale": 0.3717,
+              "z": 1.02,
+              "flip": true,
+              "pose": "xiaomaodou_calling",
+              "action": "phoneAct"
+            },
+            {
+              "t": 8.384,
+              "x": 495,
+              "y": 920,
+              "scale": 0.3677,
+              "z": 1.02,
+              "flip": true,
+              "pose": "xiaomaodou",
+              "action": "idle",
+              "emote": "exclaim"
+            },
+            {
+              "t": 16.628,
+              "x": 510,
+              "y": 920,
+              "scale": 0.3677,
+              "z": 1.02,
+              "flip": true,
+              "pose": "xiaomaodou",
+              "action": "hopWalk"
+            },
+            {
+              "t": 18.578,
+              "x": 915,
+              "y": 918,
+              "scale": 0.3677,
+              "z": 1.02,
+              "flip": true,
+              "pose": "xiaomaodou",
+              "action": "cheer",
+              "emote": "heart",
+              "ease": "outCubic"
+            },
+            {
+              "t": 22.791,
+              "x": 935,
+              "y": 918,
+              "scale": 0.3677,
+              "z": 1.02,
+              "flip": true,
+              "pose": "xiaomaodou",
+              "action": "idle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "start": 98.94,
+      "end": 116.234,
+      "transitionIn": 0.4,
+      "sky3d": {
+        "mode": 0,
+        "starBright": 0.1
+      },
+      "bg": "bg_living_blackout",
+      "bgZ": 0.62,
+      "bgOverscan": 1.18,
+      "fgStyle": "cozyRoom",
+      "rain": 0.35,
+      "rainClip": {
+        "x": 1150,
+        "y": 0,
+        "w": 770,
+        "h": 420
+      },
+      "blackout": [
+        {
+          "t": 0.0,
+          "v": 0.56
+        },
+        {
+          "t": 1.25,
+          "v": 0.34,
+          "ease": "outCubic"
+        },
+        {
+          "t": 17.294,
+          "v": 0.32
+        }
+      ],
+      "lanterns": [
+        {
+          "x": [
+            {
+              "t": 0.0,
+              "v": 260
+            },
+            {
+              "t": 2.15,
+              "v": 900,
+              "ease": "outCubic"
+            },
+            {
+              "t": 8.802,
+              "v": 980
+            }
+          ],
+          "y": [
+            {
+              "t": 0.0,
+              "v": 720
+            },
+            {
+              "t": 17.294,
+              "v": 700
+            }
+          ],
+          "radius": 620,
+          "intensity": [
+            {
+              "t": 0.0,
+              "v": 0.5
+            },
+            {
+              "t": 1.0,
+              "v": 1.05
+            }
+          ]
+        }
+      ],
+      "warmTint": 0.22,
+      "vignette": 0.36,
+      "camera": [
+        {
+          "t": 0.0,
+          "x": -90,
+          "y": 8,
+          "scale": 1.04
+        },
+        {
+          "t": 6.302,
+          "x": 10,
+          "y": 0,
+          "scale": 1.08,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 13.249,
+          "x": 70,
+          "y": 4,
+          "scale": 1.1,
+          "ease": "inOutQuad"
+        },
+        {
+          "t": 17.294,
+          "x": 45,
+          "y": 4,
+          "scale": 1.08
+        }
+      ],
+      "actors": [
+        {
+          "id": "wangbaobao",
+          "defaultPose": "wangbaobao_lantern",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 160,
+              "y": 904,
+              "scale": 0.4532,
+              "z": 1.02,
+              "flip": false,
+              "pose": "wangbaobao_lantern",
+              "action": "hopWalk"
+            },
+            {
+              "t": 2.15,
+              "x": 860,
+              "y": 904,
+              "scale": 0.4532,
+              "z": 1.02,
+              "flip": false,
+              "pose": "wangbaobao_lantern",
+              "action": "cheer",
+              "emote": "sparkle",
+              "ease": "outBack"
+            },
+            {
+              "t": 6.302,
+              "x": 910,
+              "y": 904,
+              "scale": 0.4532,
+              "z": 1.02,
+              "flip": false,
+              "pose": "wangbaobao_lantern",
+              "action": "cheer",
+              "emote": "music"
+            },
+            {
+              "t": 13.249,
+              "x": 880,
+              "y": 908,
+              "scale": 0.4532,
+              "z": 1.02,
+              "flip": false,
+              "pose": "wangbaobao_lantern",
+              "action": "proud"
+            },
+            {
+              "t": 17.294,
+              "x": 880,
+              "y": 908,
+              "scale": 0.4532,
+              "z": 1.02,
+              "flip": false,
+              "pose": "wangbaobao_lantern",
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "xiaoxiaopa",
+          "defaultPose": "xiaoxiaopa",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 410,
+              "y": 922,
+              "scale": 0.2909,
+              "z": 0.97,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 6.302,
+              "x": 445,
+              "y": 922,
+              "scale": 0.2909,
+              "z": 0.97,
+              "flip": false,
+              "action": "miniWalk"
+            },
+            {
+              "t": 17.294,
+              "x": 455,
+              "y": 922,
+              "scale": 0.2909,
+              "z": 0.97,
+              "flip": false,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "qianhuhu",
+          "defaultPose": "qianhuhu",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1440,
+              "y": 912,
+              "scale": 0.3616,
+              "z": 0.99,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 13.049000000000001,
+              "x": 1365,
+              "y": 912,
+              "scale": 0.3616,
+              "z": 0.99,
+              "flip": false,
+              "action": "hopWalk",
+              "emote": "question"
+            },
+            {
+              "t": 17.294,
+              "x": 1350,
+              "y": 912,
+              "scale": 0.3616,
+              "z": 0.99,
+              "flip": false,
+              "action": "idle",
+              "emote": "sweat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "start": 116.234,
+      "end": 140.545,
+      "transitionIn": 0.25,
+      "sky3d": {
+        "mode": 0,
+        "starBright": 0.14
+      },
+      "bg": "bg_living_blackout",
+      "bgZ": 0.62,
+      "bgOverscan": 1.18,
+      "fgStyle": "cozyRoom",
+      "rain": 0.3,
+      "rainClip": {
+        "x": 1180,
+        "y": 0,
+        "w": 740,
+        "h": 400
+      },
+      "blackout": 0.32,
+      "moonWindow": {
+        "x": 1520,
+        "y": 350,
+        "radius": 620,
+        "strength": 0.72
+      },
+      "lanterns": [
+        {
+          "x": 840,
+          "y": 760,
+          "radius": 580,
+          "intensity": 0.95
+        }
+      ],
+      "warmTint": 0.14,
+      "vignette": 0.36,
+      "camera": [
+        {
+          "t": 0.0,
+          "x": 45,
+          "y": 4,
+          "scale": 1.08
+        },
+        {
+          "t": 1.05,
+          "x": 20,
+          "y": -6,
+          "scale": 1.14,
+          "ease": "outBack"
+        },
+        {
+          "t": 9.957,
+          "x": 0,
+          "y": 2,
+          "scale": 1.02,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 24.311,
+          "x": 0,
+          "y": 0,
+          "scale": 1.04
+        }
+      ],
+      "actors": [
+        {
+          "id": "wangbaobao",
+          "defaultPose": "wangbaobao_lantern",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 815,
+              "y": 904,
+              "scale": 0.4489,
+              "z": 0.98,
+              "flip": false,
+              "pose": "wangbaobao_lantern",
+              "action": "proud"
+            },
+            {
+              "t": 0.8,
+              "x": 790,
+              "y": 908,
+              "scale": 0.4347,
+              "z": 0.98,
+              "flip": false,
+              "pose": "wangbaobao_sheepish",
+              "action": "sheepish",
+              "emote": "sweat",
+              "ease": "outCubic"
+            },
+            {
+              "t": 9.957,
+              "x": 775,
+              "y": 908,
+              "scale": 0.4347,
+              "z": 0.98,
+              "flip": false,
+              "pose": "wangbaobao_sheepish",
+              "action": "idle"
+            },
+            {
+              "t": 21.016,
+              "x": 775,
+              "y": 904,
+              "scale": 0.4489,
+              "z": 0.98,
+              "flip": false,
+              "pose": "wangbaobao_lantern",
+              "action": "cheer"
+            },
+            {
+              "t": 24.311,
+              "x": 775,
+              "y": 904,
+              "scale": 0.4489,
+              "z": 0.98,
+              "flip": false,
+              "pose": "wangbaobao_lantern",
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "puffin",
+          "defaultPose": "puffin_command",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1760,
+              "y": 908,
+              "scale": 0.3975,
+              "z": 1.03,
+              "flip": true,
+              "pose": "puffin_command",
+              "action": "dash"
+            },
+            {
+              "t": 0.75,
+              "x": 1115,
+              "y": 908,
+              "scale": 0.3975,
+              "z": 1.03,
+              "flip": true,
+              "pose": "puffin_command",
+              "action": "command",
+              "emote": "exclaim",
+              "ease": "outCubic"
+            },
+            {
+              "t": 9.957,
+              "x": 1125,
+              "y": 908,
+              "scale": 0.3975,
+              "z": 1.03,
+              "flip": false,
+              "pose": "puffin_command",
+              "action": "command"
+            },
+            {
+              "t": 24.311,
+              "x": 1125,
+              "y": 908,
+              "scale": 0.3975,
+              "z": 1.03,
+              "flip": false,
+              "pose": "puffin_command",
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "xiaomaodou",
+          "defaultPose": "xiaomaodou",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 495,
+              "y": 920,
+              "scale": 0.3535,
+              "z": 1.0,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 21.016,
+              "x": 510,
+              "y": 920,
+              "scale": 0.3535,
+              "z": 1.0,
+              "flip": false,
+              "action": "cheer",
+              "emote": "exclaim"
+            },
+            {
+              "t": 24.311,
+              "x": 530,
+              "y": 920,
+              "scale": 0.3535,
+              "z": 1.0,
+              "flip": false,
+              "action": "hopWalk"
+            }
+          ]
+        },
+        {
+          "id": "xiaoxiaopa",
+          "defaultPose": "xiaoxiaopa",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 280,
+              "y": 926,
+              "scale": 0.2909,
+              "z": 1.01,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 21.016,
+              "x": 295,
+              "y": 926,
+              "scale": 0.2909,
+              "z": 1.01,
+              "flip": false,
+              "action": "cheer",
+              "emote": "sparkle"
+            },
+            {
+              "t": 24.311,
+              "x": 310,
+              "y": 926,
+              "scale": 0.2909,
+              "z": 1.01,
+              "flip": false,
+              "action": "miniWalk"
+            }
+          ]
+        },
+        {
+          "id": "qianhuhu",
+          "defaultPose": "qianhuhu",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1525,
+              "y": 914,
+              "scale": 0.3546,
+              "z": 0.99,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 21.016,
+              "x": 1490,
+              "y": 914,
+              "scale": 0.3546,
+              "z": 0.99,
+              "flip": false,
+              "action": "hopWalk"
+            },
+            {
+              "t": 24.311,
+              "x": 1475,
+              "y": 914,
+              "scale": 0.3546,
+              "z": 0.99,
+              "flip": false,
+              "action": "idle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "start": 140.545,
+      "end": 163.441,
+      "transitionIn": 0.45,
+      "sky3d": {
+        "mode": 0,
+        "starBright": 0.15
+      },
+      "bg": "bg_bank_counter",
+      "bgZ": 0.62,
+      "bgOverscan": 1.2,
+      "fgStyle": "bankRoom",
+      "blackout": 0.8,
+      "lanterns": [
+        {
+          "x": [
+            {
+              "t": 0.0,
+              "v": 440
+            },
+            {
+              "t": 10.827,
+              "v": 750,
+              "ease": "inOutCubic"
+            },
+            {
+              "t": 22.896,
+              "v": 780
+            }
+          ],
+          "y": 780,
+          "radius": 410,
+          "intensity": 0.34
+        }
+      ],
+      "warmTint": -0.18,
+      "vignette": 0.46,
+      "camera": [
+        {
+          "t": 0.0,
+          "x": -95,
+          "y": 24,
+          "scale": 1.04
+        },
+        {
+          "t": 3.4,
+          "x": -10,
+          "y": 28,
+          "scale": 1.09,
+          "ease": "inOutQuad"
+        },
+        {
+          "t": 11.327,
+          "x": 85,
+          "y": 38,
+          "scale": 1.24,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 18.229,
+          "x": 40,
+          "y": 20,
+          "scale": 1.15,
+          "ease": "inOutQuad"
+        },
+        {
+          "t": 22.896,
+          "x": 30,
+          "y": 18,
+          "scale": 1.14
+        }
+      ],
+      "flashlight": {
+        "active": 1,
+        "ox": [
+          {
+            "t": 0.0,
+            "v": 520
+          },
+          {
+            "t": 3.4,
+            "v": 720,
+            "ease": "inOutQuad"
+          },
+          {
+            "t": 10.827,
+            "v": 790,
+            "ease": "inOutCubic"
+          },
+          {
+            "t": 22.896,
+            "v": 805
+          }
+        ],
+        "oy": [
+          {
+            "t": 0.0,
+            "v": 760
+          },
+          {
+            "t": 10.827,
+            "v": 768
+          },
+          {
+            "t": 22.896,
+            "v": 768
+          }
+        ],
+        "tx": [
+          {
+            "t": 0.0,
+            "v": 820
+          },
+          {
+            "t": 2.3,
+            "v": 1240,
+            "ease": "inOutQuad"
+          },
+          {
+            "t": 4.7,
+            "v": 940,
+            "ease": "inOutQuad"
+          },
+          {
+            "t": 10.627,
+            "v": 1085,
+            "ease": "inOutCubic"
+          },
+          {
+            "t": 22.896,
+            "v": 1085
+          }
+        ],
+        "ty": [
+          {
+            "t": 0.0,
+            "v": 895
+          },
+          {
+            "t": 2.3,
+            "v": 910
+          },
+          {
+            "t": 10.627,
+            "v": 855
+          },
+          {
+            "t": 22.896,
+            "v": 855
+          }
+        ],
+        "spread": 0.28,
+        "poolRadius": 230
+      },
+      "abacusBeads": {
+        "startT": -3.6,
+        "count": 12,
+        "originX": 1040,
+        "originY": 720,
+        "floorY": 935,
+        "biasX": -20
+      },
+      "goldMedallion": {
+        "x": 1085,
+        "y": 855,
+        "z": 1.03,
+        "radius": 24
+      },
+      "actors": [
+        {
+          "id": "xiaomaodou",
+          "defaultPose": "xiaomaodou",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 455,
+              "y": 920,
+              "scale": 0.3712,
+              "z": 1.02,
+              "flip": true,
+              "action": "hopWalk"
+            },
+            {
+              "t": 3.4,
+              "x": 710,
+              "y": 922,
+              "scale": 0.3712,
+              "z": 1.02,
+              "flip": true,
+              "action": "miniWalk",
+              "ease": "inOutQuad"
+            },
+            {
+              "t": 10.827,
+              "x": 815,
+              "y": 922,
+              "scale": 0.3712,
+              "z": 1.02,
+              "flip": true,
+              "action": "cheer",
+              "emote": "exclaim",
+              "ease": "outBack"
+            },
+            {
+              "t": 22.896,
+              "x": 835,
+              "y": 922,
+              "scale": 0.3712,
+              "z": 1.02,
+              "flip": true,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "qianhuhu",
+          "defaultPose": "qianhuhu",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 270,
+              "y": 915,
+              "scale": 0.3616,
+              "z": 0.99,
+              "flip": false,
+              "action": "miniWalk"
+            },
+            {
+              "t": 3.4,
+              "x": 510,
+              "y": 916,
+              "scale": 0.3616,
+              "z": 0.99,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 11.327,
+              "x": 630,
+              "y": 916,
+              "scale": 0.3616,
+              "z": 0.99,
+              "flip": false,
+              "action": "hopWalk",
+              "emote": "exclaim"
+            },
+            {
+              "t": 18.229,
+              "x": 665,
+              "y": 916,
+              "scale": 0.3616,
+              "z": 0.99,
+              "flip": false,
+              "action": "idle",
+              "emote": "heart"
+            },
+            {
+              "t": 22.896,
+              "x": 675,
+              "y": 916,
+              "scale": 0.3616,
+              "z": 0.99,
+              "flip": false,
+              "action": "idle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "start": 163.441,
+      "end": 186.765,
+      "transitionIn": 0.4,
+      "sky3d": {
+        "mode": 0,
+        "starBright": 0.16
+      },
+      "bg": "bg_bank_counter",
+      "bgZ": 0.62,
+      "bgOverscan": 1.18,
+      "fgStyle": "bankRoom",
+      "blackout": [
+        {
+          "t": 0.0,
+          "v": 0.58
+        },
+        {
+          "t": 12.641,
+          "v": 0.52
+        },
+        {
+          "t": 13.091,
+          "v": 0.16,
+          "ease": "outCubic"
+        },
+        {
+          "t": 23.324,
+          "v": 0.14
+        }
+      ],
+      "lanterns": [
+        {
+          "x": 1165,
+          "y": 805,
+          "radius": 640,
+          "intensity": [
+            {
+              "t": 0.0,
+              "v": 0.25
+            },
+            {
+              "t": 12.641,
+              "v": 0.3
+            },
+            {
+              "t": 13.041,
+              "v": 1.05,
+              "ease": "outBack"
+            }
+          ]
+        }
+      ],
+      "warmTint": [
+        {
+          "t": 0.0,
+          "v": 0.0
+        },
+        {
+          "t": 13.141,
+          "v": 0.34
+        }
+      ],
+      "vignette": 0.34,
+      "camera": [
+        {
+          "t": 0.0,
+          "x": 0,
+          "y": 14,
+          "scale": 1.12
+        },
+        {
+          "t": 12.641,
+          "x": 15,
+          "y": 6,
+          "scale": 1.16,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 23.324,
+          "x": 0,
+          "y": 0,
+          "scale": 1.08,
+          "ease": "inOutQuad"
+        }
+      ],
+      "actors": [
+        {
+          "id": "xiaomaodou",
+          "defaultPose": "xiaomaodou",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 745,
+              "y": 918,
+              "scale": 0.3783,
+              "z": 1.02,
+              "flip": true,
+              "action": "miniWalk"
+            },
+            {
+              "t": 6.682,
+              "x": 785,
+              "y": 918,
+              "scale": 0.3783,
+              "z": 1.02,
+              "flip": true,
+              "action": "idle"
+            },
+            {
+              "t": 19.347,
+              "x": 810,
+              "y": 918,
+              "scale": 0.3783,
+              "z": 1.02,
+              "flip": true,
+              "action": "cheer",
+              "emote": "heart"
+            },
+            {
+              "t": 23.324,
+              "x": 825,
+              "y": 918,
+              "scale": 0.3783,
+              "z": 1.02,
+              "flip": true,
+              "action": "idle",
+              "emote": "heart"
+            }
+          ]
+        },
+        {
+          "id": "qianhuhu",
+          "defaultPose": "qianhuhu",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1190,
+              "y": 914,
+              "scale": 0.372,
+              "z": 1.0,
+              "flip": false,
+              "pose": "qianhuhu",
+              "action": "idle"
+            },
+            {
+              "t": 6.682,
+              "x": 1150,
+              "y": 914,
+              "scale": 0.3881,
+              "z": 1.0,
+              "flip": false,
+              "pose": "qianhuhu_ribbon",
+              "action": "proud",
+              "emote": "sparkle",
+              "ease": "outBack"
+            },
+            {
+              "t": 12.641,
+              "x": 1110,
+              "y": 914,
+              "scale": 0.3881,
+              "z": 1.0,
+              "flip": false,
+              "pose": "qianhuhu_ribbon",
+              "action": "cheer",
+              "emote": "sparkle"
+            },
+            {
+              "t": 19.347,
+              "x": 1115,
+              "y": 914,
+              "scale": 0.3881,
+              "z": 1.0,
+              "flip": false,
+              "pose": "qianhuhu_ribbon",
+              "action": "proud",
+              "emote": "heart"
+            },
+            {
+              "t": 23.324,
+              "x": 1115,
+              "y": 914,
+              "scale": 0.3881,
+              "z": 1.0,
+              "flip": false,
+              "pose": "qianhuhu_ribbon",
+              "action": "idle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "start": 186.765,
+      "end": 216.079,
+      "transitionIn": 0.5,
+      "sky3d": {
+        "mode": 0,
+        "starBright": 0.25
+      },
+      "bg": "bg_herbal_window",
+      "bgZ": 0.62,
+      "bgOverscan": 1.18,
+      "fgStyle": "cozyRoom",
+      "rain": [
+        {
+          "t": 0.0,
+          "v": 0.3
+        },
+        {
+          "t": 29.314,
+          "v": 0.1
+        }
+      ],
+      "rainClip": {
+        "x": 200,
+        "y": 0,
+        "w": 1380,
+        "h": 620
+      },
+      "blackout": 0.16,
+      "lanterns": [
+        {
+          "x": 1185,
+          "y": 575,
+          "radius": 580,
+          "intensity": 0.92
+        }
+      ],
+      "teaSteam": {
+        "active": [
+          {
+            "t": 0.0,
+            "v": 0.55
+          },
+          {
+            "t": 12.181000000000001,
+            "v": 0.55
+          },
+          {
+            "t": 12.581000000000001,
+            "v": 1.0
+          }
+        ],
+        "x": [
+          {
+            "t": 0.0,
+            "v": 1185
+          },
+          {
+            "t": 12.131,
+            "v": 1185
+          },
+          {
+            "t": 12.281,
+            "v": 895
+          },
+          {
+            "t": 29.314,
+            "v": 1020,
+            "ease": "inOutQuad"
+          }
+        ],
+        "y": [
+          {
+            "t": 0.0,
+            "v": 490
+          },
+          {
+            "t": 12.131,
+            "v": 490
+          },
+          {
+            "t": 12.281,
+            "v": 770
+          },
+          {
+            "t": 29.314,
+            "v": 770
+          }
+        ],
+        "z": 1.06
+      },
+      "warmTint": 0.32,
+      "vignette": 0.32,
+      "camera": [
+        {
+          "t": 0.0,
+          "x": -95,
+          "y": 10,
+          "scale": 1.08
+        },
+        {
+          "t": 12.281,
+          "x": 20,
+          "y": 4,
+          "scale": 1.12,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 29.314,
+          "x": 65,
+          "y": 2,
+          "scale": 1.08,
+          "ease": "inOutQuad"
+        }
+      ],
+      "actors": [
+        {
+          "id": "xiaoxiaopa",
+          "defaultPose": "xiaoxiaopa",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 450,
+              "y": 938,
+              "scale": 0.308,
+              "z": 1.03,
+              "flip": true,
+              "pose": "xiaoxiaopa",
+              "action": "miniWalk",
+              "emote": "music"
+            },
+            {
+              "t": 7.499,
+              "x": 765,
+              "y": 938,
+              "scale": 0.308,
+              "z": 1.03,
+              "flip": true,
+              "pose": "xiaoxiaopa",
+              "action": "idle",
+              "emote": "sparkle",
+              "ease": "outCubic"
+            },
+            {
+              "t": 12.131,
+              "x": 835,
+              "y": 938,
+              "scale": 0.3215,
+              "z": 1.03,
+              "flip": true,
+              "pose": "xiaoxiaopa_tea",
+              "action": "miniWalk",
+              "emote": "heart"
+            },
+            {
+              "t": 24.052,
+              "x": 965,
+              "y": 938,
+              "scale": 0.3215,
+              "z": 1.03,
+              "flip": true,
+              "pose": "xiaoxiaopa_tea",
+              "action": "idle",
+              "emote": "heart"
+            },
+            {
+              "t": 29.314,
+              "x": 975,
+              "y": 938,
+              "scale": 0.3215,
+              "z": 1.03,
+              "flip": true,
+              "pose": "xiaoxiaopa_tea",
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "boboge",
+          "defaultPose": "boboge",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1280,
+              "y": 912,
+              "scale": 0.4731,
+              "z": 0.97,
+              "flip": true,
+              "action": "idle"
+            },
+            {
+              "t": 24.052,
+              "x": 1245,
+              "y": 912,
+              "scale": 0.4731,
+              "z": 0.97,
+              "flip": true,
+              "action": "cheer",
+              "emote": "sparkle"
+            },
+            {
+              "t": 29.314,
+              "x": 1245,
+              "y": 912,
+              "scale": 0.4731,
+              "z": 0.97,
+              "flip": true,
+              "action": "idle"
+            }
+          ]
+        },
+        {
+          "id": "beibeiji",
+          "defaultPose": "beibeiji",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1500,
+              "y": 914,
+              "scale": 0.4433,
+              "z": 0.98,
+              "flip": true,
+              "action": "idle"
+            },
+            {
+              "t": 7.499,
+              "x": 1460,
+              "y": 914,
+              "scale": 0.4433,
+              "z": 0.98,
+              "flip": true,
+              "action": "miniWalk",
+              "emote": "heart"
+            },
+            {
+              "t": 29.314,
+              "x": 1460,
+              "y": 914,
+              "scale": 0.4433,
+              "z": 0.98,
+              "flip": true,
+              "action": "idle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "start": 216.079,
+      "end": 236.125,
+      "transitionIn": 0.6,
+      "sky3d": {
+        "mode": 1,
+        "starBright": [
+          {
+            "t": 0.0,
+            "v": 0.3
+          },
+          {
+            "t": 5.573,
+            "v": 0.4
+          },
+          {
+            "t": 7.073,
+            "v": 1.35,
+            "ease": "outCubic"
+          }
+        ],
+        "warmGlow": 0.65
+      },
+      "bg": "bg_attic_skylight",
+      "bgZ": 0.6,
+      "bgOverscan": 1.18,
+      "fgStyle": "atticEaves",
+      "rain": [
+        {
+          "t": 0.0,
+          "v": 0.12
+        },
+        {
+          "t": 4.373,
+          "v": 0.0
+        }
+      ],
+      "blackout": [
+        {
+          "t": 0.0,
+          "v": 0.34
+        },
+        {
+          "t": 6.773000000000001,
+          "v": 0.14,
+          "ease": "outCubic"
+        }
+      ],
+      "skylightRays": [
+        {
+          "t": 0.0,
+          "v": 0.12
+        },
+        {
+          "t": 5.573,
+          "v": 0.15
+        },
+        {
+          "t": 6.973000000000001,
+          "v": 0.95,
+          "ease": "outCubic"
+        }
+      ],
+      "lanterns": [
+        {
+          "x": 450,
+          "y": 820,
+          "radius": 380,
+          "intensity": 0.8
+        },
+        {
+          "x": 1085,
+          "y": 760,
+          "radius": 460,
+          "intensity": 0.9
+        },
+        {
+          "x": 1350,
+          "y": 830,
+          "radius": 380,
+          "intensity": 0.78
+        }
+      ],
+      "teaSteam": {
+        "active": 1,
+        "x": 770,
+        "y": 815,
+        "z": 1.05
+      },
+      "warmTint": 0.15,
+      "vignette": 0.32,
+      "camera": [
+        {
+          "t": 0.0,
+          "x": 0,
+          "y": 38,
+          "scale": 1.18
+        },
+        {
+          "t": 5.573,
+          "x": 0,
+          "y": 24,
+          "scale": 1.14,
+          "ease": "inOutQuad"
+        },
+        {
+          "t": 7.773000000000001,
+          "x": 0,
+          "y": -18,
+          "scale": 1.0,
+          "ease": "outCubic"
+        },
+        {
+          "t": 20.046,
+          "x": 0,
+          "y": -24,
+          "scale": 1.02
+        }
+      ],
+      "actors": [
+        {
+          "id": "boboge_beibeiji",
+          "rmsId": "boboge",
+          "defaultPose": "boboge_beibeiji_warm",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 440,
+              "y": 878,
+              "scale": 0.4498,
+              "z": 0.92,
+              "flip": false,
+              "action": "miniWalk"
+            },
+            {
+              "t": 5.573,
+              "x": 495,
+              "y": 876,
+              "scale": 0.4498,
+              "z": 0.92,
+              "flip": false,
+              "action": "stargaze",
+              "emote": "heart"
+            },
+            {
+              "t": 20.046,
+              "x": 505,
+              "y": 876,
+              "scale": 0.4498,
+              "z": 0.92,
+              "flip": false,
+              "action": "stargaze"
+            }
+          ]
+        },
+        {
+          "id": "wangbaobao",
+          "defaultPose": "wangbaobao_lantern",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1095,
+              "y": 864,
+              "scale": 0.4144,
+              "z": 0.92,
+              "flip": false,
+              "action": "hopWalk"
+            },
+            {
+              "t": 5.573,
+              "x": 1070,
+              "y": 864,
+              "scale": 0.4144,
+              "z": 0.92,
+              "flip": false,
+              "action": "cheer",
+              "emote": "sparkle"
+            },
+            {
+              "t": 20.046,
+              "x": 1070,
+              "y": 864,
+              "scale": 0.4144,
+              "z": 0.92,
+              "flip": false,
+              "action": "stargaze"
+            }
+          ]
+        },
+        {
+          "id": "puffin",
+          "defaultPose": "puffin",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1525,
+              "y": 886,
+              "scale": 0.3506,
+              "z": 0.94,
+              "flip": true,
+              "action": "hopWalk"
+            },
+            {
+              "t": 0.9,
+              "x": 1475,
+              "y": 886,
+              "scale": 0.3506,
+              "z": 0.94,
+              "flip": true,
+              "action": "command",
+              "emote": "exclaim"
+            },
+            {
+              "t": 5.973000000000001,
+              "x": 1460,
+              "y": 886,
+              "scale": 0.3506,
+              "z": 0.94,
+              "flip": true,
+              "action": "stargaze"
+            },
+            {
+              "t": 20.046,
+              "x": 1460,
+              "y": 886,
+              "scale": 0.3506,
+              "z": 0.94,
+              "flip": true,
+              "action": "stargaze"
+            }
+          ]
+        },
+        {
+          "id": "xiaoxiaopa",
+          "defaultPose": "xiaoxiaopa_tea",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 665,
+              "y": 942,
+              "scale": 0.2802,
+              "z": 1.03,
+              "flip": true,
+              "action": "miniWalk"
+            },
+            {
+              "t": 5.573,
+              "x": 715,
+              "y": 942,
+              "scale": 0.2802,
+              "z": 1.03,
+              "flip": true,
+              "action": "stargaze"
+            },
+            {
+              "t": 20.046,
+              "x": 725,
+              "y": 942,
+              "scale": 0.2802,
+              "z": 1.03,
+              "flip": true,
+              "action": "stargaze"
+            }
+          ]
+        },
+        {
+          "id": "xiaomaodou",
+          "defaultPose": "xiaomaodou",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 870,
+              "y": 942,
+              "scale": 0.3358,
+              "z": 1.04,
+              "flip": false,
+              "action": "hopWalk"
+            },
+            {
+              "t": 5.573,
+              "x": 910,
+              "y": 942,
+              "scale": 0.3358,
+              "z": 1.04,
+              "flip": false,
+              "action": "stargaze"
+            },
+            {
+              "t": 20.046,
+              "x": 920,
+              "y": 942,
+              "scale": 0.3358,
+              "z": 1.04,
+              "flip": false,
+              "action": "stargaze"
+            }
+          ]
+        },
+        {
+          "id": "qianhuhu",
+          "defaultPose": "qianhuhu_ribbon",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1350,
+              "y": 942,
+              "scale": 0.3414,
+              "z": 1.03,
+              "flip": false,
+              "action": "hopWalk"
+            },
+            {
+              "t": 5.573,
+              "x": 1275,
+              "y": 942,
+              "scale": 0.3414,
+              "z": 1.03,
+              "flip": false,
+              "action": "cheer",
+              "emote": "sparkle"
+            },
+            {
+              "t": 20.046,
+              "x": 1265,
+              "y": 942,
+              "scale": 0.3414,
+              "z": 1.03,
+              "flip": false,
+              "action": "stargaze",
+              "emote": "sparkle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "start": 236.125,
+      "end": 259.566,
+      "transitionIn": 0.45,
+      "sky3d": {
+        "mode": 1,
+        "starBright": 1.35,
+        "warmGlow": 0.72
+      },
+      "bg": "bg_attic_skylight",
+      "bgZ": 0.6,
+      "bgOverscan": 1.2,
+      "fgStyle": "atticEaves",
+      "blackout": 0.14,
+      "skylightRays": 0.95,
+      "lanterns": [
+        {
+          "x": 495,
+          "y": 820,
+          "radius": 380,
+          "intensity": 0.8
+        },
+        {
+          "x": 1075,
+          "y": 760,
+          "radius": 520,
+          "intensity": 1.0
+        },
+        {
+          "x": 1310,
+          "y": 830,
+          "radius": 380,
+          "intensity": 0.78
+        }
+      ],
+      "teaSteam": {
+        "active": 1,
+        "x": 790,
+        "y": 815,
+        "z": 1.05
+      },
+      "warmTint": 0.22,
+      "vignette": 0.3,
+      "camera": [
+        {
+          "t": 0.0,
+          "x": 0,
+          "y": 10,
+          "scale": 1.06
+        },
+        {
+          "t": 2.6,
+          "x": -18,
+          "y": 24,
+          "scale": 1.2,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 11.169,
+          "x": -8,
+          "y": 12,
+          "scale": 1.1,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 18.252,
+          "x": 0,
+          "y": 0,
+          "scale": 1.03,
+          "ease": "outCubic"
+        },
+        {
+          "t": 23.441,
+          "x": 0,
+          "y": -14,
+          "scale": 1.02
+        }
+      ],
+      "actors": [
+        {
+          "id": "boboge_beibeiji",
+          "rmsId": "beibeiji",
+          "defaultPose": "boboge_beibeiji_warm",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 515,
+              "y": 876,
+              "scale": 0.4498,
+              "z": 0.92,
+              "flip": false,
+              "action": "stargaze"
+            },
+            {
+              "t": 11.169,
+              "x": 545,
+              "y": 876,
+              "scale": 0.4498,
+              "z": 0.92,
+              "flip": false,
+              "action": "idle",
+              "emote": "heart"
+            },
+            {
+              "t": 18.052,
+              "x": 590,
+              "y": 880,
+              "scale": 0.4498,
+              "z": 0.92,
+              "flip": false,
+              "action": "cheer",
+              "emote": "heart",
+              "ease": "inOutCubic"
+            },
+            {
+              "t": 23.441,
+              "x": 595,
+              "y": 880,
+              "scale": 0.4498,
+              "z": 0.92,
+              "flip": false,
+              "action": "stargaze",
+              "emote": "heart"
+            }
+          ]
+        },
+        {
+          "id": "wangbaobao",
+          "defaultPose": "wangbaobao_lantern",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1075,
+              "y": 864,
+              "scale": 0.4144,
+              "z": 0.92,
+              "flip": false,
+              "action": "stargaze"
+            },
+            {
+              "t": 16.852,
+              "x": 1055,
+              "y": 868,
+              "scale": 0.4144,
+              "z": 0.92,
+              "flip": false,
+              "action": "cheer",
+              "emote": "heart",
+              "ease": "inOutCubic"
+            },
+            {
+              "t": 23.441,
+              "x": 1050,
+              "y": 868,
+              "scale": 0.4144,
+              "z": 0.92,
+              "flip": false,
+              "action": "stargaze",
+              "emote": "heart"
+            }
+          ]
+        },
+        {
+          "id": "puffin",
+          "defaultPose": "puffin",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1455,
+              "y": 886,
+              "scale": 0.3506,
+              "z": 0.94,
+              "flip": true,
+              "action": "stargaze"
+            },
+            {
+              "t": 18.052,
+              "x": 1390,
+              "y": 890,
+              "scale": 0.3506,
+              "z": 0.94,
+              "flip": true,
+              "action": "cheer",
+              "emote": "heart",
+              "ease": "inOutCubic"
+            },
+            {
+              "t": 23.441,
+              "x": 1380,
+              "y": 890,
+              "scale": 0.3506,
+              "z": 0.94,
+              "flip": true,
+              "action": "stargaze"
+            }
+          ]
+        },
+        {
+          "id": "xiaoxiaopa",
+          "defaultPose": "xiaoxiaopa_tea",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 725,
+              "y": 942,
+              "scale": 0.2802,
+              "z": 1.03,
+              "flip": true,
+              "action": "stargaze"
+            },
+            {
+              "t": 18.052,
+              "x": 765,
+              "y": 942,
+              "scale": 0.2802,
+              "z": 1.03,
+              "flip": true,
+              "action": "cheer",
+              "ease": "inOutCubic"
+            },
+            {
+              "t": 23.441,
+              "x": 770,
+              "y": 942,
+              "scale": 0.2802,
+              "z": 1.03,
+              "flip": true,
+              "action": "stargaze"
+            }
+          ]
+        },
+        {
+          "id": "xiaomaodou",
+          "defaultPose": "xiaomaodou",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 920,
+              "y": 944,
+              "scale": 0.3394,
+              "z": 1.05,
+              "flip": false,
+              "action": "idle"
+            },
+            {
+              "t": 18.052,
+              "x": 940,
+              "y": 944,
+              "scale": 0.3394,
+              "z": 1.05,
+              "flip": false,
+              "action": "cheer",
+              "ease": "inOutCubic"
+            },
+            {
+              "t": 23.441,
+              "x": 945,
+              "y": 944,
+              "scale": 0.3394,
+              "z": 1.05,
+              "flip": false,
+              "action": "stargaze"
+            }
+          ]
+        },
+        {
+          "id": "qianhuhu",
+          "defaultPose": "qianhuhu_ribbon",
+          "keyframes": [
+            {
+              "t": 0.0,
+              "x": 1265,
+              "y": 942,
+              "scale": 0.3414,
+              "z": 1.04,
+              "flip": false,
+              "action": "stargaze"
+            },
+            {
+              "t": 18.052,
+              "x": 1210,
+              "y": 942,
+              "scale": 0.3414,
+              "z": 1.04,
+              "flip": false,
+              "action": "cheer",
+              "emote": "heart",
+              "ease": "inOutCubic"
+            },
+            {
+              "t": 23.441,
+              "x": 1200,
+              "y": 942,
+              "scale": 0.3414,
+              "z": 1.04,
+              "flip": false,
+              "action": "stargaze"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "start": 259.566,
+      "end": 285.082,
+      "transitionIn": 0.85,
+      "sky3d": {
+        "mode": 2,
+        "flyProgress": [
+          {
+            "t": 0.0,
+            "v": 0.02
+          },
+          {
+            "t": 4.5,
+            "v": 0.38,
+            "ease": "inOutQuad"
+          },
+          {
+            "t": 11.5,
+            "v": 0.84,
+            "ease": "inOutCubic"
+          },
+          {
+            "t": 25.515,
+            "v": 1.0,
+            "ease": "outCubic"
+          }
+        ],
+        "camPitch": [
+          {
+            "t": 0.0,
+            "v": 0.08
+          },
+          {
+            "t": 6.0,
+            "v": 0.24,
+            "ease": "inOutCubic"
+          },
+          {
+            "t": 25.515,
+            "v": 0.34,
+            "ease": "outQuad"
+          }
+        ],
+        "camYaw": [
+          {
+            "t": 0.0,
+            "v": -0.14
+          },
+          {
+            "t": 25.515,
+            "v": 0.26,
+            "ease": "inOutQuad"
+          }
+        ],
+        "camRoll": [
+          {
+            "t": 0.0,
+            "v": -0.02
+          },
+          {
+            "t": 12.7575,
+            "v": 0.025
+          },
+          {
+            "t": 25.515,
+            "v": 0.0
+          }
+        ],
+        "starBright": [
+          {
+            "t": 0.0,
+            "v": 0.95
+          },
+          {
+            "t": 6.0,
+            "v": 1.35,
+            "ease": "outCubic"
+          },
+          {
+            "t": 25.515,
+            "v": 1.45
+          }
+        ],
+        "warmGlow": [
+          {
+            "t": 0.0,
+            "v": 0.35
+          },
+          {
+            "t": 7.0,
+            "v": 0.88,
+            "ease": "inOutCubic"
+          },
+          {
+            "t": 25.515,
+            "v": 0.95
+          }
+        ]
+      },
+      "bg": "bg_starry_cloud_sea",
+      "bgZ": 0.5,
+      "bgOverscan": 1.24,
+      "bgOpacity": [
+        {
+          "t": 0.0,
+          "v": 0.0
+        },
+        {
+          "t": 5.2,
+          "v": 0.0
+        },
+        {
+          "t": 9.8,
+          "v": 0.72,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 25.515,
+          "v": 0.65
+        }
+      ],
+      "skyOverlayAlpha": [
+        {
+          "t": 0.0,
+          "v": 0.0
+        },
+        {
+          "t": 5.2,
+          "v": 0.0
+        },
+        {
+          "t": 9.8,
+          "v": 0.68,
+          "ease": "inOutCubic"
+        },
+        {
+          "t": 25.515,
+          "v": 0.72
+        }
+      ],
+      "skylightFlyout": {
+        "progress": [
+          {
+            "t": 0.0,
+            "v": 0.0
+          },
+          {
+            "t": 4.2,
+            "v": 1.0,
+            "ease": "inCubic"
+          }
+        ]
+      },
+      "camera": [
+        {
+          "t": 0.0,
+          "x": 0,
+          "y": 40,
+          "scale": 1.0
+        },
+        {
+          "t": 25.515,
+          "x": 0,
+          "y": -45,
+          "scale": 1.12,
+          "ease": "inOutQuad"
+        }
+      ],
+      "vignette": 0.28,
+      "warmTint": 0.06,
+      "titleCard": {
+        "type": "ending",
+        "startT": 21.566,
+        "endT": 25.215,
+        "title": "抱抱一家 · 停电夜的星光来电",
+        "lines": [
+          "一家人挤在一起，就不怕黑喽",
+          "波波哥 · 焙焙鸡 · 王抱抱 · puffin · 钱虎虎 · 小毛斗 · 小小趴",
+          "特别献声：云端的老外公",
+          "《抱抱一家 · 星夜剧场与3D冒险》 V2 全新原创出品"
+        ]
+      }
+    }
+  ]
+}

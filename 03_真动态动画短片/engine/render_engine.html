@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>抱抱一家 V2 · 真动态电影渲染引擎 (1920×1080)</title>
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    width: 1920px; height: 1080px;
+    overflow: hidden;
+    background: #040814;
+  }
+  canvas {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1920px; height: 1080px;
+  }
+  #gl-canvas { display: none; }
+  #out-canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="gl-canvas" width="1920" height="1080"></canvas>
+<canvas id="out-canvas" width="1920" height="1080"></canvas>
+
+<script src="webgl_sky3d.js"></script>
+<script src="rig_animator.js"></script>
+<script src="fx_cinema.js"></script>
+<script>
+(function() {
+  const W = 1920, H = 1080;
+  const glCanvas = document.getElementById('gl-canvas');
+  const outCanvas = document.getElementById('out-canvas');
+  const ctx = outCanvas.getContext('2d', { alpha: false });
+
+  const sky3d = new window.WebGLSky3D(glCanvas);
+  const camera = new window.Camera25D(W, H);
+  const fx = new window.CinemaFX(W, H);
+  const Rig = window.RigAnimator;
+
+  let timeline = null;
+  let rmsData = null; // { fps: 30, tracks: { actorId: [rms0, rms1, ...] } }
+  const imageCache = new Map();
+
+  /**
+   * Procedural fallback sprite/background generator for Phase-1 smoke test only
+   */
+  function makeProceduralAsset(spec) {
+    const c = document.createElement('canvas');
+    if (spec === 'procedural://bg_living') {
+      c.width = 1920; c.height = 1080;
+      const g = c.getContext('2d');
+      // Cozy evening living room wall + window cutout showing storm sky
+      const wg = g.createLinearGradient(0, 0, 0, 1080);
+      wg.addColorStop(0, '#2B2233');
+      wg.addColorStop(0.62, '#4A332A');
+      wg.addColorStop(0.63, '#5C3B24');
+      wg.addColorStop(1, '#321E12');
+      g.fillStyle = wg;
+      g.fillRect(0, 0, 1920, 1080);
+      // Warm floorboards
+      g.strokeStyle = 'rgba(20,10,5,0.35)';
+      g.lineWidth = 3;
+      for (let y = 690; y < 1080; y += 52) {
+        g.beginPath(); g.moveTo(0, y); g.lineTo(1920, y); g.stroke();
+      }
+      // Clear window cutout so live WebGL2 rainstorm sky shines behind it!
+      g.clearRect(1180, 95, 560, 420);
+      g.strokeStyle = '#3B251A'; g.lineWidth = 18;
+      g.strokeRect(1180, 95, 560, 420);
+      g.beginPath();
+      g.moveTo(1460, 95); g.lineTo(1460, 515);
+      g.moveTo(1180, 305); g.lineTo(1740, 305);
+      g.stroke();
+      // Cozy wooden bank counter on left-center
+      g.fillStyle = '#754427';
+      g.fillRect(220, 560, 460, 240);
+      g.fillStyle = '#9C5C34';
+      g.fillRect(205, 540, 490, 34);
+      g.fillStyle = '#E8BA55';
+      g.font = 'bold 28px "Microsoft YaHei", sans-serif';
+      g.fillText('钱虎银行', 390, 625);
+      return c;
+    }
+    // Cute round plush test puppet
+    c.width = 420; c.height = 460;
+    const g = c.getContext('2d');
+    const isTiger = spec.includes('qianhuhu');
+    const isPuffin = spec.includes('puffin');
+    const baseCol = isTiger ? '#D83B2D' : (isPuffin ? '#242A36' : '#C79B6E');
+    const bellyCol = isTiger ? '#F7DFAD' : (isPuffin ? '#F5F6FA' : '#E8CFA8');
+    // Body
+    g.fillStyle = baseCol;
+    g.beginPath(); g.ellipse(210, 315, 118, 128, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = bellyCol;
+    g.beginPath(); g.ellipse(210, 330, 74, 88, 0, 0, Math.PI * 2); g.fill();
+    // Head
+    g.fillStyle = baseCol;
+    g.beginPath(); g.arc(210, 165, 108, 0, Math.PI * 2); g.fill();
+    // Ears
+    g.beginPath();
+    g.ellipse(122, 108, 36, 54, -0.3, 0, Math.PI * 2);
+    g.ellipse(298, 108, 36, 54, 0.3, 0, Math.PI * 2);
+    g.fill();
+    // Cheeks / muzzle
+    g.fillStyle = bellyCol;
+    g.beginPath(); g.ellipse(210, 195, 62, 42, 0, 0, Math.PI * 2); g.fill();
+    // Eyes
+    g.fillStyle = '#1C1A1E';
+    g.beginPath(); g.arc(172, 152, 13, 0, Math.PI * 2); g.arc(248, 152, 13, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#FFFFFF';
+    g.beginPath(); g.arc(168, 147, 4.5, 0, Math.PI * 2); g.arc(244, 147, 4.5, 0, Math.PI * 2); g.fill();
+    // Nose
+    g.fillStyle = '#201818';
+    g.beginPath(); g.ellipse(210, 184, 15, 18, 0, 0, Math.PI * 2); g.fill();
+    return c;
+  }
+
+  function loadImage(url) {
+    if (imageCache.has(url)) return Promise.resolve(imageCache.get(url));
+    if (url.startsWith('procedural://')) {
+      const c = makeProceduralAsset(url);
+      imageCache.set(url, c);
+      return Promise.resolve(c);
+    }
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => { imageCache.set(url, img); resolve(img); };
+      img.onerror = (e) => reject(new Error('Failed to load image: ' + url));
+      img.src = url;
+    });
+  }
+
+  /**
+   * Evaluate piecewise scalar keyframes: [{ t, v, ease }]
+   */
+  function evalScalar(keys, t, fallback = 0) {
+    if (typeof keys === 'number') return keys;
+    if (!Array.isArray(keys) || keys.length === 0) return fallback;
+    if (t <= keys[0].t) return keys[0].v;
+    const last = keys[keys.length - 1];
+    if (t >= last.t) return last.v;
+    for (let i = 0; i < keys.length - 1; i++) {
+      if (t >= keys[i].t && t <= keys[i + 1].t) {
+        const dt = Math.max(0.0001, keys[i + 1].t - keys[i].t);
+        const raw = (t - keys[i].t) / dt;
+        const fn = Rig.Ease[keys[i + 1].ease || 'inOutCubic'] || Rig.Ease.inOutCubic;
+        return Rig.lerp(keys[i].v, keys[i + 1].v, fn(raw));
+      }
+    }
+    return fallback;
+  }
+
+  /**
+   * Evaluate lightning pulse schedule: [{ t, peak, dur }]
+   */
+  function evalLightning(pulses, localT) {
+    if (!pulses || pulses.length === 0) return 0;
+    let maxL = 0;
+    for (const p of pulses) {
+      const dt = localT - p.t;
+      const dur = p.dur || 0.42;
+      if (dt >= 0 && dt <= dur) {
+        // Realistic double-flicker lightning envelope!
+        const u = dt / dur;
+        const flicker = Math.exp(-u * 5.2) * (0.65 + 0.35 * Math.abs(Math.sin(u * Math.PI * 3.5)));
+        maxL = Math.max(maxL, flicker * (p.peak ?? 1.0));
+      }
+    }
+    return maxL;
+  }
+
+  /**
+   * Initialize timeline + preload all images & RMS envelopes
+   */
+  window.initMovie = async function(timelineData, rmsPayload) {
+    timeline = timelineData;
+    rmsData = rmsPayload || { fps: 30, tracks: {} };
+    const urls = new Set();
+    for (const k of Object.keys(timeline.assets || {})) {
+      urls.add(timeline.assets[k]);
+    }
+    await Promise.all([...urls].map(u => loadImage(u)));
+    return {
+      ok: true,
+      totalFrames: Math.round((timeline.duration || 5) * (timeline.fps || 30)),
+      loadedAssets: urls.size
+    };
+  };
+
+  function getActorRMS(actorId, frameIdx) {
+    if (!rmsData || !rmsData.tracks || !rmsData.tracks[actorId]) {
+      return { rms: 0, delta: 0 };
+    }
+    const arr = rmsData.tracks[actorId];
+    const i = Math.max(0, Math.min(arr.length - 1, frameIdx));
+    const prev = Math.max(0, i - 2);
+    const rms = arr[i] || 0;
+    const delta = Math.max(0, rms - (arr[prev] || 0));
+    return { rms, delta };
+  }
+
+  /**
+   * Render one single scene onto target 2D ctx at scene-local time localT
+   */
+  function renderScene(targetCtx, sc, localT, globalT, frameIdx) {
+    targetCtx.save();
+    targetCtx.fillStyle = '#040916';
+    targetCtx.fillRect(0, 0, W, H);
+
+    // 1. Update 2.5D Multiplane Camera
+    camera.updateFromKeyframes(sc.camera, localT, globalT, sc.shakes || []);
+
+    // 2. Evaluate Dynamic Weather & Lighting States
+    const lightning = evalLightning(sc.lightning || [], localT);
+    const blackout = evalScalar(sc.blackout, localT, 0);
+    const rainIntensity = evalScalar(sc.rain, localT, 0);
+    const skylightRays = evalScalar(sc.skylightRays, localT, 0);
+
+    // 3. Layer 0: WebGL2 Real-Time 3D Sky / Storm / Attic Milky Way / 3D Cloud-Sea Fly-Through!
+    if (sc.sky3d) {
+      const sCfg = sc.sky3d;
+      const flyProgress = evalScalar(sCfg.flyProgress, localT, 0);
+      const camYaw = evalScalar(sCfg.camYaw, localT, 0) + Math.sin(globalT * 0.25) * 0.03;
+      const camPitch = evalScalar(sCfg.camPitch, localT, 0);
+      const camRoll = evalScalar(sCfg.camRoll, localT, 0) + camera.roll * 0.5;
+      const starBright = evalScalar(sCfg.starBright, localT, 1.0);
+      const warmGlow = evalScalar(sCfg.warmGlow, localT, 0.5);
+
+      sky3d.render({
+        time: globalT,
+        mode: sCfg.mode ?? 0,
+        flyProgress,
+        camYaw,
+        camPitch,
+        camRoll,
+        lightning,
+        starBright,
+        warmGlow
+      });
+      targetCtx.drawImage(glCanvas, 0, 0);
+    }
+
+    // 4. Layer 1: Multiplane Room Background(s) with smooth crossfade support (e.g. lit -> blackout bg!)
+    if (sc.bg) {
+      const bgImg = imageCache.get(timeline.assets[sc.bg]);
+      const bgAlpha = evalScalar(sc.bgOpacity, localT, 1.0);
+      if (bgImg && bgAlpha > 0.005) {
+        fx.drawBackgroundLayer(targetCtx, bgImg, camera, sc.bgZ ?? 0.62, {
+          overscan: sc.bgOverscan ?? 1.15,
+          opacity: bgAlpha
+        });
+      }
+    }
+    if (sc.bgAlt) {
+      const altAlpha = evalScalar(sc.bgAltOpacity, localT, 0);
+      const altImg = imageCache.get(timeline.assets[sc.bgAlt]);
+      if (altImg && altAlpha > 0.005) {
+        fx.drawBackgroundLayer(targetCtx, altImg, camera, sc.bgZ ?? 0.62, {
+          overscan: sc.bgOverscan ?? 1.15,
+          opacity: altAlpha
+        });
+      }
+    }
+    // Optional additive/screen live WebGL2 starlight & meteors shimmer over painted starry cloud sea (S12 hybrid!)
+    if (sc.sky3d && sc.skyOverlayAlpha) {
+      const ovA = evalScalar(sc.skyOverlayAlpha, localT, 0);
+      if (ovA > 0.005) {
+        targetCtx.save();
+        targetCtx.globalCompositeOperation = 'screen';
+        targetCtx.globalAlpha = ovA;
+        targetCtx.drawImage(glCanvas, 0, 0);
+        targetCtx.restore();
+      }
+    }
+
+    // 5. Scene 12 Attic Skylight & Rain-Glistened Rooftop Receding 3D Flyout!
+    if (sc.skylightFlyout) {
+      const p = evalScalar(sc.skylightFlyout.progress, localT, 0);
+      // Phase A (p = 0..0.52): Wooden attic skylight frame rushes past lens as camera flies OUT
+      if (p < 0.62) {
+        targetCtx.save();
+        const scale = 1.0 + Math.pow(p / 0.62, 1.75) * 4.8;
+        const alpha = Math.max(0, 1 - Math.max(0, (p - 0.12) / 0.48));
+        targetCtx.globalAlpha = alpha;
+        targetCtx.translate(W * 0.5, H * 0.44);
+        targetCtx.scale(scale, scale);
+        targetCtx.fillStyle = '#111626';
+        targetCtx.beginPath();
+        targetCtx.rect(-1400, -900, 2800, 1800);
+        targetCtx.rect(-540, -330, 1080, 620);
+        targetCtx.fill('evenodd');
+        targetCtx.strokeStyle = '#523421';
+        targetCtx.lineWidth = 34;
+        targetCtx.strokeRect(-540, -330, 1080, 620);
+        targetCtx.strokeStyle = '#7C5135';
+        targetCtx.lineWidth = 8;
+        targetCtx.strokeRect(-522, -312, 1044, 584);
+        targetCtx.fillStyle = '#4B2E1D';
+        targetCtx.fillRect(-10, -330, 20, 620);
+        targetCtx.restore();
+      }
+      // Phase B (p = 0.25..0.95): Rain-glistened rooftop eaves & tiny glowing warm home window recede below into the night!
+      if (p > 0.22 && p < 0.96) {
+        const rp = (p - 0.22) / 0.74;
+        const fadeIn = Math.min(1, rp * 4.2);
+        const fadeOut = Math.max(0, 1 - Math.max(0, (rp - 0.58) / 0.42));
+        targetCtx.save();
+        targetCtx.globalAlpha = fadeIn * fadeOut * 0.92;
+        const roofY = 740 + rp * 430;
+        const roofScale = Math.max(0.28, 1.05 - rp * 0.72);
+        targetCtx.translate(W * 0.5, roofY);
+        targetCtx.scale(roofScale, roofScale);
+        // Dark starry-blue shingled pitched roof silhouette
+        const rg = targetCtx.createLinearGradient(0, -180, 0, 240);
+        rg.addColorStop(0, '#1D2944');
+        rg.addColorStop(0.5, '#10182C');
+        rg.addColorStop(1, '#080D1B');
+        targetCtx.fillStyle = rg;
+        targetCtx.beginPath();
+        targetCtx.moveTo(-1150, 260);
+        targetCtx.lineTo(0, -170);
+        targetCtx.lineTo(1150, 260);
+        targetCtx.closePath();
+        targetCtx.fill();
+        // Silver-blue moonlit wet ridge shimmer
+        targetCtx.strokeStyle = 'rgba(182, 214, 255, 0.42)';
+        targetCtx.lineWidth = 4;
+        targetCtx.beginPath();
+        targetCtx.moveTo(-980, 195);
+        targetCtx.lineTo(0, -170);
+        targetCtx.lineTo(980, 195);
+        targetCtx.stroke();
+        // Warm glowing miniature attic skylight where the 7 plush family members sit cozy inside!
+        const wg = targetCtx.createRadialGradient(0, 20, 10, 0, 20, 160);
+        wg.addColorStop(0, 'rgba(255, 224, 148, 0.92)');
+        wg.addColorStop(0.45, 'rgba(255, 174, 72, 0.36)');
+        wg.addColorStop(1, 'rgba(255, 150, 50, 0)');
+        targetCtx.fillStyle = wg;
+        targetCtx.beginPath();
+        targetCtx.arc(0, 20, 160, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.fillStyle = '#FFE4A0';
+        targetCtx.beginPath();
+        targetCtx.roundRect(-64, -14, 128, 66, 6);
+        targetCtx.fill();
+        targetCtx.strokeStyle = '#523421';
+        targetCtx.lineWidth = 7;
+        targetCtx.strokeRect(-64, -14, 128, 66);
+        targetCtx.beginPath();
+        targetCtx.moveTo(0, -14); targetCtx.lineTo(0, 52);
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+    }
+
+    // 6. Rain behind actors (window area or full rainy exterior wash)
+    if (rainIntensity > 0.01 && sc.rainBehindActors) {
+      fx.drawRainstorm(targetCtx, globalT, rainIntensity, -0.32, sc.rainClip || null);
+    }
+
+    // 7. Compute live flashlight beam coordinates (if active in this scene)
+    let activeFlashlight = null;
+    if (sc.flashlight) {
+      const fOn = evalScalar(sc.flashlight.active, localT, 1);
+      if (fOn > 0.1) {
+        const ox = evalScalar(sc.flashlight.ox, localT, 620);
+        const oy = evalScalar(sc.flashlight.oy, localT, 720);
+        const tx = evalScalar(sc.flashlight.tx, localT, 1180);
+        const ty = evalScalar(sc.flashlight.ty, localT, 840);
+        const pO = camera.project(ox, oy, 1.0);
+        const pT = camera.project(tx, ty, 1.0);
+        activeFlashlight = {
+          active: true,
+          ox: pO.x, oy: pO.y,
+          tx: pT.x, ty: pT.y,
+          spread: sc.flashlight.spread ?? 0.30,
+          poolRadius: (sc.flashlight.poolRadius ?? 210) * pT.scale
+        };
+      }
+    }
+
+    // Compute live lanterns
+    const activeLanterns = [];
+    for (const L of (sc.lanterns || [])) {
+      const inten = evalScalar(L.intensity, localT, 1);
+      if (inten > 0.01) {
+        const lx = evalScalar(L.x, localT, 960);
+        const ly = evalScalar(L.y, localT, 760);
+        const pL = camera.project(lx, ly, L.z ?? 1.02);
+        activeLanterns.push({
+          x: pL.x, y: pL.y,
+          radius: (L.radius || 380) * pL.scale,
+          intensity: inten,
+          drawLamp: !!L.drawLamp
+        });
+      }
+    }
+
+    const lightingState = {
+      blackout,
+      flashlight: activeFlashlight,
+      lanterns: activeLanterns,
+      skylightRays,
+      moonWindow: sc.moonWindow || null,
+      keyLightX: activeLanterns.length > 0 ? activeLanterns[0].x : (activeFlashlight ? activeFlashlight.ox : 1450)
+    };
+
+    // 8. Layer 2: Living 2.5D Plush Actors (depth-sorted by z then foot y!)
+    const actorStates = [];
+    for (const actorDef of (sc.actors || [])) {
+      const st = Rig.sampleTrack(actorDef.keyframes, localT);
+      if (!st || st.opacity <= 0.005) continue;
+      actorStates.push({ def: actorDef, st });
+    }
+    actorStates.sort((a, b) => (a.st.z - b.st.z) || (a.st.y - b.st.y));
+
+    for (const item of actorStates) {
+      const poseKey = item.st.pose || item.def.defaultPose || item.def.id;
+      const assetUrl = timeline.assets[poseKey] || timeline.assets[item.def.id];
+      const img = imageCache.get(assetUrl);
+      const { rms, delta } = getActorRMS(item.def.rmsId || item.def.id, frameIdx);
+      Rig.drawLivingActor(targetCtx, {
+        id: item.def.id,
+        img,
+        state: item.st,
+        globalTime: globalT,
+        rms,
+        rmsDelta: delta,
+        camera,
+        lighting: lightingState
+      });
+    }
+
+    // 9. Layer 2.5: Physics 3D Props (Bouncing Abacus Beads, Fluttering Herbal Pages, Gold Medallion, Tea Steam!)
+    if (sc.abacusBeads) {
+      fx.drawAbacusBeads(targetCtx, localT, sc.abacusBeads, camera, activeFlashlight);
+    }
+    if (sc.herbalPages) {
+      fx.drawHerbalPages(targetCtx, localT, sc.herbalPages, camera);
+    }
+    if (sc.goldMedallion) {
+      const gmAlpha = evalScalar(sc.goldMedallion.opacity ?? 1, localT, 1);
+      if (gmAlpha > 0.05) {
+        fx.drawGoldMedallion(targetCtx, sc.goldMedallion, camera, globalT, activeFlashlight);
+      }
+    }
+    if (sc.teaSteam) {
+      const stOn = evalScalar(sc.teaSteam.active ?? 1, localT, 1);
+      if (stOn > 0.1) {
+        const tsCfg = {
+          x: evalScalar(sc.teaSteam.x, localT, 960),
+          y: evalScalar(sc.teaSteam.y, localT, 720),
+          z: sc.teaSteam.z ?? 1.05
+        };
+        fx.drawTeaSteamAndScents(targetCtx, tsCfg, camera, globalT);
+      }
+    }
+
+    // 10. Foreground Rain Overlay (if exterior/full storm)
+    if (rainIntensity > 0.01 && !sc.rainBehindActors) {
+      fx.drawRainstorm(targetCtx, globalT, rainIntensity, -0.32, sc.rainClip || null);
+    }
+
+    // 11. Volumetric Lighting Pass (Blackout Cutout + Sweeping Flashlight Beam + Warm Lantern Pools + Skylight Beams!)
+    fx.drawLightingOverlay(targetCtx, lightingState, globalT);
+
+    // 12. Lightning Bolt & Flash Wash (cuts brightly right through blackout!)
+    if (lightning > 0.01) {
+      fx.drawLightning(targetCtx, lightning, sc.lightningX ?? 1460, globalT);
+    }
+
+    // 13. Multiplane Soft Foreground Parallax Framing (z = 1.32)
+    fx.drawMultiplaneForeground(targetCtx, camera, sc.fgStyle || 'none', blackout);
+
+    // 14. Cinema Color Grade & Vignette
+    fx.drawCinemaFinish(targetCtx, sc.vignette ?? 0.38, evalScalar(sc.warmTint, localT, 0));
+
+    // 15. Title Card / End Credits Overlay (if configured on this scene)
+    if (sc.titleCard) {
+      fx.drawTitleCard(targetCtx, sc.titleCard, localT);
+    }
+
+    targetCtx.restore();
+  }
+
+  // Offscreen canvas for smooth cinema cross-dissolves between scenes
+  const transCanvas = document.createElement('canvas');
+  transCanvas.width = W; transCanvas.height = H;
+  const transCtx = transCanvas.getContext('2d', { alpha: false });
+
+  /**
+   * Deterministic Master Frame Renderer: renders EXACT frame `frameIdx` at 30fps!
+   */
+  window.renderFrame = function(frameIdx) {
+    if (!timeline) throw new Error('Timeline not initialized');
+    const fps = timeline.fps || 30;
+    const globalT = frameIdx / fps;
+
+    // Find active scene
+    let scIdx = timeline.scenes.length - 1;
+    for (let i = 0; i < timeline.scenes.length; i++) {
+      const s = timeline.scenes[i];
+      if (globalT >= s.start && globalT < s.end) {
+        scIdx = i;
+        break;
+      }
+    }
+    const sc = timeline.scenes[scIdx];
+    const localT = Math.max(0, globalT - sc.start);
+
+    // Check smooth cross-dissolve from previous scene
+    const fadeDur = sc.transitionIn || 0;
+    if (fadeDur > 0 && localT < fadeDur && scIdx > 0) {
+      const prevSc = timeline.scenes[scIdx - 1];
+      renderScene(transCtx, prevSc, Math.max(0, globalT - prevSc.start), globalT, frameIdx);
+      renderScene(ctx, sc, localT, globalT, frameIdx);
+      const u = Rig.Ease.inOutCubic(localT / fadeDur);
+      ctx.save();
+      ctx.globalAlpha = 1 - u;
+      ctx.drawImage(transCanvas, 0, 0);
+      ctx.restore();
+    } else {
+      renderScene(ctx, sc, localT, globalT, frameIdx);
+    }
+
+    // Fade from black at movie start / fade to black at movie end
+    if (globalT < 0.55) {
+      ctx.fillStyle = `rgba(4, 8, 18, ${(1 - globalT / 0.55).toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    } else if (timeline.duration - globalT < 1.1) {
+      const outA = Math.min(1, Math.max(0, 1 - (timeline.duration - globalT) / 1.1));
+      ctx.fillStyle = `rgba(4, 8, 18, ${outA.toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Hard cinema subtitles rendered crisply on top of everything!
+    if (timeline.subtitles && timeline.subtitles.length > 0) {
+      for (const sub of timeline.subtitles) {
+        if (globalT >= sub.start && globalT <= sub.end) {
+          fx.drawSubtitle(ctx, sub, globalT);
+          break;
+        }
+      }
+    }
+
+    return globalT;
+  };
+})();
+</script>
+</body>
+</html>

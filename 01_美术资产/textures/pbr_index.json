@@ -1,0 +1,90 @@
+{
+  "walnut_wood": {
+    "map": "textures/tex_walnut_wood_map.png",
+    "bump": "textures/tex_walnut_wood_bump.png",
+    "normal": "textures/tex_walnut_wood_normal.png",
+    "roughness": "textures/tex_walnut_wood_roughness.png",
+    "size": [
+      512,
+      512
+    ],
+    "seamless": true
+  },
+  "woven_rug": {
+    "map": "textures/tex_woven_rug_map.png",
+    "bump": "textures/tex_woven_rug_bump.png",
+    "normal": "textures/tex_woven_rug_normal.png",
+    "roughness": "textures/tex_woven_rug_roughness.png",
+    "size": [
+      512,
+      512
+    ],
+    "seamless": true
+  },
+  "knit_sofa": {
+    "map": "textures/tex_knit_sofa_map.png",
+    "bump": "textures/tex_knit_sofa_bump.png",
+    "normal": "textures/tex_knit_sofa_normal.png",
+    "roughness": "textures/tex_knit_sofa_roughness.png",
+    "size": [
+      512,
+      512
+    ],
+    "seamless": true
+  },
+  "red_velvet": {
+    "map": "textures/tex_red_velvet_map.png",
+    "bump": "textures/tex_red_velvet_bump.png",
+    "normal": "textures/tex_red_velvet_normal.png",
+    "roughness": "textures/tex_red_velvet_roughness.png",
+    "size": [
+      512,
+      512
+    ],
+    "seamless": true
+  },
+  "warm_wallpaper": {
+    "map": "textures/tex_warm_wallpaper_map.png",
+    "bump": "textures/tex_warm_wallpaper_bump.png",
+    "normal": "textures/tex_warm_wallpaper_normal.png",
+    "roughness": "textures/tex_warm_wallpaper_roughness.png",
+    "size": [
+      512,
+      512
+    ],
+    "seamless": true
+  },
+  "attic_timber": {
+    "map": "textures/tex_attic_timber_map.png",
+    "bump": "textures/tex_attic_timber_bump.png",
+    "normal": "textures/tex_attic_timber_normal.png",
+    "roughness": "textures/tex_attic_timber_roughness.png",
+    "size": [
+      512,
+      512
+    ],
+    "seamless": true
+  },
+  "plush_felt": {
+    "map": "textures/tex_plush_felt_map.png",
+    "bump": "textures/tex_plush_felt_bump.png",
+    "normal": "textures/tex_plush_felt_normal.png",
+    "roughness": "textures/tex_plush_felt_roughness.png",
+    "size": [
+      512,
+      512
+    ],
+    "seamless": true
+  },
+  "brass_brushed": {
+    "map": "textures/tex_brass_brushed_map.png",
+    "bump": "textures/tex_brass_brushed_bump.png",
+    "normal": "textures/tex_brass_brushed_normal.png",
+    "roughness": "textures/tex_brass_brushed_roughness.png",
+    "size": [
+      512,
+      512
+    ],
+    "seamless": true
+  }
+}
